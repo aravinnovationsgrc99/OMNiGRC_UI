@@ -884,6 +884,13 @@ export default function MSSPSolutionPage() {
                     <span>Request Partner Walkthrough</span>
                   </Link>
                   <Link
+                    href="/become-a-partner"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-[#2E936F] hover:bg-[#25785A] text-white font-medium text-sm shadow-md transition-all text-center"
+                  >
+                    <Users className="w-4 h-4" />
+                    <span>Become a Partner</span>
+                  </Link>
+                  <Link
                     href="/trust"
                     className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-white dark:bg-[#0A111F] hover:bg-slate-100 dark:hover:bg-navy-800 text-slate-900 dark:text-white font-medium text-sm shadow-sm transition-all border border-slate-200 dark:border-navy-700 text-center"
                   >

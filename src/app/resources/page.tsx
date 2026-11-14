@@ -378,7 +378,14 @@ export default function ResourcesHubPage() {
                   Our team can walk you through crosswalking your existing policies and asset registers across target frameworks.
                 </p>
               </div>
-              <div className="flex sm:justify-start md:justify-end shrink-0">
+              <div className="flex flex-col sm:flex-row items-center gap-3 sm:justify-start md:justify-end shrink-0">
+                <Link
+                  href="/become-a-partner"
+                  className="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3.5 rounded-xl font-bold text-slate-800 dark:text-slate-100 bg-white dark:bg-navy-900 border border-slate-300 dark:border-navy-700 hover:border-[#2E936F]/50 transition-all text-xs sm:text-sm text-center whitespace-nowrap shadow-sm"
+                >
+                  <span>Become a Partner</span>
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
                 <Link
                   href="/demo"
                   className="w-full sm:w-auto inline-flex items-center justify-center px-6 sm:px-8 py-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-[#F15E1C] to-[#D4521A] hover:shadow-lg hover:scale-[1.01] active:scale-[0.99] transition-all duration-200 shadow-md text-xs sm:text-sm text-center whitespace-nowrap"

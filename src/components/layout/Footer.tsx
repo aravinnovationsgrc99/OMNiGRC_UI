@@ -32,6 +32,7 @@ const resources = [
   { name: "How It Works", href: "/how-it-works" },
   { name: "Resource Hub", href: "/resources" },
   { name: "Trust Vault", href: "/trust" },
+  { name: "Become a Partner", href: "/become-a-partner" },
   { name: "Request Demo", href: "/demo" },
 ];
 

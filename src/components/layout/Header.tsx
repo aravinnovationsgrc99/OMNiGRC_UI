@@ -513,6 +513,15 @@ export const Header: React.FC = () => {
                       <p className="font-bold text-xs">MSSP Partners</p>
                       <p className="text-2xs text-slate-500">Multi-tenant client governance and advisory tools</p>
                     </Link>
+                    <div className="pt-2 border-t border-slate-200 dark:border-navy-700/60 mt-1">
+                      <Link
+                        href="/become-a-partner"
+                        className="flex items-center justify-between p-2 rounded-lg bg-[#2E936F]/10 dark:bg-teal/20 text-[#2E936F] dark:text-teal hover:bg-[#2E936F]/20 font-bold text-xs transition-colors"
+                      >
+                        <span>Become a Partner</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -781,6 +790,13 @@ export const Header: React.FC = () => {
                       <span className="font-bold text-xs text-navy-900 dark:text-white block">MSSP Partners</span>
                       <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Multi-tenant client governance and advisory tools</p>
                     </Link>
+                    <Link href="/become-a-partner" onClick={() => setMobileMenuOpen(false)} className="p-3 rounded-xl border border-[#2E936F]/40 dark:border-teal/50 bg-[#E6F4EF]/70 dark:bg-emerald-950/40 block">
+                      <div className="flex items-center justify-between text-[#1B664B] dark:text-emerald-300 font-bold text-xs">
+                        <span>Become an OMNiGRC Partner</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </div>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Explore advisory, tech, reseller &amp; MSSP collaboration</p>
+                    </Link>
                   </div>
                 </div>
               )}
@@ -813,6 +829,14 @@ export const Header: React.FC = () => {
                 className="block py-3 px-3 rounded-xl min-h-[48px] text-base font-bold text-navy-900 dark:text-white hover:bg-slate-100 dark:hover:bg-navy-800/60 transition-colors flex items-center"
               >
                 Ctrl + GRC Blog
+              </Link>
+              <Link
+                href="/become-a-partner"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block py-3 px-3 rounded-xl min-h-[48px] text-base font-bold text-[#2E936F] dark:text-emerald-400 hover:bg-slate-100 dark:hover:bg-navy-800/60 transition-colors flex items-center justify-between"
+              >
+                <span>Become a Partner</span>
+                <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/pricing"
