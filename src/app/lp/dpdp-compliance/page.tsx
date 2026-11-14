@@ -16,6 +16,9 @@ import { DpdpLandingHeader } from "@/components/lp/DpdpLandingHeader";
 import { DpdpLeadForm } from "@/components/lp/DpdpLeadForm";
 import { DpdpProductVisuals } from "@/components/lp/DpdpProductVisuals";
 import { DpdpFaq } from "@/components/lp/DpdpFaq";
+import { CampaignChallenges } from "@/components/lp/CampaignChallenges";
+import { CampaignWorkflowVisual } from "@/components/lp/CampaignWorkflowVisual";
+import { MobileStickyCta } from "@/components/lp/MobileStickyCta";
 
 export const metadata: Metadata = {
   title: "DPDP Compliance Software. Track Consent, Vendors and Breaches in One Place | OMNiGRC",
@@ -131,6 +134,9 @@ export default function DpdpLandingPage() {
             </div>
           </div>
         </section>
+
+        {/* ── 1.5. COMPLIANCE CHALLENGES VS OMNIGRC SOLUTION ── */}
+        <CampaignChallenges framework="DPDP" />
 
         {/* ── 2. THREE CORE BENEFITS IN DEPTH ── */}
         <section className="w-full py-12 sm:py-16 border-t border-slate-200/80 dark:border-navy-700/80 bg-white/50 dark:bg-[#0A111F]/70">
@@ -272,6 +278,25 @@ export default function DpdpLandingPage() {
                 </p>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* ── 3.5. INTERACTIVE WORKSPACE DEMONSTRATION ── */}
+        <section className="w-full py-12 sm:py-16 border-t border-slate-200/80 dark:border-navy-700/80 bg-slate-50/50 dark:bg-navy-950/50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div className="max-w-3xl mx-auto text-center">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#D4521A] dark:text-amber">
+                INTERACTIVE DPDP WORKSPACE DEMONSTRATION
+              </span>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-navy-900 dark:text-white tracking-tight mt-1.5">
+                Inside OMNiGRC: The Privacy Governance Engine
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                Explore how personal data obligations, Section 8 safeguards, and processor registers operate inside OMNiGRC in practice.
+              </p>
+            </div>
+
+            <CampaignWorkflowVisual framework="DPDP" />
           </div>
         </section>
 
@@ -445,6 +470,9 @@ export default function DpdpLandingPage() {
           </div>
         </div>
       </footer>
+
+      {/* ── Mobile Sticky Conversion Bar ── */}
+      <MobileStickyCta formId="lead-form" label="Request Custom Proposal" />
     </div>
   );
 }

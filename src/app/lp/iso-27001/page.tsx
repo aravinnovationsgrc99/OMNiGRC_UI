@@ -22,6 +22,9 @@ import { IsoLandingHeader } from "@/components/lp/iso27001/IsoLandingHeader";
 import { IsoLeadForm } from "@/components/lp/iso27001/IsoLeadForm";
 import { IsoProductVisuals } from "@/components/lp/iso27001/IsoProductVisuals";
 import { IsoFaq } from "@/components/lp/iso27001/IsoFaq";
+import { CampaignChallenges } from "@/components/lp/CampaignChallenges";
+import { CampaignWorkflowVisual } from "@/components/lp/CampaignWorkflowVisual";
+import { MobileStickyCta } from "@/components/lp/MobileStickyCta";
 
 export const metadata: Metadata = {
   title: "Run ISO 27001 Without Spreadsheets | OMNiGRC",
@@ -125,7 +128,10 @@ export default function IsoLandingPage() {
           </div>
         </section>
 
-        {/* 4. Lead With Business Outcomes (Three Primary Benefits) */}
+        {/* 4. Compliance Challenges vs OMNiGRC Operating Layer */}
+        <CampaignChallenges framework="ISO27001" />
+
+        {/* 5. Lead With Business Outcomes (Three Primary Benefits) */}
         <section className="py-14 sm:py-18 bg-white border-t border-[#f7d7b0]/80">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
@@ -213,7 +219,26 @@ export default function IsoLandingPage() {
           </div>
         </section>
 
-        {/* 5. Product Screenshots & Genuine Visual Proof */}
+        {/* 6. Live Interactive Product Demonstration */}
+        <section className="py-14 sm:py-20 bg-stone-50 border-t border-stone-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div className="text-center max-w-3xl mx-auto">
+              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#f15e1c] block mb-2">
+                Interactive ISMS Workspace Demonstration
+              </span>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-stone-900 tracking-tight">
+                Inside OMNiGRC: The ISO 27001 Governance Engine
+              </h2>
+              <p className="text-sm sm:text-base text-stone-600 mt-2">
+                Explore an authentic interactive demonstration showing how Annex A controls, SoA applicability, and evidence hashes operate in practice.
+              </p>
+            </div>
+
+            <CampaignWorkflowVisual framework="ISO27001" />
+          </div>
+        </section>
+
+        {/* 7. Product Screenshots & Genuine Visual Proof */}
         <IsoProductVisuals />
 
         {/* 6. Annex A Framework Details (Below main product-benefit section) */}
@@ -413,6 +438,9 @@ export default function IsoLandingPage() {
           </div>
         </div>
       </footer>
+
+      {/* 11. Mobile Sticky Conversion Bar */}
+      <MobileStickyCta formId="lead-form" label="Book a 20-Min Demo" />
     </div>
   );
 }
