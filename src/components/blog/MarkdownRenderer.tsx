@@ -162,9 +162,9 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
                   <QuoteIcon className="w-5 h-5" />
                 )}
               </div>
-              <div className="space-y-1 text-sm sm:text-base leading-relaxed italic font-medium">
+              <div className="space-y-1.5 text-sm sm:text-base leading-relaxed italic font-medium text-justify [text-align:justify] [text-justify:inter-word]">
                 {quoteLines.map((ql, qIdx) => (
-                  <p key={qIdx}>{renderFormattedInline(ql)}</p>
+                  <p key={qIdx} className="text-justify [text-align:justify] [text-justify:inter-word]">{renderFormattedInline(ql)}</p>
                 ))}
               </div>
             </div>
@@ -181,8 +181,13 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
           const imgUrl = imgMatch[2];
           blocks.push(
             <figure key={`img-${i}`} className="my-8 space-y-2">
-              <div className="relative w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-xl bg-slate-900">
-                <img src={imgUrl} alt={altText || "Article illustration"} className="w-full max-h-[480px] object-cover" />
+              <div className="relative w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-xl bg-slate-100 dark:bg-slate-900 flex items-center justify-center">
+                <img
+                  src={imgUrl}
+                  alt={altText || "Article illustration"}
+                  loading="lazy"
+                  className="w-full h-auto max-h-[640px] object-contain mx-auto"
+                />
               </div>
               {altText && (
                 <figcaption className="text-center text-xs text-slate-500 dark:text-slate-400 italic">
@@ -263,9 +268,9 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
         blocks.push(
           <h3
             key={`h3-${i}`}
-            className="text-[17px] min-[360px]:text-[18px] min-[420px]:text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-8 sm:mt-10 mb-3 sm:mb-4 tracking-tight flex items-start sm:items-center gap-2 text-left"
+            className="text-[17px] min-[360px]:text-[18px] min-[420px]:text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-6 sm:mt-8 mb-2.5 sm:mb-3 tracking-tight flex items-start gap-2.5 text-left"
           >
-            <span className="w-1.5 h-5 rounded-full bg-[#F15E1C] shrink-0 mt-0.5 sm:mt-0" />
+            <span className="w-1.5 h-5 rounded-full bg-[#F15E1C] shrink-0 mt-0.5 sm:mt-1" />
             <span className="flex-1 min-w-0 text-left leading-snug tracking-tight [word-spacing:normal]">{renderFormattedInline(line.replace("### ", ""))}</span>
           </h3>
         );
@@ -277,7 +282,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
         blocks.push(
           <h2
             key={`h2-${i}`}
-            className="text-[21px] min-[380px]:text-[22px] min-[420px]:text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-8 sm:mt-12 mb-3.5 sm:mb-6 tracking-tight border-b border-slate-200 dark:border-slate-800 pb-3 flex items-start gap-2 sm:gap-2.5 text-left"
+            className="text-[21px] min-[380px]:text-[22px] min-[420px]:text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-8 sm:mt-10 mb-3 sm:mb-4 tracking-tight border-b border-slate-200 dark:border-slate-800 pb-2.5 flex items-start gap-2.5 sm:gap-3 text-left"
           >
             <span className="w-1.5 sm:w-2 h-6 sm:h-7 rounded-full bg-[#F15E1C] shrink-0 mt-0.5 sm:mt-1" />
             <span className="flex-1 min-w-0 text-left leading-snug tracking-tight [word-spacing:normal]">{renderFormattedInline(line.replace("## ", ""))}</span>
@@ -291,7 +296,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
         blocks.push(
           <h1
             key={`h1-${i}`}
-            className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-12 mb-6 tracking-tight"
+            className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-8 sm:mt-10 mb-4 sm:mb-5 tracking-tight"
           >
             {renderFormattedInline(line.replace("# ", ""))}
           </h1>
@@ -305,7 +310,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
         blocks.push(
           <hr
             key={`hr-${i}`}
-            className="my-10 border-t-2 border-dashed border-slate-200 dark:border-slate-800"
+            className="my-8 border-t-2 border-dashed border-slate-200 dark:border-slate-800"
           />
         );
         i++;
@@ -320,11 +325,11 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
           i++;
         }
         blocks.push(
-          <ul key={`ul-${i}`} className="my-6 space-y-2.5 text-slate-700 dark:text-slate-300">
+          <ul key={`ul-${i}`} className="my-4 space-y-2 text-slate-700 dark:text-slate-300">
             {listItems.map((item, idx) => (
               <li key={idx} className="flex items-start gap-3 leading-relaxed">
                 <span className="w-2 h-2 rounded-full bg-[#F15E1C] shrink-0 mt-2" />
-                <div>{renderFormattedInline(item)}</div>
+                <div className="flex-1 min-w-0 text-justify [text-align:justify] [text-justify:inter-word]">{renderFormattedInline(item)}</div>
               </li>
             ))}
           </ul>
@@ -340,13 +345,13 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
           i++;
         }
         blocks.push(
-          <ol key={`ol-${i}`} className="my-6 space-y-3 text-slate-700 dark:text-slate-300">
+          <ol key={`ol-${i}`} className="my-4 space-y-2.5 text-slate-700 dark:text-slate-300">
             {listItems.map((item, idx) => (
               <li key={idx} className="flex items-start gap-3 leading-relaxed">
                 <span className="w-6 h-6 rounded-full bg-[#F15E1C]/15 text-[#F15E1C] dark:text-orange-400 font-bold font-mono text-xs flex items-center justify-center shrink-0 mt-0.5 border border-[#F15E1C]/30">
                   {idx + 1}
                 </span>
-                <div className="pt-0.5">{renderFormattedInline(item)}</div>
+                <div className="flex-1 min-w-0 pt-0.5 text-justify [text-align:justify] [text-justify:inter-word]">{renderFormattedInline(item)}</div>
               </li>
             ))}
           </ol>
@@ -361,12 +366,12 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
         const imgSrc = imgMatch[2];
         blocks.push(
           <figure key={`img-${i}`} className="my-8 space-y-2">
-            <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-navy-700/60 shadow-md bg-slate-100 dark:bg-navy-950">
+            <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-navy-700/60 shadow-md bg-slate-100 dark:bg-navy-950 flex items-center justify-center">
               <img
                 src={imgSrc}
                 alt={altText || "Blog article visual illustration"}
                 loading="lazy"
-                className="w-full h-auto max-h-[480px] object-contain mx-auto"
+                className="w-full h-auto max-h-[640px] object-contain mx-auto"
               />
             </div>
             {altText && (
@@ -383,7 +388,10 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
       // 9. Paragraph
       if (line.trim().length > 0) {
         blocks.push(
-          <p key={`p-${i}`} className="my-5 text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300 text-left sm:text-justify">
+          <p
+            key={`p-${i}`}
+            className="my-4 text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300 text-justify [text-align:justify] [text-justify:inter-word]"
+          >
             {renderFormattedInline(line)}
           </p>
         );

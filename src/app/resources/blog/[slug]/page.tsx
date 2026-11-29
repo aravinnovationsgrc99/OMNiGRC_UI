@@ -67,8 +67,8 @@ export default async function BlogArticlePage({ params }: ArticlePageProps) {
 
       <main className="flex-1 w-full pt-16">
         {/* ARTICLE HEADER / HERO WITH MESH GRID */}
-        <section className="relative w-full px-4 sm:px-6 lg:px-8 py-space-section overflow-hidden border-b border-slate-200 dark:border-navy-700/60 bg-grid-mesh-adaptive">
-          <div className="max-w-4xl mx-auto">
+        <section className="relative w-full px-4 sm:px-6 lg:px-8 xl:px-12 py-space-section overflow-hidden border-b border-slate-200 dark:border-navy-700/60 bg-grid-mesh-adaptive">
+          <div className="w-full max-w-4xl lg:max-w-[88%] xl:max-w-[88%] 2xl:max-w-[1500px] mx-auto">
             {/* Breadcrumb Navigation */}
             <div className="flex items-center justify-between gap-4 mb-6">
               <Link
@@ -139,13 +139,85 @@ export default async function BlogArticlePage({ params }: ArticlePageProps) {
                   </span>
                   <span className="hidden sm:inline">{post.title}</span>
                 </>
+              ) : post.slug === "why-banking-risk-management-needs-more-than-fraud-detection" ? (
+                <>
+                  <span className="sm:hidden block">
+                    <span className="block">Why Banking Risk</span>
+                    <span className="block">Management Needs More</span>
+                    <span className="block">Than Fraud Detection</span>
+                  </span>
+                  <span className="hidden sm:inline">{post.title}</span>
+                </>
+              ) : post.slug === "how-to-build-an-effective-grc-framework-for-your-business" ? (
+                <>
+                  <span className="sm:hidden block">
+                    <span className="block">How to Build an Effective</span>
+                    <span className="block">GRC Framework</span>
+                    <span className="block">for Your Business</span>
+                  </span>
+                  <span className="hidden sm:inline">{post.title}</span>
+                </>
+              ) : post.slug === "soc-2-type-i-vs-type-ii-which-report-will-your-buyers-actually-accept" ? (
+                <>
+                  <span className="sm:hidden block">
+                    <span className="block">SOC 2 Type I vs Type II:</span>
+                    <span className="block">Which Report Will Your</span>
+                    <span className="block">Buyers Actually Accept?</span>
+                  </span>
+                  <span className="hidden sm:inline">{post.title}</span>
+                </>
+              ) : post.slug === "policy-management-in-grc-from-document-creation-to-employee-acknowledgement" ? (
+                <>
+                  <span className="sm:hidden block">
+                    <span className="block">Policy Management in GRC:</span>
+                    <span className="block">From Document Creation to</span>
+                    <span className="block">Employee Acknowledgement</span>
+                  </span>
+                  <span className="hidden sm:inline">{post.title}</span>
+                </>
+              ) : post.slug === "how-to-write-an-iso-27001-statement-of-applicability-that-passes-audit" ? (
+                <>
+                  <span className="sm:hidden block">
+                    <span className="block">How to Write an ISO 27001</span>
+                    <span className="block">Statement of Applicability</span>
+                    <span className="block">That Passes Audit</span>
+                  </span>
+                  <span className="hidden sm:inline">{post.title}</span>
+                </>
+              ) : post.slug === "difference-between-soc-2-type-1-and-type-2-which-is-right-for-your-business" ? (
+                <>
+                  <span className="sm:hidden block">
+                    <span className="block">Difference Between SOC 2 Type 1</span>
+                    <span className="block">and Type 2: Which Is Right</span>
+                    <span className="block">for Your Business?</span>
+                  </span>
+                  <span className="hidden sm:inline">{post.title}</span>
+                </>
+              ) : post.slug === "audit-readiness-in-4-steps-risk-controls-testing-and-evidence" ? (
+                <>
+                  <span className="sm:hidden block">
+                    <span className="block">Audit Readiness in 4 Steps:</span>
+                    <span className="block">Risk, Controls, Testing</span>
+                    <span className="block">and Evidence</span>
+                  </span>
+                  <span className="hidden sm:inline">{post.title}</span>
+                </>
+              ) : post.slug === "audit-evidence-collection-how-to-stop-chasing-screenshots-48-hours-before-the-audit" ? (
+                <>
+                  <span className="sm:hidden block">
+                    <span className="block">Audit Evidence Collection:</span>
+                    <span className="block">How to Stop Chasing Screenshots</span>
+                    <span className="block">48 Hours Before the Audit</span>
+                  </span>
+                  <span className="hidden sm:inline">{post.title}</span>
+                </>
               ) : (
                 post.title
               )}
             </h1>
 
             {/* Excerpt */}
-            <p className="text-base sm:text-xl text-[#5a4138] dark:text-slate-300 font-medium leading-relaxed mb-8">
+            <p className="text-base sm:text-xl text-[#5a4138] dark:text-slate-300 font-medium leading-relaxed mb-8 text-justify [text-align:justify] [text-justify:inter-word]">
               {post.excerpt}
             </p>
 
@@ -187,11 +259,11 @@ export default async function BlogArticlePage({ params }: ArticlePageProps) {
         </section>
 
         {/* COVER IMAGE & ARTICLE BODY */}
-        <section className="w-full bg-white dark:bg-[#0A111F] px-4 sm:px-6 lg:px-8 py-space-section">
-          <div className="max-w-4xl mx-auto">
+        <section className="w-full bg-white dark:bg-[#0A111F] px-4 sm:px-6 lg:px-8 xl:px-12 py-space-section">
+          <div className="w-full max-w-4xl lg:max-w-[88%] xl:max-w-[88%] 2xl:max-w-[1500px] mx-auto">
             {/* Cover Image */}
-            {post.coverImage && (
-              <div className="relative w-full aspect-[16/9] rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg sm:shadow-xl mb-8 sm:mb-12 border border-slate-200 dark:border-navy-700/80 bg-slate-50 dark:bg-navy-950/60">
+            {post.coverImage && !post.content.includes(post.coverImage) && (
+              <div className="relative w-full aspect-[16/9] max-h-[560px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg sm:shadow-xl mb-8 sm:mb-12 border border-slate-200 dark:border-navy-700/80 bg-slate-50 dark:bg-navy-950/60">
                 <img
                   src={post.coverImage}
                   alt={post.coverImageAlt || post.title}
