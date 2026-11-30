@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageHero } from "@/components/layout/PageHero";
@@ -10,6 +11,7 @@ import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Send, CheckCircle2, Shield, Lock } from "lucide-react";
 
 export default function ContactUsPage() {
+  const router = useRouter();
   const [submitted, setSubmitted] = useState(false);
   const [agree, setAgree] = useState(false);
   const [agreeError, setAgreeError] = useState(false);
@@ -28,6 +30,7 @@ export default function ContactUsPage() {
       return;
     }
 
+    if (isSubmitting) return;
     setIsSubmitting(true);
     try {
       const res = await fetch("/api/demo-requests", {
@@ -47,7 +50,33 @@ export default function ContactUsPage() {
       if (!res.ok || !data.success) {
         throw new Error(data.error || "Failed to send message");
       }
-      setSubmitted(true);
+
+      // Safe non-PII Google conversion event dispatch upon verified API acceptance
+      if (typeof window !== "undefined" && typeof (window as any).gtag === "function") {
+        try {
+          (window as any).gtag("event", "generate_lead", {
+            event_category: "Lead Generation",
+            event_label: "Contact Us Form",
+            source_page: "/contact-us",
+            value: 1,
+          });
+
+          const adsTagId = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID || "AW-18503231155";
+          const adsConversionLabel = process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL;
+          if (adsConversionLabel) {
+            (window as any).gtag("event", "conversion", {
+              send_to: `${adsTagId}/${adsConversionLabel}`,
+              value: 1.0,
+              currency: "INR",
+              source_page: "/contact-us",
+            });
+          }
+        } catch (trackingErr) {
+          console.warn("Analytics event dispatch notice:", trackingErr);
+        }
+      }
+
+      router.push("/thank-you");
     } catch (err: any) {
       setSubmitError(err.message || "Failed to send message. Please try again.");
     } finally {

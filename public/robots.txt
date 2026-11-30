@@ -1,0 +1,31 @@
+# =========================================================================
+# OMNiGRC Robots Configuration
+# https://www.omnigrc.co/
+# =========================================================================
+
+# Google Ads Desktop Crawler (Quality score, ad review, landing page verification)
+User-agent: AdsBot-Google
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+# Google Ads Mobile Crawler (Mobile landing page verification)
+User-agent: AdsBot-Google-Mobile
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+# Googlebot Primary Search Crawler
+User-agent: Googlebot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+# General Search Engine Crawlers
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+# Sitemap
+Sitemap: https://www.omnigrc.co/sitemap.xml

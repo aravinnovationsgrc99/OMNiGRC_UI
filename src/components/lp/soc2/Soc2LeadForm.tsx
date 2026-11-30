@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ShieldCheck,
   CheckCircle2,
@@ -67,6 +68,7 @@ const BLOCKED_PERSONAL_DOMAINS = new Set([
 ]);
 
 export const Soc2LeadForm: React.FC = () => {
+  const router = useRouter();
   const [formData, setFormData] = useState<FormState>({
     fullName: "",
     workEmail: "",
@@ -133,6 +135,7 @@ export const Soc2LeadForm: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
 
     if (!validate()) {
       const firstErrorKey = Object.keys(errors)[0];
@@ -208,6 +211,7 @@ export const Soc2LeadForm: React.FC = () => {
 
       setSubmittedData({ ...formData });
       setIsSuccess(true);
+      router.push("/thank-you");
     } catch (err: any) {
       setSubmitError(
         err?.message ||

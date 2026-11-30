@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef } from "react";
+import { useRouter } from "next/navigation";
 import {
   ShieldCheck,
   CheckCircle2,
@@ -47,6 +48,7 @@ const COUNTRY_CODES = [
 ];
 
 export const DpdpLeadForm: React.FC = () => {
+  const router = useRouter();
   const [formData, setFormData] = useState<FormState>({
     fullName: "",
     workEmail: "",
@@ -118,6 +120,7 @@ export const DpdpLeadForm: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setSubmitError(null);
 
     if (!validate()) {
@@ -184,6 +187,7 @@ export const DpdpLeadForm: React.FC = () => {
 
       setSubmittedData({ ...formData });
       setIsSuccess(true);
+      router.push("/thank-you");
     } catch (err: any) {
       setSubmitError(err.message || "An unexpected error occurred. Please try again.");
     } finally {

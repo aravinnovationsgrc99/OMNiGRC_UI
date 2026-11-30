@@ -73,6 +73,7 @@ export default function DemoPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setSubmitError("");
     const newErrors: { [key: string]: string } = {};
 
@@ -142,6 +143,31 @@ export default function DemoPage() {
       const data = await res.json();
       if (!res.ok || !data.success) {
         throw new Error(data.error || "Failed to submit request");
+      }
+
+      // Safe non-PII Google conversion event dispatch upon verified API acceptance
+      if (typeof window !== "undefined" && typeof (window as any).gtag === "function") {
+        try {
+          (window as any).gtag("event", "generate_lead", {
+            event_category: "Lead Generation",
+            event_label: "Request a Demo Form",
+            source_page: "/demo",
+            value: 1,
+          });
+
+          const adsTagId = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID || "AW-18503231155";
+          const adsConversionLabel = process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL;
+          if (adsConversionLabel) {
+            (window as any).gtag("event", "conversion", {
+              send_to: `${adsTagId}/${adsConversionLabel}`,
+              value: 1.0,
+              currency: "INR",
+              source_page: "/demo",
+            });
+          }
+        } catch (trackingErr) {
+          console.warn("Analytics event dispatch notice:", trackingErr);
+        }
       }
 
       router.push("/thank-you");
