@@ -145,13 +145,33 @@ function categorizeSupabaseError(
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
-
-    // 1. Anti-spam honeypot defense
-    if (body.hp_field && body.hp_field.trim() !== "") {
+    let body: any;
+    try {
+      body = await request.json();
+    } catch {
       return NextResponse.json(
-        { success: false, error: "Automated submission rejected" },
+        { success: false, error: "Invalid JSON request payload" },
         { status: 400 }
+      );
+    }
+
+    if (!body || typeof body !== "object") {
+      return NextResponse.json(
+        { success: false, error: "Invalid request payload" },
+        { status: 400 }
+      );
+    }
+
+    // 1. Anti-spam honeypot defense (silent discard without database check or insertion)
+    const honeypot = body.hp_field || body.hpField || body.website_hp || body.website;
+    if (honeypot && typeof honeypot === "string" && honeypot.trim() !== "") {
+      return NextResponse.json(
+        {
+          success: true,
+          message: "Partnership enquiry submitted successfully.",
+          discarded: true,
+        },
+        { status: 200 }
       );
     }
 
@@ -166,10 +186,10 @@ export async function POST(request: NextRequest) {
     const partnershipInterest = sanitizeParam(body.partnership_interest, 3000);
     const additionalMessage = sanitizeParam(body.additional_message, 3000);
 
-    // 2. Required field validation
-    if (!fullName) {
+    // 2. Required field & format validation
+    if (!fullName || fullName.length < 2) {
       return NextResponse.json(
-        { success: false, error: "Full Name is required" },
+        { success: false, error: "Full Name is required (min 2 characters)" },
         { status: 400 }
       );
     }
@@ -217,6 +237,16 @@ export async function POST(request: NextRequest) {
     if (!partnershipType) {
       return NextResponse.json(
         { success: false, error: "Please select a Partnership Type" },
+        { status: 400 }
+      );
+    }
+
+    if (!PARTNERSHIP_TYPES.includes(partnershipType as any)) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: `Please select a valid Partnership Type (${PARTNERSHIP_TYPES.join(", ")})`,
+        },
         { status: 400 }
       );
     }

@@ -79,10 +79,18 @@ export function middleware(request: NextRequest) {
     const serializedCookie = serializeAttributionCookie(updatedAttribution);
     const cookieOpts = getAttributionCookieOptions();
 
-    // Prevent redirect loops:
-    // If the visitor is already on /demo, DO NOT redirect.
-    // Simply attach the updated attribution cookie to the response and proceed.
-    if (pathname === "/demo") {
+    // Prevent redirect loops & preserve dedicated conversion destinations:
+    // When arriving at /demo, /become-a-partner, or /lp/*, DO NOT redirect away.
+    // Attach the updated attribution cookie to the response and proceed to render the intended destination.
+    const isDirectCampaignDestination =
+      pathname === "/demo" ||
+      pathname.startsWith("/demo/") ||
+      pathname === "/become-a-partner" ||
+      pathname.startsWith("/become-a-partner/") ||
+      pathname.startsWith("/lp/") ||
+      pathname === "/lp";
+
+    if (isDirectCampaignDestination) {
       const response = NextResponse.next();
       response.cookies.set({
         name: cookieOpts.name,
@@ -96,7 +104,7 @@ export function middleware(request: NextRequest) {
       return response;
     }
 
-    // When arriving at any non-/demo page with campaign parameters:
+    // When arriving at any non-dedicated page (e.g. /, /about-us, /solutions/*) with campaign parameters:
     // Capture attribution in cookie and redirect to /demo
     const redirectUrl = new URL("/demo", request.url);
     redirectUrl.search = request.nextUrl.search; // Preserve query parameters for client tag visibility
