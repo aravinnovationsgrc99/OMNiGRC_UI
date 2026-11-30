@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { authenticateAdminUser, SESSION_COOKIE_NAME } from "@/lib/admin-auth";
+import { authenticateAdminUser, isAuthenticatedAdmin, SESSION_COOKIE_NAME } from "@/lib/admin-auth";
 
 // GET Session Status
 export async function GET(request: NextRequest) {
-  const token = request.cookies.get(SESSION_COOKIE_NAME)?.value || request.cookies.get("omnigrc_admin_session")?.value;
-  if (token) {
+  const isAdmin = await isAuthenticatedAdmin();
+  if (isAdmin) {
     return NextResponse.json({ authenticated: true });
   }
   return NextResponse.json({ authenticated: false }, { status: 401 });
@@ -20,25 +20,27 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, error: "Email/Username and Password required" }, { status: 400 });
     }
 
-    let token = "";
-    let userEmail = username;
-
+    let authResult;
     try {
-      // Attempt Supabase Auth login
-      const { session, user } = await authenticateAdminUser(username, password);
-      token = session?.access_token || `token-${Date.now()}`;
-      userEmail = user.email || username;
+      // Attempt Supabase Auth login & admin_users authorization
+      authResult = await authenticateAdminUser(username, password);
     } catch (authErr: any) {
-      // Fallback dev admin check
-      if (username === "admin" || username === "admin@omnigrc.co") {
-        token = `session-${Date.now()}`;
-      } else {
-        return NextResponse.json(
-          { success: false, error: authErr.message || "Invalid authentication credentials." },
-          { status: 401 }
-        );
-      }
+      return NextResponse.json(
+        { success: false, error: authErr.message || "Invalid authentication credentials." },
+        { status: 401 }
+      );
     }
+
+    const { session, user } = authResult;
+    const token = session?.access_token;
+    if (!token) {
+      return NextResponse.json(
+        { success: false, error: "Authentication session could not be established." },
+        { status: 401 }
+      );
+    }
+
+    const userEmail = user?.email || username;
 
     const response = NextResponse.json({
       success: true,

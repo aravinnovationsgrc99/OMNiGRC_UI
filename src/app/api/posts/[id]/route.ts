@@ -51,7 +51,7 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
 // Protected DELETE endpoint for removing post
 export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
   try {
-    const isAdmin = isAuthenticatedAdmin();
+    const isAdmin = await isAuthenticatedAdmin();
     if (!isAdmin) {
       return NextResponse.json({ success: false, error: "Unauthorized access" }, { status: 401 });
     }

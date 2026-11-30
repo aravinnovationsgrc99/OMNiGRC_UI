@@ -2,6 +2,24 @@ import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { createClient as createStandardClient } from "@supabase/supabase-js";
 
+/**
+ * Custom fetch wrapper to support both legacy JWT keys and new Supabase keys (sb_publishable_, sb_secret_).
+ * In @supabase/supabase-js@2.116.0, this.fetch omits { omitApiKeyAsBearer: true }, causing it to attach
+ * "Authorization: Bearer sb_..." to PostgREST calls which PostgREST rejects with 401 "Invalid API key".
+ * Stripping the invalid Bearer header allows Supabase's API Gateway to accept the apikey header cleanly.
+ */
+const safeSupabaseFetch: typeof fetch = async (input, init) => {
+  if (init?.headers) {
+    const headers = new Headers(init.headers);
+    const authHeader = headers.get("Authorization");
+    if (authHeader && authHeader.startsWith("Bearer sb_")) {
+      headers.delete("Authorization");
+      init = { ...init, headers };
+    }
+  }
+  return fetch(input, init);
+};
+
 export function createSupabaseServerClient() {
   const cookieStore = cookies();
   const rawUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
@@ -18,6 +36,9 @@ export function createSupabaseServerClient() {
   const url = rawUrl.replace(/\/+$/, "");
 
   return createServerClient(url, rawAnonKey, {
+    global: {
+      fetch: safeSupabaseFetch,
+    },
     cookies: {
       get(name: string) {
         return cookieStore.get(name)?.value;
@@ -59,7 +80,10 @@ export function getSupabaseServiceRoleClient() {
   const url = rawUrl.replace(/\/+$/, "");
 
   return createStandardClient(url, serviceKey, {
-    auth: { autoRefreshToken: false, persistSession: false }
+    auth: { autoRefreshToken: false, persistSession: false },
+    global: {
+      fetch: safeSupabaseFetch,
+    },
   });
 }
 

@@ -66,10 +66,6 @@ export async function isAuthenticatedAdmin(): Promise<boolean> {
     const { data: { user }, error } = await supabase.auth.getUser();
 
     if (error || !user) {
-      // Fallback check for dev session token if Supabase SSR cookie is set
-      if (token && token.startsWith("session-")) {
-        return true;
-      }
       return false;
     }
 
