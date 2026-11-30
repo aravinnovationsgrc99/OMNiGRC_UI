@@ -1,7 +1,7 @@
 -- =========================================================================
 -- OMNiGRC GOOGLE ADS UTM & GCLID ATTRIBUTION SCHEMA MIGRATION
 -- Adds 6 nullable attribution columns and performance indexes to demo_requests
--- Fully idempotent and non-destructive
+-- Fully idempotent, non-destructive, and safely reloads PostgREST schema cache
 -- =========================================================================
 
 -- 1. Add Attribution Columns to public.demo_requests
@@ -25,3 +25,7 @@ COMMENT ON COLUMN public.demo_requests.utm_campaign IS 'Individual campaign name
 COMMENT ON COLUMN public.demo_requests.utm_term IS 'Search keyword or targeting term';
 COMMENT ON COLUMN public.demo_requests.utm_content IS 'Differentiates ads or links pointing to the same URL (e.g. ad1, hero_cta)';
 COMMENT ON COLUMN public.demo_requests.gclid IS 'Google Click Identifier for offline conversion tracking and attribution';
+
+-- 4. Reload PostgREST Schema Cache Immediately
+NOTIFY pgrst, 'reload schema';
+

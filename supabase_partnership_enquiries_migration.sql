@@ -47,41 +47,81 @@ ALTER TABLE public.partnership_enquiries ENABLE ROW LEVEL SECURITY;
 
 -- 4. RLS Policies
 -- Allow anonymous public submissions (Insert Only)
-DO $$
-BEGIN
-    IF NOT EXISTS (
-        SELECT 1 FROM pg_policies 
-        WHERE tablename = 'partnership_enquiries' 
-          AND policyname = 'Allow public anonymous partnership enquiry submissions'
-    ) THEN
-        CREATE POLICY "Allow public anonymous partnership enquiry submissions"
-            ON public.partnership_enquiries
-            FOR INSERT
-            TO anon, authenticated
-            WITH CHECK (true);
-    END IF;
-END $$;
+DROP POLICY IF EXISTS "Allow public anonymous partnership enquiry submissions" ON public.partnership_enquiries;
+CREATE POLICY "Allow public anonymous partnership enquiry submissions"
+    ON public.partnership_enquiries
+    FOR INSERT
+    TO anon, authenticated
+    WITH CHECK (true);
 
--- Allow service role and authenticated administrative users full access
-DO $$
-BEGIN
-    IF NOT EXISTS (
-        SELECT 1 FROM pg_policies 
-        WHERE tablename = 'partnership_enquiries' 
-          AND policyname = 'Allow service role full management of partnership enquiries'
-    ) THEN
-        CREATE POLICY "Allow service role full management of partnership enquiries"
-            ON public.partnership_enquiries
-            FOR ALL
-            TO service_role
-            USING (true)
-            WITH CHECK (true);
-    END IF;
-END $$;
+-- Allow authenticated admin users to read partnership enquiries
+DROP POLICY IF EXISTS "Admin users select partnership enquiries" ON public.partnership_enquiries;
+CREATE POLICY "Admin users select partnership enquiries"
+    ON public.partnership_enquiries
+    FOR SELECT
+    TO authenticated
+    USING (
+        EXISTS (
+            SELECT 1 FROM public.admin_users
+            WHERE public.admin_users.user_id = auth.uid()
+        )
+    );
 
--- 5. Documentation Comments
+-- Allow authenticated admin users to update partnership enquiries (status, notes)
+DROP POLICY IF EXISTS "Admin users update partnership enquiries" ON public.partnership_enquiries;
+CREATE POLICY "Admin users update partnership enquiries"
+    ON public.partnership_enquiries
+    FOR UPDATE
+    TO authenticated
+    USING (
+        EXISTS (
+            SELECT 1 FROM public.admin_users
+            WHERE public.admin_users.user_id = auth.uid()
+        )
+    )
+    WITH CHECK (
+        EXISTS (
+            SELECT 1 FROM public.admin_users
+            WHERE public.admin_users.user_id = auth.uid()
+        )
+    );
+
+-- Allow service role full management of partnership enquiries
+DROP POLICY IF EXISTS "Allow service role full management of partnership enquiries" ON public.partnership_enquiries;
+CREATE POLICY "Allow service role full management of partnership enquiries"
+    ON public.partnership_enquiries
+    FOR ALL
+    TO service_role
+    USING (true)
+    WITH CHECK (true);
+
+-- 5. Automatic updated_at Timestamp Trigger
+CREATE OR REPLACE FUNCTION public.handle_partnership_enquiries_updated_at()
+RETURNS TRIGGER AS $$
+BEGIN
+    NEW.updated_at = NOW();
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_partnership_enquiries_updated_at ON public.partnership_enquiries;
+CREATE TRIGGER trg_partnership_enquiries_updated_at
+    BEFORE UPDATE ON public.partnership_enquiries
+    FOR EACH ROW
+    EXECUTE FUNCTION public.handle_partnership_enquiries_updated_at();
+
+-- 6. Grant Table Permissions
+GRANT ALL ON TABLE public.partnership_enquiries TO service_role;
+GRANT INSERT ON TABLE public.partnership_enquiries TO anon, authenticated;
+GRANT SELECT, UPDATE ON TABLE public.partnership_enquiries TO authenticated;
+
+-- 7. Documentation Comments
 COMMENT ON TABLE public.partnership_enquiries IS 'Lead intake and partnership application submissions for OMNiGRC partner ecosystem';
 COMMENT ON COLUMN public.partnership_enquiries.partnership_type IS 'Category of partnership: Advisory, Technology, Channel, MSSP, or Other';
 COMMENT ON COLUMN public.partnership_enquiries.customer_base IS 'Estimated number of customer organizations represented by the partner';
 COMMENT ON COLUMN public.partnership_enquiries.status IS 'Pipeline status: NEW, IN_REVIEW, CONTACTED, QUALIFIED, CLOSED';
+
+-- 8. Reload PostgREST Schema Cache Immediately
+NOTIFY pgrst, 'reload schema';
+
 
