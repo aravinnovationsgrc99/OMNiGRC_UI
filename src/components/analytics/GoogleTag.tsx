@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Script from "next/script";
 
 declare global {
@@ -22,61 +23,26 @@ function getValidTagId(): string {
 }
 
 export function GoogleTag() {
-  const [loadScript, setLoadScript] = useState(false);
   const tagId = getValidTagId();
+  const pathname = usePathname();
+  const prevPathnameRef = useRef<string | null>(null);
 
   useEffect(() => {
-    window.dataLayer = window.dataLayer || [];
-    window.gtag =
-      window.gtag ||
-      function () {
-        window.dataLayer.push(arguments);
-      };
-    window.gtag("js", new Date());
-    window.gtag("config", tagId);
-
-    let idleTimer: any;
-    let didTrigger = false;
-
-    const cleanup = () => {
-      window.removeEventListener("scroll", triggerLoad);
-      window.removeEventListener("click", triggerLoad);
-      window.removeEventListener("touchstart", triggerLoad);
-      window.removeEventListener("mousemove", triggerLoad);
-      if ("cancelIdleCallback" in window && typeof idleTimer === "number") {
-        (window as any).cancelIdleCallback(idleTimer);
-      } else if (idleTimer) {
-        clearTimeout(idleTimer);
-      }
-    };
-
-    const triggerLoad = () => {
-      if (didTrigger) return;
-      didTrigger = true;
-      cleanup();
-      setLoadScript(true);
-    };
-
-    window.addEventListener("scroll", triggerLoad, { passive: true, once: true });
-    window.addEventListener("click", triggerLoad, { passive: true, once: true });
-    window.addEventListener("touchstart", triggerLoad, { passive: true, once: true });
-    window.addEventListener("mousemove", triggerLoad, { passive: true, once: true });
-
-    if ("requestIdleCallback" in window) {
-      idleTimer = (window as any).requestIdleCallback(
-        () => {
-          idleTimer = setTimeout(triggerLoad, 6000);
-        },
-        { timeout: 8000 }
-      );
-    } else {
-      idleTimer = setTimeout(triggerLoad, 8000);
+    if (prevPathnameRef.current === null) {
+      prevPathnameRef.current = pathname;
+      return;
     }
 
-    return () => {
-      cleanup();
-    };
-  }, [tagId]);
+    if (prevPathnameRef.current !== pathname) {
+      prevPathnameRef.current = pathname;
+      if (typeof window !== "undefined" && typeof window.gtag === "function") {
+        window.gtag("config", tagId, {
+          page_path: pathname,
+          page_location: window.location.href,
+        });
+      }
+    }
+  }, [pathname, tagId]);
 
   return (
     <>
@@ -85,18 +51,17 @@ export function GoogleTag() {
           __html: `
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
+            window.gtag = window.gtag || gtag;
             gtag('js', new Date());
             gtag('config', '${tagId}');
           `,
         }}
       />
-      {loadScript && (
-        <Script
-          id="google-gtag-loader"
-          src={`https://www.googletagmanager.com/gtag/js?id=${tagId}`}
-          strategy="afterInteractive"
-        />
-      )}
+      <Script
+        id="google-gtag-loader"
+        src={`https://www.googletagmanager.com/gtag/js?id=${tagId}`}
+        strategy="afterInteractive"
+      />
     </>
   );
 }

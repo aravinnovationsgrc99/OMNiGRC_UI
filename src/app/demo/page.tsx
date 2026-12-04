@@ -145,31 +145,7 @@ export default function DemoPage() {
         throw new Error(data.error || "Failed to submit request");
       }
 
-      // Safe non-PII Google conversion event dispatch upon verified API acceptance
-      if (typeof window !== "undefined" && typeof (window as any).gtag === "function") {
-        try {
-          (window as any).gtag("event", "generate_lead", {
-            event_category: "Lead Generation",
-            event_label: "Request a Demo Form",
-            source_page: "/demo",
-            value: 1,
-          });
-
-          const adsTagId = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID || "AW-18503231155";
-          const adsConversionLabel = process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL;
-          if (adsConversionLabel) {
-            (window as any).gtag("event", "conversion", {
-              send_to: `${adsTagId}/${adsConversionLabel}`,
-              value: 1.0,
-              currency: "INR",
-              source_page: "/demo",
-            });
-          }
-        } catch (trackingErr) {
-          console.warn("Analytics event dispatch notice:", trackingErr);
-        }
-      }
-
+      // Conversion is tracked by Google Ads AW-18503231155 URL-based rule on /thank-you
       router.push("/thank-you");
     } catch (err: any) {
       setSubmitError(err.message || "Failed to submit request. Please try again.");

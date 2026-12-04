@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -47,9 +47,6 @@ export const IsoLeadForm: React.FC = () => {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSuccess, setIsSuccess] = useState(false);
   const [submittedData, setSubmittedData] = useState<FormState | null>(null);
-
-  // Conversion tracking ref ensures event fires exactly once per confirmed lead
-  const hasFiredConversionRef = useRef(false);
 
   const validate = (): boolean => {
     const newErrors: FormErrors = {};
@@ -133,38 +130,7 @@ export const IsoLeadForm: React.FC = () => {
         throw new Error(data.error || "Unable to submit request. Please try again or email us directly at contact@omnigrc.co.");
       }
 
-      // Safe non-PII Google conversion event dispatch upon verified API acceptance
-      if (typeof window !== "undefined" && typeof (window as any).gtag === "function" && !hasFiredConversionRef.current) {
-        hasFiredConversionRef.current = true;
-        try {
-          // Standard lead generation event without PII
-          (window as any).gtag("event", "generate_lead", {
-            event_category: "Lead Generation",
-            event_label: "ISO 27001 Google Ads Landing Page",
-            source_page: "/lp/iso-27001",
-            framework: "ISO 27001",
-            value: 1,
-          });
-
-          // Google Ads conversion event with route-specific or general fallback label
-          const adsTagId = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID || "AW-18503231155";
-          const adsConversionLabel =
-            process.env.NEXT_PUBLIC_GOOGLE_ADS_ISO_CONVERSION_LABEL ||
-            process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL;
-
-          if (adsConversionLabel) {
-            (window as any).gtag("event", "conversion", {
-              send_to: `${adsTagId}/${adsConversionLabel}`,
-              value: 1.0,
-              currency: "INR",
-              source_page: "/lp/iso-27001",
-            });
-          }
-        } catch (trackingErr) {
-          console.warn("Analytics event dispatch notice:", trackingErr);
-        }
-      }
-
+      // Conversion is tracked by Google Ads AW-18503231155 URL-based rule on /thank-you
       setSubmittedData({ ...formData });
       setIsSuccess(true);
       router.push("/thank-you");
@@ -190,7 +156,6 @@ export const IsoLeadForm: React.FC = () => {
     setSubmitError(null);
     setIsSuccess(false);
     setSubmittedData(null);
-    hasFiredConversionRef.current = false;
   };
 
   if (isSuccess && submittedData) {

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   ShieldCheck,
@@ -22,6 +22,7 @@ interface FormState {
   countryCode: string;
   phoneNumber: string;
   companyName: string;
+  hp_field?: string;
 }
 
 interface FormErrors {
@@ -55,6 +56,7 @@ export const DpdpLeadForm: React.FC = () => {
     countryCode: "+91",
     phoneNumber: "",
     companyName: "",
+    hp_field: "",
   });
 
   const [errors, setErrors] = useState<FormErrors>({});
@@ -63,10 +65,7 @@ export const DpdpLeadForm: React.FC = () => {
   const [isSuccess, setIsSuccess] = useState(false);
   const [submittedData, setSubmittedData] = useState<FormState | null>(null);
 
-  // Conversion tracking ref ensures event fires exactly once per confirmed lead
-  const hasFiredConversionRef = useRef(false);
-
-  const validate = (): boolean => {
+  const validate = (): FormErrors => {
     const newErrors: FormErrors = {};
 
     // Full name validation
@@ -104,7 +103,7 @@ export const DpdpLeadForm: React.FC = () => {
     }
 
     setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    return newErrors;
   };
 
   const handleInputChange = (field: keyof FormState, value: string) => {
@@ -123,7 +122,17 @@ export const DpdpLeadForm: React.FC = () => {
     if (isSubmitting) return;
     setSubmitError(null);
 
-    if (!validate()) {
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      const fieldIdMap: Record<keyof FormErrors, string> = {
+        fullName: "dpdp-full-name",
+        workEmail: "dpdp-work-email",
+        phoneNumber: "dpdp-phone-number",
+        companyName: "dpdp-company-name",
+      };
+      const firstErrorKey = Object.keys(validationErrors)[0] as keyof FormErrors;
+      const targetEl = document.getElementById(fieldIdMap[firstErrorKey]);
+      if (targetEl) targetEl.focus();
       return;
     }
 
@@ -144,6 +153,7 @@ export const DpdpLeadForm: React.FC = () => {
           message: "DPDP Compliance Software Demo Request (Google Ads Landing Page)",
           request_type: "DEMO",
           source_page: "/lp/dpdp-compliance",
+          hp_field: formData.hp_field,
         }),
       });
 
@@ -153,38 +163,7 @@ export const DpdpLeadForm: React.FC = () => {
         throw new Error(data.error || "We could not submit your request. Please try again.");
       }
 
-      // Safe non-PII Google conversion event dispatch upon verified API acceptance
-      if (typeof window !== "undefined" && typeof window.gtag === "function" && !hasFiredConversionRef.current) {
-        hasFiredConversionRef.current = true;
-        try {
-          // Standard lead generation event without PII
-          window.gtag("event", "generate_lead", {
-            event_category: "Lead Generation",
-            event_label: "DPDP Google Ads Landing Page",
-            source_page: "/lp/dpdp-compliance",
-            framework: "DPDP",
-            value: 1,
-          });
-
-          // Google Ads conversion event with route-specific or general fallback label
-          const adsTagId = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID || "AW-18503231155";
-          const adsConversionLabel =
-            process.env.NEXT_PUBLIC_GOOGLE_ADS_DPDP_CONVERSION_LABEL ||
-            process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL;
-
-          if (adsConversionLabel) {
-            window.gtag("event", "conversion", {
-              send_to: `${adsTagId}/${adsConversionLabel}`,
-              value: 1.0,
-              currency: "INR",
-              source_page: "/lp/dpdp-compliance",
-            });
-          }
-        } catch (trackingErr) {
-          console.warn("Analytics event dispatch notice:", trackingErr);
-        }
-      }
-
+      // Conversion is tracked by Google Ads AW-18503231155 URL-based rule on /thank-you
       setSubmittedData({ ...formData });
       setIsSuccess(true);
       router.push("/thank-you");
@@ -202,19 +181,19 @@ export const DpdpLeadForm: React.FC = () => {
       countryCode: "+91",
       phoneNumber: "",
       companyName: "",
+      hp_field: "",
     });
     setErrors({});
     setSubmitError(null);
     setIsSuccess(false);
     setSubmittedData(null);
-    hasFiredConversionRef.current = false;
   };
 
   if (isSuccess && submittedData) {
     return (
       <div
         id="lead-form"
-        className="w-full bg-white dark:bg-[#16233F] border border-teal-500/40 dark:border-teal-500/50 rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden"
+        className="w-full scroll-mt-24 bg-white dark:bg-[#16233F] border border-teal-500/40 dark:border-teal-500/50 rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden"
         role="region"
         aria-live="polite"
         aria-label="Demo request confirmation"
@@ -222,48 +201,47 @@ export const DpdpLeadForm: React.FC = () => {
         <div className="absolute top-0 right-0 w-32 h-32 bg-teal-500/10 rounded-full blur-2xl pointer-events-none" />
 
         <div className="text-center space-y-4">
-          <div className="inline-flex p-3 rounded-full bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-[#2E936F] dark:text-teal-300">
+          <div className="inline-flex p-3 rounded-full bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-[#006c4d] dark:text-teal-300">
             <CheckCircle2 className="w-8 h-8" />
           </div>
 
           <div>
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#2E936F] dark:text-teal-400">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#006c4d] dark:text-teal-400">
               REQUEST RECEIVED
             </span>
-            <h3 className="text-xl sm:text-2xl font-extrabold text-navy-900 dark:text-white mt-1">
-              Your DPDP Demo is Booked
-            </h3>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-navy-900 dark:text-white mt-1">
+              Demo Request Submitted
+            </h2>
           </div>
 
           <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-md mx-auto">
-            Thank you, <strong className="text-navy-900 dark:text-white">{submittedData.fullName}</strong>. A dedicated
-            OMNiGRC privacy specialist will review your organisation ({submittedData.companyName}) and share walkthrough
-            scheduling options.
+            Thank you, <strong className="text-navy-900 dark:text-white">{submittedData.fullName}</strong>. Our team will review your enquiry for {submittedData.companyName} and follow up directly to arrange your 20-minute demo.
           </p>
 
           <div className="p-4 rounded-xl bg-slate-50 dark:bg-navy-900/80 border border-slate-200 dark:border-navy-700/80 text-left text-xs space-y-2 max-w-md mx-auto">
-            <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
-              <span>Confirmation sent to:</span>
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>Email recorded:</span>
               <strong className="text-navy-900 dark:text-slate-200 font-mono text-[11px]">
                 {submittedData.workEmail}
               </strong>
             </div>
-            <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
               <span>Primary contact:</span>
               <strong className="text-navy-900 dark:text-slate-200 font-mono text-[11px]">
                 {submittedData.countryCode} {submittedData.phoneNumber}
               </strong>
             </div>
-            <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
-              <span>Response SLA:</span>
-              <span className="text-[#2E936F] dark:text-teal-400 font-bold">Within 1 business day</span>
+            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
+              <span>Next step:</span>
+              <span className="text-[#006c4d] dark:text-teal-400 font-bold">OMNiGRC team review &amp; follow-up</span>
             </div>
           </div>
 
           <div className="pt-2">
             <button
+              type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-navy-900 dark:hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-navy-900 dark:hover:text-white transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Submit another inquiry
@@ -278,23 +256,23 @@ export const DpdpLeadForm: React.FC = () => {
     <div
       id="lead-form"
       tabIndex={-1}
-      className="w-full bg-white dark:bg-[#16233F]/95 border border-slate-200 dark:border-navy-700/80 rounded-2xl p-5 sm:p-7 shadow-xl backdrop-blur-md relative focus:outline-none"
+      className="w-full scroll-mt-24 bg-white dark:bg-[#16233F]/95 border border-slate-200 dark:border-navy-700/80 rounded-2xl p-5 sm:p-7 shadow-xl backdrop-blur-md relative focus:outline-none"
     >
       {/* Lead Form Header */}
       <div className="mb-5">
-        <div className="flex items-center justify-between mb-1">
-          <span className="font-mono text-[11px] font-bold tracking-wider uppercase text-[#D4521A] dark:text-amber">
-            EXCLUSIVE WALKTHROUGH
+        <div className="flex items-center justify-between mb-1.5 gap-2">
+          <span className="font-mono text-[11px] font-bold tracking-wider uppercase text-[#b83d00] dark:text-amber">
+            20-MINUTE WALKTHROUGH
           </span>
-          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2E936F] dark:text-teal-400 bg-teal-50 dark:bg-teal-950/40 px-2 py-0.5 rounded-full border border-teal-200/60 dark:border-teal-800/60">
-            <ShieldCheck className="w-3 h-3" /> 30-Min Session
+          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#006c4d] dark:text-teal-400 bg-teal-50 dark:bg-teal-950/40 px-2.5 py-0.5 rounded-full border border-teal-200/70 dark:border-teal-800/60">
+            <ShieldCheck className="w-3 h-3" /> 20-Min Demo
           </span>
         </div>
-        <h3 className="text-lg sm:text-xl font-extrabold text-navy-900 dark:text-white tracking-tight">
+        <h2 className="text-lg sm:text-xl font-extrabold text-navy-900 dark:text-white tracking-tight">
           Request a DPDP Software Walkthrough
-        </h3>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-          See live consent workflows, vendor registers, and audit evidence logging.
+        </h2>
+        <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
+          Explore DPDP asset visibility, vendor registers, and safeguard mapping in a 20-minute demo.
         </p>
       </div>
 
@@ -315,6 +293,20 @@ export const DpdpLeadForm: React.FC = () => {
 
       {/* Form Element */}
       <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
+        {/* Anti-spam honeypot */}
+        <div className="hidden" aria-hidden="true">
+          <label htmlFor="dpdp-hp_field">Do not fill this field</label>
+          <input
+            type="text"
+            id="dpdp-hp_field"
+            name="hp_field"
+            value={formData.hp_field || ""}
+            onChange={(e) => handleInputChange("hp_field", e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </div>
+
         {/* Field 1: Full Name */}
         <div>
           <label
@@ -339,15 +331,15 @@ export const DpdpLeadForm: React.FC = () => {
               onChange={(e) => handleInputChange("fullName", e.target.value)}
               aria-invalid={!!errors.fullName}
               aria-describedby={errors.fullName ? "dpdp-name-error" : undefined}
-              className={`w-full pl-9 pr-3 py-2.5 text-xs sm:text-sm rounded-xl border bg-slate-50/50 dark:bg-navy-900/60 text-navy-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 transition-all disabled:opacity-60 ${
+              className={`w-full pl-9 pr-3 py-2.5 text-base sm:text-sm rounded-xl border bg-slate-50/50 dark:bg-navy-900/60 text-navy-900 dark:text-white placeholder-slate-500 focus:outline-none focus:ring-2 transition-all disabled:opacity-60 ${
                 errors.fullName
                   ? "border-red-400 dark:border-red-500 focus:ring-red-400"
-                  : "border-slate-200 dark:border-navy-700 focus:ring-[#2E936F] dark:focus:ring-teal focus:border-transparent"
+                  : "border-slate-300 dark:border-navy-700 focus:ring-[#006c4d] dark:focus:ring-teal focus:border-transparent"
               }`}
             />
           </div>
           {errors.fullName && (
-            <p id="dpdp-name-error" className="text-[11px] text-red-600 dark:text-red-400 font-medium mt-1 flex items-center gap-1">
+            <p id="dpdp-name-error" className="text-[11px] text-red-700 dark:text-red-400 font-medium mt-1 flex items-center gap-1">
               <AlertCircle className="w-3 h-3 shrink-0" />
               {errors.fullName}
             </p>
@@ -360,10 +352,10 @@ export const DpdpLeadForm: React.FC = () => {
             htmlFor="dpdp-work-email"
             className="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1"
           >
-            Work email <span className="text-[#F15E1C]">*</span>
+            Work email <span className="text-[#ce4700]">*</span>
           </label>
           <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
               <Mail className="h-4 w-4" />
             </div>
             <input
@@ -378,15 +370,15 @@ export const DpdpLeadForm: React.FC = () => {
               onChange={(e) => handleInputChange("workEmail", e.target.value)}
               aria-invalid={!!errors.workEmail}
               aria-describedby={errors.workEmail ? "dpdp-email-error" : undefined}
-              className={`w-full pl-9 pr-3 py-2.5 text-xs sm:text-sm rounded-xl border bg-slate-50/50 dark:bg-navy-900/60 text-navy-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 transition-all disabled:opacity-60 ${
+              className={`w-full pl-9 pr-3 py-2.5 text-base sm:text-sm rounded-xl border bg-slate-50/50 dark:bg-navy-900/60 text-navy-900 dark:text-white placeholder-slate-500 focus:outline-none focus:ring-2 transition-all disabled:opacity-60 ${
                 errors.workEmail
                   ? "border-red-400 dark:border-red-500 focus:ring-red-400"
-                  : "border-slate-200 dark:border-navy-700 focus:ring-[#2E936F] dark:focus:ring-teal focus:border-transparent"
+                  : "border-slate-300 dark:border-navy-700 focus:ring-[#006c4d] dark:focus:ring-teal focus:border-transparent"
               }`}
             />
           </div>
           {errors.workEmail && (
-            <p id="dpdp-email-error" className="text-[11px] text-red-600 dark:text-red-400 font-medium mt-1 flex items-center gap-1">
+            <p id="dpdp-email-error" className="text-[11px] text-red-700 dark:text-red-400 font-medium mt-1 flex items-center gap-1">
               <AlertCircle className="w-3 h-3 shrink-0" />
               {errors.workEmail}
             </p>
@@ -399,10 +391,10 @@ export const DpdpLeadForm: React.FC = () => {
             htmlFor="dpdp-phone-number"
             className="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1"
           >
-            Phone number <span className="text-[#F15E1C]">*</span>
+            Phone number <span className="text-[#ce4700]">*</span>
           </label>
           <div className="flex gap-2">
-            <div className="relative w-36 sm:w-40 shrink-0">
+            <div className="relative w-32 sm:w-36 shrink-0">
               <label htmlFor="dpdp-country-code" className="sr-only">
                 Country Dial Code
               </label>
@@ -412,7 +404,7 @@ export const DpdpLeadForm: React.FC = () => {
                 disabled={isSubmitting}
                 value={formData.countryCode}
                 onChange={(e) => handleInputChange("countryCode", e.target.value)}
-                className="w-full py-2.5 px-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-navy-700 bg-slate-50/50 dark:bg-navy-900/60 text-navy-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2E936F] dark:focus:ring-teal disabled:opacity-60 cursor-pointer"
+                className="w-full py-2.5 px-2 text-base sm:text-sm rounded-xl border border-slate-300 dark:border-navy-700 bg-slate-50/50 dark:bg-navy-900/60 text-navy-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#006c4d] dark:focus:ring-teal disabled:opacity-60 cursor-pointer"
               >
                 {COUNTRY_CODES.map((item) => (
                   <option key={item.code} value={item.code} className="bg-white dark:bg-[#16233F] text-navy-900 dark:text-white">
@@ -422,8 +414,8 @@ export const DpdpLeadForm: React.FC = () => {
               </select>
             </div>
 
-            <div className="relative flex-1">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+            <div className="relative flex-1 min-w-0">
+              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
                 <Phone className="h-4 w-4" />
               </div>
               <input
@@ -438,16 +430,16 @@ export const DpdpLeadForm: React.FC = () => {
                 onChange={(e) => handleInputChange("phoneNumber", e.target.value)}
                 aria-invalid={!!errors.phoneNumber}
                 aria-describedby={errors.phoneNumber ? "dpdp-phone-error" : undefined}
-                className={`w-full pl-9 pr-3 py-2.5 text-xs sm:text-sm rounded-xl border bg-slate-50/50 dark:bg-navy-900/60 text-navy-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 transition-all disabled:opacity-60 ${
+                className={`w-full pl-9 pr-3 py-2.5 text-base sm:text-sm rounded-xl border bg-slate-50/50 dark:bg-navy-900/60 text-navy-900 dark:text-white placeholder-slate-500 focus:outline-none focus:ring-2 transition-all disabled:opacity-60 ${
                   errors.phoneNumber
                     ? "border-red-400 dark:border-red-500 focus:ring-red-400"
-                    : "border-slate-200 dark:border-navy-700 focus:ring-[#2E936F] dark:focus:ring-teal focus:border-transparent"
+                    : "border-slate-300 dark:border-navy-700 focus:ring-[#006c4d] dark:focus:ring-teal focus:border-transparent"
                 }`}
               />
             </div>
           </div>
           {errors.phoneNumber && (
-            <p id="dpdp-phone-error" className="text-[11px] text-red-600 dark:text-red-400 font-medium mt-1 flex items-center gap-1">
+            <p id="dpdp-phone-error" className="text-[11px] text-red-700 dark:text-red-400 font-medium mt-1 flex items-center gap-1">
               <AlertCircle className="w-3 h-3 shrink-0" />
               {errors.phoneNumber}
             </p>
@@ -460,10 +452,10 @@ export const DpdpLeadForm: React.FC = () => {
             htmlFor="dpdp-company-name"
             className="block text-xs font-bold text-slate-800 dark:text-slate-200 mb-1"
           >
-            Company name <span className="text-[#F15E1C]">*</span>
+            Company name <span className="text-[#ce4700]">*</span>
           </label>
           <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
               <Building2 className="h-4 w-4" />
             </div>
             <input
@@ -473,20 +465,20 @@ export const DpdpLeadForm: React.FC = () => {
               required
               disabled={isSubmitting}
               autoComplete="organization"
-              placeholder="e.g. RazorPay, Groww, or Innovaccer"
+              placeholder="e.g. Sample Tech Pvt. Ltd."
               value={formData.companyName}
               onChange={(e) => handleInputChange("companyName", e.target.value)}
               aria-invalid={!!errors.companyName}
               aria-describedby={errors.companyName ? "dpdp-company-error" : undefined}
-              className={`w-full pl-9 pr-3 py-2.5 text-xs sm:text-sm rounded-xl border bg-slate-50/50 dark:bg-navy-900/60 text-navy-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 transition-all disabled:opacity-60 ${
+              className={`w-full pl-9 pr-3 py-2.5 text-base sm:text-sm rounded-xl border bg-slate-50/50 dark:bg-navy-900/60 text-navy-900 dark:text-white placeholder-slate-500 focus:outline-none focus:ring-2 transition-all disabled:opacity-60 ${
                 errors.companyName
                   ? "border-red-400 dark:border-red-500 focus:ring-red-400"
-                  : "border-slate-200 dark:border-navy-700 focus:ring-[#2E936F] dark:focus:ring-teal focus:border-transparent"
+                  : "border-slate-300 dark:border-navy-700 focus:ring-[#006c4d] dark:focus:ring-teal focus:border-transparent"
               }`}
             />
           </div>
           {errors.companyName && (
-            <p id="dpdp-company-error" className="text-[11px] text-red-600 dark:text-red-400 font-medium mt-1 flex items-center gap-1">
+            <p id="dpdp-company-error" className="text-[11px] text-red-700 dark:text-red-400 font-medium mt-1 flex items-center gap-1">
               <AlertCircle className="w-3 h-3 shrink-0" />
               {errors.companyName}
             </p>
@@ -498,7 +490,7 @@ export const DpdpLeadForm: React.FC = () => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-[#F15E1C] hover:bg-[#D4521A] text-white font-bold text-sm tracking-wide shadow-md hover:shadow-lg transition-all focus:outline-none focus:ring-2 focus:ring-[#F15E1C] focus:ring-offset-2 dark:focus:ring-offset-[#16233F] disabled:opacity-70 disabled:cursor-not-allowed group"
+            className="w-full flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-[#ce4700] hover:bg-[#b83d00] text-white font-bold text-sm tracking-wide shadow-md hover:shadow-lg transition-all focus:outline-none focus:ring-2 focus:ring-[#ce4700] focus:ring-offset-2 dark:focus:ring-offset-[#16233F] disabled:opacity-70 disabled:cursor-not-allowed group"
           >
             {isSubmitting ? (
               <>
@@ -507,7 +499,7 @@ export const DpdpLeadForm: React.FC = () => {
               </>
             ) : (
               <>
-                <span>Book a Free DPDP Demo</span>
+                <span>Book a 20-Min Demo</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </>
             )}
@@ -516,8 +508,8 @@ export const DpdpLeadForm: React.FC = () => {
 
         {/* Micro-trust and confidentiality note */}
         <div className="pt-1 text-center">
-          <p className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center justify-center gap-1.5">
-            <Lock className="w-3 h-3 text-[#2E936F] dark:text-teal shrink-0" />
+          <p className="text-[11px] text-slate-600 dark:text-slate-300 flex items-center justify-center gap-1.5">
+            <Lock className="w-3 h-3 text-[#006c4d] dark:text-teal shrink-0" />
             <span>Strict privacy. No spam. Zero obligation.</span>
           </p>
         </div>

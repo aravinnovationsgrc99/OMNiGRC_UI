@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -83,9 +83,7 @@ export const Soc2LeadForm: React.FC = () => {
   const [isSuccess, setIsSuccess] = useState(false);
   const [submittedData, setSubmittedData] = useState<FormState | null>(null);
 
-  const hasFiredConversionRef = useRef(false);
-
-  const validate = (): boolean => {
+  const validate = (): FormErrors => {
     const newErrors: FormErrors = {};
 
     if (!formData.fullName.trim()) {
@@ -119,7 +117,7 @@ export const Soc2LeadForm: React.FC = () => {
     }
 
     setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    return newErrors;
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -137,8 +135,9 @@ export const Soc2LeadForm: React.FC = () => {
     e.preventDefault();
     if (isSubmitting) return;
 
-    if (!validate()) {
-      const firstErrorKey = Object.keys(errors)[0];
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      const firstErrorKey = Object.keys(validationErrors)[0];
       if (firstErrorKey) {
         const errorInput = document.getElementById(`soc2-${firstErrorKey}`);
         if (errorInput) errorInput.focus();
@@ -175,40 +174,7 @@ export const Soc2LeadForm: React.FC = () => {
         );
       }
 
-      // Safe non-PII Google conversion event dispatch
-      if (
-        typeof window !== "undefined" &&
-        typeof (window as any).gtag === "function" &&
-        !hasFiredConversionRef.current
-      ) {
-        hasFiredConversionRef.current = true;
-        try {
-          (window as any).gtag("event", "generate_lead", {
-            event_category: "Lead Generation",
-            event_label: "SOC 2 Type II Google Ads Landing Page",
-            source_page: "/lp/soc-2",
-            framework: "SOC 2",
-            value: 1,
-          });
-
-          const adsTagId = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID || "AW-18503231155";
-          const adsConversionLabel =
-            (process.env as any).NEXT_PUBLIC_GOOGLE_ADS_SOC2_CONVERSION_LABEL ||
-            process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL;
-
-          if (adsConversionLabel) {
-            (window as any).gtag("event", "conversion", {
-              send_to: `${adsTagId}/${adsConversionLabel}`,
-              value: 1.0,
-              currency: "INR",
-              source_page: "/lp/soc-2",
-            });
-          }
-        } catch (trackingErr) {
-          console.warn("Analytics event dispatch notice:", trackingErr);
-        }
-      }
-
+      // Conversion is tracked by Google Ads AW-18503231155 URL-based rule on /thank-you
       setSubmittedData({ ...formData });
       setIsSuccess(true);
       router.push("/thank-you");
@@ -234,7 +200,6 @@ export const Soc2LeadForm: React.FC = () => {
     setSubmitError(null);
     setIsSuccess(false);
     setSubmittedData(null);
-    hasFiredConversionRef.current = false;
   };
 
   if (isSuccess && submittedData) {
@@ -242,7 +207,7 @@ export const Soc2LeadForm: React.FC = () => {
       <div
         id="lead-form"
         tabIndex={-1}
-        className="w-full bg-white border border-[#2e936f]/40 rounded-2xl p-6 sm:p-8 shadow-sm relative overflow-hidden focus:outline-none"
+        className="w-full scroll-mt-24 bg-white border border-[#2e936f]/40 rounded-2xl p-6 sm:p-8 shadow-sm relative overflow-hidden focus:outline-none"
         role="region"
         aria-live="polite"
         aria-label="Demo request confirmation"
@@ -253,21 +218,21 @@ export const Soc2LeadForm: React.FC = () => {
           </div>
 
           <div className="space-y-1.5">
-            <h3 className="text-xl sm:text-2xl font-extrabold text-stone-900 tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 tracking-tight">
               Request Received
-            </h3>
+            </h2>
             <p className="text-xs sm:text-sm text-stone-600 max-w-sm">
-              Thank you, <strong className="text-stone-900">{submittedData.fullName}</strong>. Our team will review your SOC 2 audit scope and follow up promptly.
+              Thank you, <strong className="text-stone-900">{submittedData.fullName}</strong>. Our team will review your SOC 2 scope and follow up to arrange your walkthrough.
             </p>
           </div>
 
           <div className="w-full p-4 rounded-xl bg-stone-50 border border-stone-200 text-left text-xs space-y-2 text-stone-600">
             <div className="font-bold text-stone-900 flex items-center gap-1.5 font-mono">
-              <Clock className="w-4 h-4 text-[#f15e1c]" />
+              <Clock className="w-4 h-4 text-[#b83d00]" />
               <span>What Happens in Your 20-Min Session:</span>
             </div>
             <ul className="space-y-1 list-disc list-inside text-stone-600">
-              <li>Review your target SOC 2 Trust Services Criteria scope (Security, Availability, Privacy)</li>
+              <li>Review your target Common Criteria (CC1–CC9) and Trust Services Category scope</li>
               <li>Walk through 30/60/90-day testing cadence setup on the Compliance Board</li>
               <li>Provide an honest, transparent commercial quote for your audit cycle</li>
             </ul>
@@ -276,7 +241,7 @@ export const Soc2LeadForm: React.FC = () => {
           <button
             type="button"
             onClick={handleReset}
-            className="text-xs text-stone-500 hover:text-[#f15e1c] underline underline-offset-4 cursor-pointer pt-2"
+            className="text-xs text-stone-600 hover:text-[#ce4700] underline underline-offset-4 cursor-pointer pt-2"
           >
             Submit another enquiry
           </button>
@@ -288,10 +253,10 @@ export const Soc2LeadForm: React.FC = () => {
   return (
     <div
       id="lead-form"
-      className="w-full bg-white border border-[#f7d7b0] rounded-2xl p-6 sm:p-8 shadow-md relative overflow-hidden"
+      className="w-full scroll-mt-24 bg-white border border-[#f7d7b0] rounded-2xl p-5 sm:p-7 shadow-md relative overflow-hidden"
     >
       <div className="space-y-2 mb-6">
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#f7d7b0]/40 border border-[#fab60a]/50 text-xs font-semibold text-[#f15e1c]">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#f7d7b0]/40 border border-[#fab60a]/50 text-xs font-semibold text-[#b83d00]">
           <Clock className="w-3.5 h-3.5" />
           <span>20-Minute Product Walkthrough</span>
         </div>
@@ -337,10 +302,10 @@ export const Soc2LeadForm: React.FC = () => {
             htmlFor="soc2-fullName"
             className="block text-xs font-bold text-stone-700 mb-1"
           >
-            Full Name <span className="text-[#f15e1c]">*</span>
+            Full Name <span className="text-[#ce4700]">*</span>
           </label>
           <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-stone-400">
+            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-stone-500">
               <User className="w-4 h-4" />
             </div>
             <input
@@ -352,15 +317,19 @@ export const Soc2LeadForm: React.FC = () => {
               placeholder="e.g. Maya Lin"
               value={formData.fullName}
               onChange={handleChange}
-              className={`w-full pl-9 pr-3 py-2.5 rounded-xl border text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 transition-all ${
+              aria-invalid={!!errors.fullName}
+              aria-describedby={errors.fullName ? "soc2-fullName-error" : undefined}
+              className={`w-full pl-9 pr-3 py-2.5 rounded-xl border text-base sm:text-sm text-stone-900 placeholder:text-stone-500 focus:outline-none focus:ring-2 transition-all ${
                 errors.fullName
-                  ? "border-red-300 focus:ring-red-400 bg-red-50/20"
-                  : "border-stone-200 focus:ring-[#f15e1c] focus:border-[#f15e1c]"
+                  ? "border-red-400 focus:ring-red-400 bg-red-50/20"
+                  : "border-stone-300 focus:ring-[#ce4700] focus:border-[#ce4700]"
               }`}
             />
           </div>
           {errors.fullName && (
-            <p className="text-[11px] text-red-600 mt-1">{errors.fullName}</p>
+            <p id="soc2-fullName-error" className="text-[11px] text-red-700 font-medium mt-1">
+              {errors.fullName}
+            </p>
           )}
         </div>
 
@@ -370,10 +339,10 @@ export const Soc2LeadForm: React.FC = () => {
             htmlFor="soc2-workEmail"
             className="block text-xs font-bold text-stone-700 mb-1"
           >
-            Corporate Work Email <span className="text-[#f15e1c]">*</span>
+            Corporate Work Email <span className="text-[#ce4700]">*</span>
           </label>
           <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-stone-400">
+            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-stone-500">
               <Mail className="w-4 h-4" />
             </div>
             <input
@@ -385,15 +354,19 @@ export const Soc2LeadForm: React.FC = () => {
               placeholder="maya@company.com"
               value={formData.workEmail}
               onChange={handleChange}
-              className={`w-full pl-9 pr-3 py-2.5 rounded-xl border text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 transition-all ${
+              aria-invalid={!!errors.workEmail}
+              aria-describedby={errors.workEmail ? "soc2-workEmail-error" : undefined}
+              className={`w-full pl-9 pr-3 py-2.5 rounded-xl border text-base sm:text-sm text-stone-900 placeholder:text-stone-500 focus:outline-none focus:ring-2 transition-all ${
                 errors.workEmail
-                  ? "border-red-300 focus:ring-red-400 bg-red-50/20"
-                  : "border-stone-200 focus:ring-[#f15e1c] focus:border-[#f15e1c]"
+                  ? "border-red-400 focus:ring-red-400 bg-red-50/20"
+                  : "border-stone-300 focus:ring-[#ce4700] focus:border-[#ce4700]"
               }`}
             />
           </div>
           {errors.workEmail && (
-            <p className="text-[11px] text-red-600 mt-1">{errors.workEmail}</p>
+            <p id="soc2-workEmail-error" className="text-[11px] text-red-700 font-medium mt-1">
+              {errors.workEmail}
+            </p>
           )}
         </div>
 
@@ -403,10 +376,10 @@ export const Soc2LeadForm: React.FC = () => {
             htmlFor="soc2-phone"
             className="block text-xs font-bold text-stone-700 mb-1"
           >
-            Contact Phone Number <span className="text-[#f15e1c]">*</span>
+            Contact Phone Number <span className="text-[#ce4700]">*</span>
           </label>
           <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-stone-400">
+            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-stone-500">
               <Phone className="w-4 h-4" />
             </div>
             <input
@@ -418,15 +391,19 @@ export const Soc2LeadForm: React.FC = () => {
               placeholder="+1 555-0199 or +91 98765 43210"
               value={formData.phone}
               onChange={handleChange}
-              className={`w-full pl-9 pr-3 py-2.5 rounded-xl border text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 transition-all ${
+              aria-invalid={!!errors.phone}
+              aria-describedby={errors.phone ? "soc2-phone-error" : undefined}
+              className={`w-full pl-9 pr-3 py-2.5 rounded-xl border text-base sm:text-sm text-stone-900 placeholder:text-stone-500 focus:outline-none focus:ring-2 transition-all ${
                 errors.phone
-                  ? "border-red-300 focus:ring-red-400 bg-red-50/20"
-                  : "border-stone-200 focus:ring-[#f15e1c] focus:border-[#f15e1c]"
+                  ? "border-red-400 focus:ring-red-400 bg-red-50/20"
+                  : "border-stone-300 focus:ring-[#ce4700] focus:border-[#ce4700]"
               }`}
             />
           </div>
           {errors.phone && (
-            <p className="text-[11px] text-red-600 mt-1">{errors.phone}</p>
+            <p id="soc2-phone-error" className="text-[11px] text-red-700 font-medium mt-1">
+              {errors.phone}
+            </p>
           )}
         </div>
 
@@ -436,10 +413,10 @@ export const Soc2LeadForm: React.FC = () => {
             htmlFor="soc2-companyName"
             className="block text-xs font-bold text-stone-700 mb-1"
           >
-            Company Name <span className="text-[#f15e1c]">*</span>
+            Company Name <span className="text-[#ce4700]">*</span>
           </label>
           <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-stone-400">
+            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-stone-500">
               <Building2 className="w-4 h-4" />
             </div>
             <input
@@ -448,18 +425,22 @@ export const Soc2LeadForm: React.FC = () => {
               name="companyName"
               required
               autoComplete="organization"
-              placeholder="e.g. Acme Cloud Systems"
+              placeholder="e.g. Sample Cloud Systems"
               value={formData.companyName}
               onChange={handleChange}
-              className={`w-full pl-9 pr-3 py-2.5 rounded-xl border text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 transition-all ${
+              aria-invalid={!!errors.companyName}
+              aria-describedby={errors.companyName ? "soc2-companyName-error" : undefined}
+              className={`w-full pl-9 pr-3 py-2.5 rounded-xl border text-base sm:text-sm text-stone-900 placeholder:text-stone-500 focus:outline-none focus:ring-2 transition-all ${
                 errors.companyName
-                  ? "border-red-300 focus:ring-red-400 bg-red-50/20"
-                  : "border-stone-200 focus:ring-[#f15e1c] focus:border-[#f15e1c]"
+                  ? "border-red-400 focus:ring-red-400 bg-red-50/20"
+                  : "border-stone-300 focus:ring-[#ce4700] focus:border-[#ce4700]"
               }`}
             />
           </div>
           {errors.companyName && (
-            <p className="text-[11px] text-red-600 mt-1">{errors.companyName}</p>
+            <p id="soc2-companyName-error" className="text-[11px] text-red-700 font-medium mt-1">
+              {errors.companyName}
+            </p>
           )}
         </div>
 
@@ -467,7 +448,7 @@ export const Soc2LeadForm: React.FC = () => {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-[#f15e1c] hover:bg-[#d85016] text-white font-bold text-xs sm:text-sm shadow-sm hover:shadow focus:outline-none focus:ring-2 focus:ring-[#f15e1c] focus:ring-offset-2 transition-all disabled:opacity-60 cursor-pointer"
+          className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-[#ce4700] hover:bg-[#b83d00] text-white font-bold text-xs sm:text-sm shadow-sm hover:shadow focus:outline-none focus:ring-2 focus:ring-[#ce4700] focus:ring-offset-2 transition-all disabled:opacity-60 cursor-pointer"
         >
           {isSubmitting ? (
             <>
@@ -476,15 +457,15 @@ export const Soc2LeadForm: React.FC = () => {
             </>
           ) : (
             <>
-              <span>Schedule 20-Min Walkthrough</span>
+              <span>Book a 20-Min Demo</span>
               <ArrowRight className="w-4 h-4" />
             </>
           )}
         </button>
 
         {/* Trust & Privacy Notice */}
-        <div className="pt-2 flex items-center justify-center gap-2 text-[11px] text-stone-500 font-mono">
-          <Lock className="w-3.5 h-3.5 text-[#2e936f]" />
+        <div className="pt-2 flex items-center justify-center gap-2 text-[11px] text-stone-600 font-mono">
+          <Lock className="w-3.5 h-3.5 text-[#006c4d]" />
           <span>Zero spam. No credit card required.</span>
         </div>
       </form>

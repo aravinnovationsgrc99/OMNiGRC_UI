@@ -198,32 +198,8 @@ export const PartnerForm: React.FC<PartnerFormProps> = ({ initialType }) => {
         throw new Error(data.error || "Failed to submit enquiry. Please try again.");
       }
 
-      // Safe non-PII Google conversion event dispatch upon verified API acceptance
-      if (typeof window !== "undefined" && typeof (window as any).gtag === "function") {
-        try {
-          (window as any).gtag("event", "generate_lead", {
-            event_category: "Lead Generation",
-            event_label: "Partnership Enquiry Form",
-            source_page: "/become-a-partner",
-            value: 1,
-          });
-
-          const adsTagId = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID || "AW-18503231155";
-          const adsConversionLabel = process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL;
-          if (adsConversionLabel) {
-            (window as any).gtag("event", "conversion", {
-              send_to: `${adsTagId}/${adsConversionLabel}`,
-              value: 1.0,
-              currency: "INR",
-              source_page: "/become-a-partner",
-            });
-          }
-        } catch (trackingErr) {
-          console.warn("Analytics event dispatch notice:", trackingErr);
-        }
-      }
-
-      router.push("/thank-you");
+      // Partnership enquiries route to a separate thank-you page so standard /thank-you Ads rule is not triggered
+      router.push("/partnership-thank-you");
     } catch (err: any) {
       setSubmitError(err.message || "An error occurred while submitting your enquiry.");
     } finally {
