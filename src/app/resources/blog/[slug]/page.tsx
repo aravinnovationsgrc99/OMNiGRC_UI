@@ -24,25 +24,44 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     };
   }
 
+  const canonicalUrl = `https://omnigrc.co/resources/blog/${post.slug}`;
+  const rawImage = post.ogImage || post.coverImage;
+  const normalizedImageUrl = rawImage
+    ? (() => {
+        try {
+          return encodeURI(decodeURI(rawImage));
+        } catch {
+          return encodeURI(rawImage);
+        }
+      })()
+    : undefined;
+
   return {
     title: post.seoTitle || `${post.title} | OMNiGRC Blog`,
     description: post.seoDescription || post.excerpt,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
     openGraph: {
       title: post.title,
-      description: post.excerpt,
-      url: `https://omnigrc.co/resources/blog/${post.slug}`,
+      description: post.seoDescription || post.excerpt,
+      url: canonicalUrl,
       siteName: "OMNiGRC",
       type: "article",
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
       authors: [post.author?.name || "OMNiGRC Editorial Team"],
-      images: post.coverImage ? [{ url: post.coverImage, alt: post.coverImageAlt || post.title }] : []
+      images: normalizedImageUrl ? [{ url: normalizedImageUrl, alt: post.coverImageAlt || post.title }] : []
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
-      description: post.excerpt,
-      images: post.coverImage ? [post.coverImage] : []
+      description: post.seoDescription || post.excerpt,
+      images: normalizedImageUrl ? [normalizedImageUrl] : []
     }
   };
 }
@@ -61,14 +80,66 @@ export default async function BlogArticlePage({ params }: ArticlePageProps) {
     .sort((a, b) => (a.category === post.category ? -1 : 1))
     .slice(0, 2);
 
+  const canonicalUrl = `https://omnigrc.co/resources/blog/${post.slug}`;
+  const normalizedCoverImage = post.coverImage
+    ? (() => {
+        try {
+          return encodeURI(decodeURI(post.coverImage));
+        } catch {
+          return encodeURI(post.coverImage);
+        }
+      })()
+    : undefined;
+  const hasInlineCoverImage = Boolean(
+    post.coverImage &&
+      (() => {
+        try {
+          return decodeURIComponent(post.content).includes(decodeURIComponent(post.coverImage));
+        } catch {
+          return post.content.includes(post.coverImage);
+        }
+      })()
+  );
+
+  const authorName = post.author?.name || "OMNiGRC Editorial Team";
+  const blogPostingJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.seoDescription || post.excerpt,
+    url: canonicalUrl,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": canonicalUrl,
+    },
+    ...(normalizedCoverImage ? { image: [`https://omnigrc.co${normalizedCoverImage}`] } : {}),
+    datePublished: post.publishedAt || post.createdAt,
+    dateModified: post.updatedAt || post.publishedAt || post.createdAt,
+    author: {
+      "@type": authorName.includes("OMNiGRC") ? "Organization" : "Person",
+      name: authorName,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "OMNiGRC",
+      url: "https://omnigrc.co",
+    },
+    articleSection: post.category,
+    keywords: Array.isArray(post.tags) ? post.tags.join(", ") : undefined,
+  };
+
   return (
     <div className="min-h-screen bg-transparent text-[#0d1b36] dark:text-slate-100 selection:bg-[#F15E1C]/20 selection:text-[#0d1b36] dark:selection:text-white dark:selection:bg-teal/30 antialiased flex flex-col justify-between">
       <Header />
 
       <main className="flex-1 w-full pt-16">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingJsonLd) }}
+        />
         {/* ARTICLE HEADER / HERO WITH MESH GRID */}
-        <section className="relative w-full px-4 sm:px-6 lg:px-8 xl:px-12 py-space-section overflow-hidden border-b border-slate-200 dark:border-navy-700/60 bg-grid-mesh-adaptive">
-          <div className="w-full max-w-4xl lg:max-w-[88%] xl:max-w-[88%] 2xl:max-w-[1500px] mx-auto">
+        <section className="relative w-full px-4 sm:px-6 lg:px-8 py-space-section overflow-hidden border-b border-slate-200 dark:border-navy-700/60 bg-grid-mesh-adaptive">
+          <div className="w-full max-w-4xl mx-auto">
             {/* Breadcrumb Navigation */}
             <div className="flex items-center justify-between gap-4 mb-6">
               <Link
@@ -217,7 +288,7 @@ export default async function BlogArticlePage({ params }: ArticlePageProps) {
             </h1>
 
             {/* Excerpt */}
-            <p className="text-base sm:text-xl text-[#5a4138] dark:text-slate-300 font-medium leading-relaxed mb-8 text-justify [text-align:justify] [text-justify:inter-word]">
+            <p className="text-base sm:text-xl text-[#5a4138] dark:text-slate-300 font-medium leading-relaxed mb-8 text-left break-words">
               {post.excerpt}
             </p>
 
@@ -259,11 +330,11 @@ export default async function BlogArticlePage({ params }: ArticlePageProps) {
         </section>
 
         {/* COVER IMAGE & ARTICLE BODY */}
-        <section className="w-full bg-white dark:bg-[#0A111F] px-4 sm:px-6 lg:px-8 xl:px-12 py-space-section">
-          <div className="w-full max-w-4xl lg:max-w-[88%] xl:max-w-[88%] 2xl:max-w-[1500px] mx-auto">
+        <section className="w-full bg-white dark:bg-[#0A111F] px-4 sm:px-6 lg:px-8 py-space-section">
+          <div className="w-full max-w-4xl mx-auto">
             {/* Cover Image */}
-            {post.coverImage && !post.content.includes(post.coverImage) && (
-              <div className="relative w-full aspect-[16/9] max-h-[560px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg sm:shadow-xl mb-8 sm:mb-12 border border-slate-200 dark:border-navy-700/80 bg-slate-50 dark:bg-navy-950/60">
+            {post.coverImage && !hasInlineCoverImage && (
+              <div className="relative w-full aspect-[16/9] max-h-[520px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg sm:shadow-xl mb-8 sm:mb-12 border border-slate-200 dark:border-navy-700/80 bg-slate-50 dark:bg-navy-950/60">
                 <img
                   src={post.coverImage}
                   alt={post.coverImageAlt || post.title}

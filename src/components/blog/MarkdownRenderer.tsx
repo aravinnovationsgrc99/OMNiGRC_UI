@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Check,
   Copy,
@@ -13,6 +14,15 @@ import {
   Table as TableIcon,
   Quote as QuoteIcon
 } from "lucide-react";
+
+const BLOG_IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  "/images/blog/More Blogs/Blog10_First.png": { width: 975, height: 975 },
+  "/images/blog/More Blogs/Blog10_Second.png": { width: 975, height: 558 },
+  "/images/blog/More Blogs/Blog10_Third.png": { width: 975, height: 581 },
+  "/images/blog/More Blogs/Blog11_First.png": { width: 975, height: 509 },
+  "/images/blog/More Blogs/Blog11_Second.png": { width: 975, height: 650 },
+  "/images/blog/More Blogs/Blog11_Third.png": { width: 975, height: 650 },
+};
 
 interface MarkdownRendererProps {
   content: string;
@@ -27,33 +37,32 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
     setTimeout(() => setCopiedCode(null), 2000);
   };
 
-  // Helper to render risk level badges in tables automatically
+  // Helper to render standalone risk level badges (e.g. "25 (Critical)", "16 (High)", "High") without styling prose cells
   const renderTableCell = (text: string) => {
     const trimmed = text.trim();
 
-    // Check for Risk Scores like "25 (Critical)", "15 (High)", "9 (Med)", "4 (Low)"
-    if (/\b(Critical|25|20)\b/i.test(trimmed) && trimmed.toLowerCase().includes("critical")) {
+    if (/^(?:\d+\s*\(\s*)?critical\s*\)?$/i.test(trimmed)) {
       return (
         <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/30 shadow-sm">
           {trimmed}
         </span>
       );
     }
-    if (/\b(High|16|15|12)\b/i.test(trimmed) && trimmed.toLowerCase().includes("high")) {
+    if (/^(?:\d+\s*\(\s*)?high\s*\)?$/i.test(trimmed)) {
       return (
         <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-orange-500/15 text-orange-600 dark:text-orange-400 border border-orange-500/30 shadow-sm">
           {trimmed}
         </span>
       );
     }
-    if (/\b(Med|Medium|10|9|8|6)\b/i.test(trimmed) && (trimmed.toLowerCase().includes("med") || trimmed.toLowerCase().includes("medium"))) {
+    if (/^(?:\d+\s*\(\s*)?(?:med|medium)\s*\)?$/i.test(trimmed)) {
       return (
         <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 shadow-sm">
           {trimmed}
         </span>
       );
     }
-    if (/\b(Low|5|4|3|2|1)\b/i.test(trimmed) && trimmed.toLowerCase().includes("low")) {
+    if (/^(?:\d+\s*\(\s*)?low\s*\)?$/i.test(trimmed)) {
       return (
         <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 shadow-sm">
           {trimmed}
@@ -62,6 +71,55 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
     }
 
     return renderFormattedInline(text);
+  };
+
+  const renderFigure = (imgUrl: string, altText: string, key: string) => {
+    let decodedPath = imgUrl;
+    try {
+      decodedPath = decodeURI(imgUrl);
+    } catch {
+      decodedPath = imgUrl;
+    }
+    const dims = BLOG_IMAGE_DIMENSIONS[decodedPath];
+    const isSquareOrCompact = dims ? dims.width / dims.height <= 1.15 : false;
+
+    return (
+      <figure key={key} className="my-8 sm:my-10 space-y-2.5">
+        <div
+          className={`mx-auto rounded-2xl overflow-hidden border border-slate-200/90 dark:border-navy-700/70 shadow-md bg-white dark:bg-navy-950 ${
+            isSquareOrCompact ? "w-full max-w-[560px]" : dims ? "w-full" : "w-fit max-w-full"
+          }`}
+        >
+          {dims ? (
+            <Image
+              src={decodedPath}
+              alt={altText || "Article illustration"}
+              width={dims.width}
+              height={dims.height}
+              loading="eager"
+              sizes={
+                isSquareOrCompact
+                  ? "(max-width: 640px) calc(100vw - 32px), 560px"
+                  : "(max-width: 640px) calc(100vw - 32px), (max-width: 1024px) 720px, 832px"
+              }
+              className="block w-full h-auto"
+            />
+          ) : (
+            <img
+              src={imgUrl}
+              alt={altText || "Article illustration"}
+              loading="eager"
+              className="block max-w-full w-auto h-auto max-h-[560px] object-contain mx-auto"
+            />
+          )}
+        </div>
+        {altText && (
+          <figcaption className="max-w-2xl mx-auto text-center text-xs leading-relaxed text-slate-500 dark:text-slate-400 italic px-2">
+            {altText}
+          </figcaption>
+        )}
+      </figure>
+    );
   };
 
   // Main markdown parser
@@ -162,9 +220,9 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
                   <QuoteIcon className="w-5 h-5" />
                 )}
               </div>
-              <div className="space-y-1.5 text-sm sm:text-base leading-relaxed italic font-medium text-justify [text-align:justify] [text-justify:inter-word]">
+              <div className="space-y-2 text-sm sm:text-base leading-relaxed italic font-medium text-left">
                 {quoteLines.map((ql, qIdx) => (
-                  <p key={qIdx} className="text-justify [text-align:justify] [text-justify:inter-word]">{renderFormattedInline(ql)}</p>
+                  <p key={qIdx} className="text-left break-words">{renderFormattedInline(ql)}</p>
                 ))}
               </div>
             </div>
@@ -177,25 +235,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
       if (line.trim().startsWith("![") && line.includes("](")) {
         const imgMatch = line.trim().match(/!\[([^\]]*)\]\(([^)]+)\)/);
         if (imgMatch) {
-          const altText = imgMatch[1];
-          const imgUrl = imgMatch[2];
-          blocks.push(
-            <figure key={`img-${i}`} className="my-8 space-y-2">
-              <div className="relative w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-xl bg-slate-100 dark:bg-slate-900 flex items-center justify-center">
-                <img
-                  src={imgUrl}
-                  alt={altText || "Article illustration"}
-                  loading="lazy"
-                  className="w-full h-auto max-h-[640px] object-contain mx-auto"
-                />
-              </div>
-              {altText && (
-                <figcaption className="text-center text-xs text-slate-500 dark:text-slate-400 italic">
-                  {altText}
-                </figcaption>
-              )}
-            </figure>
-          );
+          blocks.push(renderFigure(imgMatch[2], imgMatch[1], `img-${i}`));
           i++;
           continue;
         }
@@ -225,14 +265,14 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
           blocks.push(
             <div
               key={`table-${i}`}
-              className="my-8 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg bg-white dark:bg-slate-900/60"
+              className="my-8 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm bg-white dark:bg-slate-900/60"
             >
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs sm:text-sm border-collapse">
+                <table className="w-full min-w-[540px] sm:min-w-0 text-left text-xs sm:text-sm border-collapse">
                   <thead className="bg-slate-100 dark:bg-slate-800/90 text-slate-900 dark:text-white font-bold uppercase tracking-wider text-2xs border-b border-slate-200 dark:border-slate-800">
                     <tr>
                       {headers.map((h, hIdx) => (
-                        <th key={hIdx} className="px-4 py-3.5 border-r last:border-r-0 border-slate-200 dark:border-slate-800">
+                        <th key={hIdx} className="px-4 py-3.5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800">
                           {renderFormattedInline(h)}
                         </th>
                       ))}
@@ -247,7 +287,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
                         {row.map((cell, cIdx) => (
                           <td
                             key={cIdx}
-                            className="px-4 py-3 text-slate-700 dark:text-slate-300 border-r last:border-r-0 border-slate-200 dark:border-slate-800/60"
+                            className="px-4 py-3 align-top leading-relaxed text-slate-700 dark:text-slate-300 border-r last:border-r-0 border-slate-200 dark:border-slate-800/60"
                           >
                             {renderTableCell(cell)}
                           </td>
@@ -325,11 +365,11 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
           i++;
         }
         blocks.push(
-          <ul key={`ul-${i}`} className="my-4 space-y-2 text-slate-700 dark:text-slate-300">
+          <ul key={`ul-${i}`} className="my-5 space-y-2.5 text-[15px] sm:text-base text-slate-700 dark:text-slate-300 text-left">
             {listItems.map((item, idx) => (
-              <li key={idx} className="flex items-start gap-3 leading-relaxed">
-                <span className="w-2 h-2 rounded-full bg-[#F15E1C] shrink-0 mt-2" />
-                <div className="flex-1 min-w-0 text-justify [text-align:justify] [text-justify:inter-word]">{renderFormattedInline(item)}</div>
+              <li key={idx} className="flex items-start gap-3 leading-[1.7]">
+                <span className="w-2 h-2 rounded-full bg-[#F15E1C] shrink-0 mt-[0.55rem]" />
+                <div className="flex-1 min-w-0 text-left break-words">{renderFormattedInline(item)}</div>
               </li>
             ))}
           </ul>
@@ -345,43 +385,17 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
           i++;
         }
         blocks.push(
-          <ol key={`ol-${i}`} className="my-4 space-y-2.5 text-slate-700 dark:text-slate-300">
+          <ol key={`ol-${i}`} className="my-5 space-y-3 text-[15px] sm:text-base text-slate-700 dark:text-slate-300 text-left">
             {listItems.map((item, idx) => (
-              <li key={idx} className="flex items-start gap-3 leading-relaxed">
+              <li key={idx} className="flex items-start gap-3 leading-[1.7]">
                 <span className="w-6 h-6 rounded-full bg-[#F15E1C]/15 text-[#F15E1C] dark:text-orange-400 font-bold font-mono text-xs flex items-center justify-center shrink-0 mt-0.5 border border-[#F15E1C]/30">
                   {idx + 1}
                 </span>
-                <div className="flex-1 min-w-0 pt-0.5 text-justify [text-align:justify] [text-justify:inter-word]">{renderFormattedInline(item)}</div>
+                <div className="flex-1 min-w-0 pt-0.5 text-left break-words">{renderFormattedInline(item)}</div>
               </li>
             ))}
           </ol>
         );
-        continue;
-      }
-
-      // 8.5 Markdown Image Parsing
-      const imgMatch = line.trim().match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
-      if (imgMatch) {
-        const altText = imgMatch[1];
-        const imgSrc = imgMatch[2];
-        blocks.push(
-          <figure key={`img-${i}`} className="my-8 space-y-2">
-            <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-navy-700/60 shadow-md bg-slate-100 dark:bg-navy-950 flex items-center justify-center">
-              <img
-                src={imgSrc}
-                alt={altText || "Blog article visual illustration"}
-                loading="lazy"
-                className="w-full h-auto max-h-[640px] object-contain mx-auto"
-              />
-            </div>
-            {altText && (
-              <figcaption className="text-center font-mono text-xs text-slate-500 dark:text-slate-400">
-                {altText}
-              </figcaption>
-            )}
-          </figure>
-        );
-        i++;
         continue;
       }
 
@@ -390,7 +404,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
         blocks.push(
           <p
             key={`p-${i}`}
-            className="my-4 text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300 text-justify [text-align:justify] [text-justify:inter-word]"
+            className="my-4 sm:my-5 text-[15px] sm:text-[17px] leading-[1.75] text-slate-700 dark:text-slate-300 text-left break-words"
           >
             {renderFormattedInline(line)}
           </p>
