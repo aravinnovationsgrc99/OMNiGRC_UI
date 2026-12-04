@@ -44,8 +44,8 @@ export const CampaignHeader: React.FC<CampaignHeaderProps> = ({
 
         {/* Right Action & Conversion CTA */}
         <div className="flex items-center gap-2.5 sm:gap-4">
-          <div className="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f7d7b0]/40 border border-[#fab60a]/50 text-[#2e936f] text-xs font-semibold">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#2e936f]" />
+          <div className="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f7d7b0]/40 border border-[#fab60a]/50 text-[#006c4d] text-xs font-semibold">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#006c4d]" />
             <span>{frameworkName}</span>
           </div>
 
@@ -53,7 +53,7 @@ export const CampaignHeader: React.FC<CampaignHeaderProps> = ({
           <button
             type="button"
             onClick={handleScrollToForm}
-            className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-[#f15e1c] hover:bg-[#d85016] text-white font-bold text-xs shadow-xs hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-[#f15e1c] focus:ring-offset-2 transition-all cursor-pointer group"
+            className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-[#ce4700] hover:bg-[#b83d00] text-white font-bold text-xs shadow-xs hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-[#ce4700] focus:ring-offset-2 transition-all cursor-pointer group"
             aria-label="Scroll to demo booking form"
           >
             <span>Book a 20-Min Demo</span>

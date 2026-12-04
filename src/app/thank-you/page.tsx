@@ -50,7 +50,7 @@ export default function ThankYouPage() {
               </li>
               <li className="flex items-start gap-2.5">
                 <Clock className="h-4 w-4 text-[#006c4d] dark:text-teal-400 shrink-0 mt-0.5" />
-                <span>You will receive a response within 1 business day with direct next steps.</span>
+                <span>Our team will follow up directly to arrange a walkthrough and discuss next steps.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <ShieldCheck className="h-4 w-4 text-[#006c4d] dark:text-teal-400 shrink-0 mt-0.5" />

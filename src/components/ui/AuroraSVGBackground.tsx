@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 
 /**
  * AuroraSVGBackground
@@ -32,6 +33,9 @@ interface WaveBlobConfig {
 }
 
 export const AuroraSVGBackground: React.FC = () => {
+  const pathname = usePathname();
+  const isOpaqueLandingPage =
+    pathname?.startsWith("/lp/soc-2") || pathname?.startsWith("/lp/iso-27001");
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isMounted, setIsMounted] = useState(false);
 
@@ -40,7 +44,7 @@ export const AuroraSVGBackground: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (!isMounted) return;
+    if (!isMounted || isOpaqueLandingPage) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -393,12 +397,12 @@ export const AuroraSVGBackground: React.FC = () => {
       if (startTimeout) clearTimeout(startTimeout);
       if (animId) cancelAnimationFrame(animId);
     };
-  }, [isMounted]);
+  }, [isMounted, isOpaqueLandingPage]);
 
-  if (!isMounted) return null;
+  if (!isMounted || isOpaqueLandingPage) return null;
 
   return (
-    <div className="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden">
+    <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden">
       <canvas ref={canvasRef} className="w-full h-full block" />
     </div>
   );

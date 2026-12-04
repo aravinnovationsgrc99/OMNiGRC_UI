@@ -42,8 +42,8 @@ export const CampaignWorkflowVisual: React.FC<CampaignWorkflowVisualProps> = ({
     setIsSimulatingTest(true);
     setTimeout(() => {
       setIsSimulatingTest(false);
-      setTestResult("Verified • SHA256 Match");
-    }, 800);
+      setTestResult("Sample Check Logged");
+    }, 500);
   };
 
   // Framework-specific datasets
@@ -58,7 +58,7 @@ export const CampaignWorkflowVisual: React.FC<CampaignWorkflowVisualProps> = ({
           risk: "RSK-042: Multi-AZ Database Failover Latency",
           cadence: "Monthly Cadence (30d)",
           status: "Action Needed",
-          statusColor: "bg-[#f15e1c]/10 text-[#f15e1c] border-[#f15e1c]/30",
+          statusColor: "bg-[#f15e1c]/10 text-[#b83d00] border-[#f15e1c]/30",
           owner: "P. Dev (Platform Lead)",
           evidence: "ev-db-replication-sla.log",
           hash: "sha256:7b21e8d4...330a",
@@ -75,7 +75,7 @@ export const CampaignWorkflowVisual: React.FC<CampaignWorkflowVisualProps> = ({
           risk: "RSK-001: Stale Privileged Credentials",
           cadence: "Bi-Weekly Review (14d)",
           status: "Verified Active",
-          statusColor: "bg-[#2e936f]/15 text-[#2e936f] border-[#2e936f]/30",
+          statusColor: "bg-[#2e936f]/15 text-[#006c4d] border-[#2e936f]/30",
           owner: "R. Chen (SecOps)",
           evidence: "ev-iam-scim-audit.csv",
           hash: "sha256:4a8f9c1b...d902",
@@ -92,7 +92,7 @@ export const CampaignWorkflowVisual: React.FC<CampaignWorkflowVisualProps> = ({
           risk: "RSK-019: Data-at-Rest Exposure Void",
           cadence: "Quarterly Review (90d)",
           status: "Verified Active",
-          statusColor: "bg-[#2e936f]/15 text-[#2e936f] border-[#2e936f]/30",
+          statusColor: "bg-[#2e936f]/15 text-[#006c4d] border-[#2e936f]/30",
           owner: "S. Al-Mansoor (Cloud Arch)",
           evidence: "ev-kms-rotation-audit.json",
           hash: "sha256:e149ca99...11c0",
@@ -117,33 +117,33 @@ export const CampaignWorkflowVisual: React.FC<CampaignWorkflowVisualProps> = ({
           name: "Logical Access Controls & Perimeter Security",
           domain: "Logical and Physical Access Controls",
           risk: "RSK-009: Lateral Movement from Compromised Endpoint",
-          cadence: "Continuous (Rolling 30d)",
+          cadence: "Rolling 30-Day Review",
           status: "Verified Active",
-          statusColor: "bg-[#2e936f]/15 text-[#2e936f] border-[#2e936f]/30",
+          statusColor: "bg-[#2e936f]/15 text-[#006c4d] border-[#2e936f]/30",
           owner: "R. Chen (Identity Lead)",
           evidence: "ev-okta-mfa-policy.json",
-          hash: "sha256:c029df44...bb71",
+          hash: "REF-SOC2-61 (Sample)",
           checklist: [
-            "Enforce hardware-bound FIDO2 WebAuthn across production.",
-            "Audit role-based access matrix against HRIS employee roster.",
-            "Capture quarterly manager attestation for privileged access.",
+            "Review MFA enforcement across production systems.",
+            "Audit role-based access matrix against employee roster.",
+            "Record quarterly manager sign-off for privileged access.",
           ],
         },
         {
           id: "CC7.2",
-          name: "System Monitoring & Vulnerability SLAs",
+          name: "System Monitoring & Vulnerability Checks",
           domain: "System Operations & Infrastructure",
           risk: "RSK-033: Unpatched Critical CVE in Ingress Controller",
-          cadence: "Bi-Weekly Cadence (14d)",
+          cadence: "Bi-Weekly Review (14d)",
           status: "Action Needed",
-          statusColor: "bg-[#f15e1c]/10 text-[#f15e1c] border-[#f15e1c]/30",
+          statusColor: "bg-[#f15e1c]/10 text-[#b83d00] border-[#f15e1c]/30",
           owner: "K. Thorne (SecOps Staff)",
           evidence: "ev-trivy-k8s-scan.json",
-          hash: "sha256:a62bf348...1188c",
+          hash: "REF-SOC2-72 (Sample)",
           checklist: [
-            "Scan container registries for CVSS >= 7.0 findings.",
-            "Verify critical vulnerability remediation within 14-day SLA.",
-            "Maintain auditor-ready exception waiver documentation.",
+            "Track container scan findings with CVSS >= 7.0.",
+            "Log critical remediation within target 14-day window.",
+            "Maintain exception waiver records for CPA review.",
           ],
         },
         {
@@ -151,23 +151,23 @@ export const CampaignWorkflowVisual: React.FC<CampaignWorkflowVisualProps> = ({
           name: "Change Management & Pull Request Reviews",
           domain: "Change Management Procedures",
           risk: "RSK-018: Unauthorized Code Deployment to Production",
-          cadence: "Continuous Automated Verification",
+          cadence: "Scheduled Review Cadence",
           status: "Verified Active",
-          statusColor: "bg-[#2e936f]/15 text-[#2e936f] border-[#2e936f]/30",
+          statusColor: "bg-[#2e936f]/15 text-[#006c4d] border-[#2e936f]/30",
           owner: "M. Kowalski (DevOps)",
           evidence: "ev-github-branch-rules.json",
-          hash: "sha256:f14a0918...831ef",
+          hash: "REF-SOC2-81 (Sample)",
           checklist: [
-            "Enforce minimum two peer reviews on main branch merges.",
-            "Validate CI/CD secret scanning and SAST gate pass rules.",
-            "Log deployment SHA hashes to immutable audit ledger.",
+            "Review branch protection and peer approval policies.",
+            "Document CI/CD security gate check records.",
+            "Keep deployment review links and approvals indexed.",
           ],
         },
       ],
       mappingSummary: {
-        totalClauses: "CC1.0 – CC9.0 Trust Services Criteria",
-        categorizedThemes: "Security, Availability & Confidentiality",
-        statementOfApplicability: "Continuous 30/60/90-Day Observation Window",
+        totalClauses: "Common Criteria (CC1.0 – CC9.0)",
+        categorizedThemes: "Security Baseline + Additional TSC Scope",
+        statementOfApplicability: "30/60/90-Day Testing Cadence",
       },
     },
     DPDP: {
@@ -180,31 +180,31 @@ export const CampaignWorkflowVisual: React.FC<CampaignWorkflowVisualProps> = ({
           risk: "RSK-071: Data Exposure During Pipeline Transformation",
           cadence: "Monthly Cadence (30d)",
           status: "Action Needed",
-          statusColor: "bg-[#f15e1c]/10 text-[#f15e1c] border-[#f15e1c]/30",
+          statusColor: "bg-[#f15e1c]/10 text-[#b83d00] border-[#f15e1c]/30",
           owner: "D. Chen (Data Governance)",
           evidence: "ev-dpdp-masking-audit.json",
-          hash: "sha256:8f41e002...9011",
+          hash: "REF-DPDP-08 (Sample)",
           checklist: [
-            "Enforce anonymization & pseudonymous tokens on PII columns.",
-            "Verify data residency parameters for sensitive personal data.",
-            "Maintain timestamped access logs for data subject queries.",
+            "Review masking and pseudonymization on PII tables.",
+            "Verify encryption checks for stored personal data.",
+            "Track owner sign-offs for access and backup reviews.",
           ],
         },
         {
           id: "SEC-06",
-          name: "Itemized Consent Notice & Withdrawal (Section 6)",
-          domain: "Notice & Consent Governance",
-          risk: "RSK-014: Unverifiable Consent Withdrawal Trigger",
-          cadence: "Quarterly Audit (90d)",
+          name: "Privacy Notice & Purpose Records (Section 6)",
+          domain: "Notice & Consent Documentation",
+          risk: "RSK-014: Unrecorded Privacy Notice Revisions",
+          cadence: "Quarterly Review (90d)",
           status: "Verified Active",
-          statusColor: "bg-[#2e936f]/15 text-[#2e936f] border-[#2e936f]/30",
+          statusColor: "bg-[#2e936f]/15 text-[#006c4d] border-[#2e936f]/30",
           owner: "L. Gomez (Privacy Officer)",
-          evidence: "ev-consent-ledger-2026.csv",
-          hash: "sha256:5b91a772...004a",
+          evidence: "ev-notice-register-2026.csv",
+          hash: "REF-DPDP-06 (Sample)",
           checklist: [
-            "Validate multilingual itemized purpose notice delivery.",
-            "Audit opt-out propagation to downstream Data Processors.",
-            "Log consent revocation timestamp and erasure confirmations.",
+            "Maintain versioned purpose notices across product flows.",
+            "Assign internal grievance and policy review owners.",
+            "Log policy approvals and external notice references.",
           ],
         },
         {
@@ -212,16 +212,16 @@ export const CampaignWorkflowVisual: React.FC<CampaignWorkflowVisualProps> = ({
           name: "Data Processor Oversight & Executed DPAs (Section 8(2))",
           domain: "Third-Party Processor Boundaries",
           risk: "RSK-055: Sub-Processor Processing Without Valid DPA",
-          cadence: "Continuous Monitoring",
+          cadence: "Periodic Vendor Review",
           status: "Verified Active",
-          statusColor: "bg-[#2e936f]/15 text-[#2e936f] border-[#2e936f]/30",
+          statusColor: "bg-[#2e936f]/15 text-[#006c4d] border-[#2e936f]/30",
           owner: "A. Sharma (General Counsel)",
           evidence: "ev-dpa-vendor-contracts.pdf",
-          hash: "sha256:99c1e403...bbee",
+          hash: "REF-DPDP-09 (Sample)",
           checklist: [
-            "Catalog all cloud & SaaS third parties handling user data.",
-            "Execute and index Section 8 compliant Data Processing Agreements.",
-            "Review sub-processor SOC 2 / ISO 27001 audit workpapers.",
+            "Catalog cloud & SaaS third parties handling user data.",
+            "Track executed Data Processing Agreements (DPAs).",
+            "Review sub-processor SOC 2 / ISO 27001 reports.",
           ],
         },
       ],
@@ -252,20 +252,29 @@ export const CampaignWorkflowVisual: React.FC<CampaignWorkflowVisualProps> = ({
           </span>
         </div>
 
-        <div className="flex items-center gap-2 text-xs font-mono text-stone-500">
-          <span className="inline-block w-2 h-2 rounded-full bg-[#2e936f] animate-pulse" />
-          <span>Continuous Governance Engine: Active</span>
+        <div className="flex items-center gap-2 text-xs font-mono text-stone-700">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#f7d7b0]/40 border border-[#fab60a]/60 text-[#b83d00] font-bold uppercase tracking-wider text-[11px]">
+            Sample Data
+          </span>
+          <span className="hidden sm:inline text-stone-600">Illustrative Workflow Preview</span>
         </div>
       </div>
 
       {/* 2. Interactive Navigation Tabs */}
-      <div className="bg-stone-100/60 border-b border-stone-200 px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto scrollbar-none">
+      <div
+        role="tablist"
+        aria-label="Workflow preview views"
+        className="bg-stone-100/60 border-b border-stone-200 px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto scrollbar-none"
+      >
         <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "board"}
           onClick={() => setActiveTab("board")}
-          className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
+          className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ce4700] ${
             activeTab === "board"
-              ? "bg-white text-[#f15e1c] shadow-xs border border-stone-200"
-              : "text-stone-600 hover:text-stone-900"
+              ? "bg-white text-[#b83d00] shadow-xs border border-stone-200"
+              : "text-stone-700 hover:text-stone-900"
           }`}
         >
           <Activity className="w-3.5 h-3.5" />
@@ -273,11 +282,14 @@ export const CampaignWorkflowVisual: React.FC<CampaignWorkflowVisualProps> = ({
         </button>
 
         <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "mapping"}
           onClick={() => setActiveTab("mapping")}
-          className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
+          className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#006c4d] ${
             activeTab === "mapping"
-              ? "bg-white text-[#2e936f] shadow-xs border border-stone-200"
-              : "text-stone-600 hover:text-stone-900"
+              ? "bg-white text-[#006c4d] shadow-xs border border-stone-200"
+              : "text-stone-700 hover:text-stone-900"
           }`}
         >
           <Layers className="w-3.5 h-3.5" />
@@ -285,33 +297,42 @@ export const CampaignWorkflowVisual: React.FC<CampaignWorkflowVisualProps> = ({
         </button>
 
         <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "evidence"}
           onClick={() => setActiveTab("evidence")}
-          className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
+          className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-700 ${
             activeTab === "evidence"
               ? "bg-white text-stone-900 shadow-xs border border-stone-200"
-              : "text-stone-600 hover:text-stone-900"
+              : "text-stone-700 hover:text-stone-900"
           }`}
         >
           <Lock className="w-3.5 h-3.5" />
-          <span>Evidence Reference Vault</span>
+          <span>Evidence Reference Index</span>
         </button>
       </div>
 
       {/* 3. Interactive Main Body */}
-      <div className="p-4 sm:p-6 lg:p-8 space-y-6">
+      <div role="tabpanel" className="p-4 sm:p-6 lg:p-8 space-y-6">
         {/* Top Summary Banner */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs font-mono">
           <div className="flex items-center gap-2">
-            <span className="text-stone-400">Framework Scope:</span>
+            <span className="text-stone-600">Framework Scope:</span>
             <span className="font-bold text-stone-900">{frameworkData.mappingSummary.totalClauses}</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-stone-400">Coverage:</span>
-            <span className="font-bold text-[#2e936f]">{frameworkData.mappingSummary.categorizedThemes}</span>
+            <span className="text-stone-600">Coverage:</span>
+            <span className="font-bold text-[#006c4d]">{frameworkData.mappingSummary.categorizedThemes}</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-stone-400">Audit Status:</span>
-            <span className="font-bold text-[#f15e1c]">{frameworkData.mappingSummary.statementOfApplicability}</span>
+            <span className="text-stone-600">Focus View:</span>
+            <span className="font-bold text-[#b83d00]">
+              {activeTab === "board"
+                ? frameworkData.mappingSummary.statementOfApplicability
+                : activeTab === "mapping"
+                ? "Domain & Risk Crosswalk"
+                : "Reference Links & Metadata"}
+            </span>
           </div>
         </div>
 
@@ -319,17 +340,22 @@ export const CampaignWorkflowVisual: React.FC<CampaignWorkflowVisualProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Column: Control Selector */}
           <div className="lg:col-span-5 space-y-3">
-            <span className="text-xs font-mono uppercase tracking-wider text-stone-500 font-bold block mb-1">
-              Select Framework Control:
+            <span className="text-xs font-mono uppercase tracking-wider text-stone-600 font-bold block mb-1">
+              Select Sample Control:
             </span>
 
             {frameworkData.controls.map((control) => (
-              <div
+              <button
+                type="button"
                 key={control.id}
-                onClick={() => setSelectedControlId(control.id)}
-                className={`p-3.5 rounded-xl border text-left cursor-pointer transition-all ${
+                aria-pressed={selectedControlId === control.id}
+                onClick={() => {
+                  setSelectedControlId(control.id);
+                  setTestResult(null);
+                }}
+                className={`w-full p-3.5 rounded-xl border text-left cursor-pointer transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ce4700] ${
                   selectedControlId === control.id
-                    ? "bg-[#f7d7b0]/20 border-[#f15e1c] shadow-xs"
+                    ? "bg-[#f7d7b0]/20 border-[#ce4700] shadow-xs"
                     : "bg-white border-stone-200 hover:border-stone-300"
                 }`}
               >
@@ -343,18 +369,18 @@ export const CampaignWorkflowVisual: React.FC<CampaignWorkflowVisualProps> = ({
                     {control.status}
                   </span>
                 </div>
-                <h4 className="text-xs sm:text-sm font-bold text-stone-900 line-clamp-1">
+                <h3 className="text-xs sm:text-sm font-bold text-stone-900 line-clamp-1">
                   {control.name}
-                </h4>
-                <p className="text-[11px] text-stone-500 font-mono mt-0.5">
+                </h3>
+                <p className="text-[11px] text-stone-600 font-mono mt-0.5">
                   {control.cadence} • {control.owner}
                 </p>
-              </div>
+              </button>
             ))}
 
             <div className="p-3 rounded-xl bg-stone-50 border border-dashed border-stone-300 text-center">
-              <span className="text-[11px] font-mono text-stone-500">
-                + Cross-mapped automatically across all 6 frameworks
+              <span className="text-[11px] font-mono text-stone-600">
+                + Cross-mapped across all 6 documented frameworks
               </span>
             </div>
           </div>
@@ -363,7 +389,7 @@ export const CampaignWorkflowVisual: React.FC<CampaignWorkflowVisualProps> = ({
           <div className="lg:col-span-7 bg-white rounded-2xl border border-stone-200 p-4 sm:p-6 space-y-5 shadow-xs">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-100">
               <div>
-                <span className="font-mono text-xs text-[#f15e1c] font-bold uppercase tracking-wider">
+                <span className="font-mono text-xs text-[#b83d00] font-bold uppercase tracking-wider">
                   Active Control Inspection
                 </span>
                 <h3 className="text-base sm:text-lg font-bold text-stone-900 mt-0.5">
@@ -377,30 +403,46 @@ export const CampaignWorkflowVisual: React.FC<CampaignWorkflowVisualProps> = ({
               </span>
             </div>
 
-            {/* Risk & Cadence Metadata */}
+            {/* Risk & Cadence Metadata (Tab-aware highlight) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
-                <span className="text-stone-500 font-mono text-[10px] uppercase">
-                  Connected Threat Scenario
+              <div
+                className={`p-3 rounded-xl border space-y-1 transition-colors ${
+                  activeTab === "mapping"
+                    ? "bg-[#2e936f]/10 border-[#2e936f]/40"
+                    : "bg-stone-50 border-stone-200"
+                }`}
+              >
+                <span className="text-stone-600 font-mono text-[10px] uppercase">
+                  {activeTab === "mapping" ? "Mapped Domain & Risk (Sample)" : "Connected Risk Scenario (Sample)"}
                 </span>
                 <p className="font-semibold text-stone-800 line-clamp-1">
-                  {currentControl.risk}
+                  {activeTab === "mapping" ? `${currentControl.domain} • ${currentControl.risk}` : currentControl.risk}
                 </p>
               </div>
-              <div className="p-3 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
-                <span className="text-stone-500 font-mono text-[10px] uppercase">
-                  Review &amp; Test Cadence
+              <div
+                className={`p-3 rounded-xl border space-y-1 transition-colors ${
+                  activeTab === "board"
+                    ? "bg-[#f7d7b0]/20 border-[#f7d7b0]"
+                    : "bg-stone-50 border-stone-200"
+                }`}
+              >
+                <span className="text-stone-600 font-mono text-[10px] uppercase">
+                  Review Cadence &amp; Sample Owner
                 </span>
                 <p className="font-semibold text-stone-800">
-                  {currentControl.cadence}
+                  {currentControl.cadence} • {currentControl.owner}
                 </p>
               </div>
             </div>
 
             {/* Control Execution Checklist */}
             <div className="space-y-2">
-              <span className="text-xs font-mono uppercase tracking-wider text-stone-500 font-bold block">
-                Operational Audit Checklist:
+              <span className="text-xs font-mono uppercase tracking-wider text-stone-600 font-bold block">
+                {activeTab === "evidence"
+                  ? "Sample Evidence Verification Steps:"
+                  : activeTab === "mapping"
+                  ? "Sample Mapped Safeguard Tasks:"
+                  : "Sample Compliance Board Checklist:"}
               </span>
               <div className="space-y-1.5">
                 {currentControl.checklist.map((item, idx) => (
@@ -408,7 +450,7 @@ export const CampaignWorkflowVisual: React.FC<CampaignWorkflowVisualProps> = ({
                     key={idx}
                     className="flex items-start gap-2.5 p-2 rounded-lg bg-stone-50/70 border border-stone-200/80 text-xs text-stone-700"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[#2e936f] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#006c4d] shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </div>
                 ))}
@@ -416,14 +458,20 @@ export const CampaignWorkflowVisual: React.FC<CampaignWorkflowVisualProps> = ({
             </div>
 
             {/* Evidence Verification Action */}
-            <div className="p-3.5 rounded-xl bg-[#2e936f]/10 border border-[#2e936f]/30 flex flex-wrap items-center justify-between gap-3">
+            <div
+              className={`p-3.5 rounded-xl border flex flex-wrap items-center justify-between gap-3 transition-colors ${
+                activeTab === "evidence"
+                  ? "bg-[#2e936f]/15 border-[#006c4d]/50"
+                  : "bg-[#2e936f]/10 border-[#2e936f]/30"
+              }`}
+            >
               <div className="space-y-0.5 font-mono text-xs">
                 <div className="flex items-center gap-1.5 text-stone-800 font-bold">
-                  <Lock className="w-3.5 h-3.5 text-[#2e936f]" />
-                  <span>Evidence File: {currentControl.evidence}</span>
+                  <Lock className="w-3.5 h-3.5 text-[#006c4d]" />
+                  <span>Sample Reference: {currentControl.evidence}</span>
                 </div>
-                <div className="text-[11px] text-stone-500">
-                  Audit Hash: {currentControl.hash}
+                <div className="text-[11px] text-stone-600">
+                  Sample Record: {currentControl.hash}
                 </div>
               </div>
 
@@ -431,12 +479,12 @@ export const CampaignWorkflowVisual: React.FC<CampaignWorkflowVisualProps> = ({
                 type="button"
                 onClick={handleRunVerification}
                 disabled={isSimulatingTest}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#2e936f] hover:bg-[#25785a] text-white font-mono text-xs font-bold transition-all shadow-xs cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#006c4d] hover:bg-[#00553c] text-white font-mono text-xs font-bold transition-all shadow-xs cursor-pointer disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#006c4d] focus-visible:ring-offset-1"
               >
                 {isSimulatingTest ? (
                   <>
                     <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                    <span>Verifying...</span>
+                    <span>Checking...</span>
                   </>
                 ) : testResult ? (
                   <>
@@ -446,7 +494,7 @@ export const CampaignWorkflowVisual: React.FC<CampaignWorkflowVisualProps> = ({
                 ) : (
                   <>
                     <RefreshCw className="w-3.5 h-3.5" />
-                    <span>Verify Hash</span>
+                    <span>Preview Check</span>
                   </>
                 )}
               </button>
@@ -457,12 +505,12 @@ export const CampaignWorkflowVisual: React.FC<CampaignWorkflowVisualProps> = ({
 
       {/* 4. App Shell Bottom Bar */}
       <div className="bg-stone-50 border-t border-stone-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600 font-mono">
-        <span className="text-stone-500">
-          Showing authentic interactive compliance workflow from OMNiGRC core platform.
+        <span className="text-stone-600">
+          Interactive sample workflow illustrating OMNiGRC compliance structure.
         </span>
         <a
           href="#lead-form"
-          className="text-[#f15e1c] font-bold hover:underline inline-flex items-center gap-1"
+          className="text-[#b83d00] font-bold hover:underline inline-flex items-center gap-1"
         >
           <span>Schedule Live Workspace Demo</span>
           <ArrowRight className="w-3.5 h-3.5" />

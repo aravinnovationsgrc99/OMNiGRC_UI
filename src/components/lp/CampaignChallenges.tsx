@@ -63,180 +63,160 @@ export const CampaignChallenges: React.FC<CampaignChallengesProps> = ({ framewor
       ],
     },
     SOC2: {
-      headline: "Why SOC 2 Type II Audits Cause Severe Operational Friction",
+      headline: "Why SOC 2 Type II Audits Cause Operational Friction",
       subline:
-        "A Type II observation window requires continuous proof across 6 to 12 months. Point-in-time snapshots fail audits.",
+        "A Type II audit reviews 6 to 12 months of continuous proof. Point-in-time snapshots leave gaps.",
       painPoints: [
         {
           title: "Observation Period Evidence Gaps",
-          desc: "Missing even one quarterly user access review or monthly backup drill invalidates a 6-month SOC 2 Type II testing period.",
+          desc: "Missing one quarterly access review or backup check puts a 6-month Type II window at risk.",
         },
         {
           title: "Manual Screenshot Sprawl",
-          desc: "Hundreds of unindexed PNGs saved in shared Google Drive folders without cryptographic timestamps or verifiable provenance.",
+          desc: "Screenshots scattered across shared drives without clear owners, timestamps, or audit context.",
         },
         {
-          title: "Unenforced SLA Tracking on CVEs",
-          desc: "Auditors flag critical vulnerabilities that lingered past the 14-day or 30-day remediation SLAs without an approved exception.",
+          title: "Missed Vulnerability Deadlines",
+          desc: "Auditors flag critical vulnerabilities left open past 14- or 30-day targets without documented exceptions.",
         },
         {
-          title: "Over-Promised 'Auto-Pilot' Illusions",
-          desc: "Generic tools promising 100% automated audits leave teams stranded when external CPA auditors demand human-verified workpapers.",
+          title: "Over-Promised 'Auto-Pilot' Tools",
+          desc: "Generic automation claims fall short when CPA auditors ask for human-verified workpapers.",
         },
       ],
       omniSolutions: [
         {
           title: "Rolling 30/60/90-Day Cadence Board",
-          desc: "Track access reviews, vulnerability scans, and recovery drills with automated reminders and supervisor sign-offs.",
+          desc: "Track access reviews, vulnerability checks, and recovery drills with owner assignments and sign-offs.",
         },
         {
-          title: "Reference-Index Evidence Model",
-          desc: "Store immutable SHA-256 hashes and reference pointers to your cloud systems without cloning raw customer data.",
+          title: "Structured Evidence Index",
+          desc: "Keep external document links, review timestamps, and approval records organized for audit review.",
         },
         {
-          title: "Vulnerability SLA Governance",
-          desc: "Import scanner findings, track remediation timelines, and document justified exception waivers for external CPAs.",
+          title: "Vulnerability Exception Tracking",
+          desc: "Track remediation deadlines and document justified exception waivers for external CPAs.",
         },
         {
-          title: "Direct CPA Auditor Workpapers",
-          desc: "Provide auditors with a scoped, read-only evidence index mapped directly to AICPA Common Criteria CC1.0 through CC9.0.",
+          title: "CPA Auditor Workpapers",
+          desc: "Share a structured evidence index mapped directly to AICPA Common Criteria CC1–CC9.",
         },
       ],
     },
     DPDP: {
-      headline: "Why DPDP Act 2023 Compliance Stalls on Legacy Tools",
+      headline: "Why DPDP Act 2023 Readiness Stalls on Spreadsheets",
       subline:
-        "India's DPDP Act demands active Data Fiduciary accountability, vendor oversight, and strict Section 8 security safeguards.",
+        "The DPDP Act requires structured privacy documentation, processor oversight, and Section 8(5) safeguards.",
       painPoints: [
         {
-          title: "Unverifiable Consent Records",
-          desc: "Consent notices and purpose items buried in app code without timestamped withdrawal logs or notice version histories.",
+          title: "Scattered Notice Records",
+          desc: "Privacy notices and purpose records buried across docs and code without clear version history.",
         },
         {
-          title: "Unmapped Data Processor Supply Chain",
-          desc: "Sub-processors and cloud APIs processing personal data without executed Data Processing Agreements (DPAs).",
+          title: "Unmapped Data Processors",
+          desc: "Third-party vendors and sub-processors handling personal data without tracked DPAs.",
         },
         {
-          title: "Section 8 Security Safeguard Gaps",
-          desc: "Lack of verifiable access controls, encryption reviews, and backup drills required to prevent penalties under Section 8(5).",
+          title: "Section 8(5) Safeguard Gaps",
+          desc: "Disjointed access reviews, encryption checks, and backup records under Section 8(5).",
         },
         {
-          title: "No Structured Breach Response Readiness",
-          desc: "Inability to detect, assess, and notify authorities and affected Data Principals within regulatory reporting timelines.",
+          title: "Unclear Incident Escalation",
+          desc: "Gaps in tracking internal breach response tasks, ownership, and escalation records.",
         },
       ],
       omniSolutions: [
         {
-          title: "Centralized Purpose & Notice Registry",
-          desc: "Document itemized purpose notices, consent withdrawal mechanisms, and data subject request lifecycles.",
+          title: "Notice Documentation Hub",
+          desc: "Organize versioned privacy notices, purpose records, and internal review history in one workspace.",
         },
         {
-          title: "Comprehensive Data Processor Oversight",
-          desc: "Maintain a live vendor register with executed DPAs, technical security attestations, and compliance review cadences.",
+          title: "Data Processor Register",
+          desc: "Maintain a central vendor register with DPA status and periodic security review dates.",
         },
         {
           title: "Section 8 Safeguards Crosswalk",
-          desc: "Map existing ISO 27001 or SOC 2 technical safeguards directly to DPDP security obligations without starting from scratch.",
+          desc: "Map existing ISO 27001 or SOC 2 controls directly to DPDP security obligations with human review.",
         },
         {
-          title: "Incident Governance & Audit Readiness",
-          desc: "Structured breach assessment escalation protocols and defensible audit workpapers ready for regulatory inspection.",
+          title: "Incident Escalation & Evidence Logs",
+          desc: "Organize internal breach response tasks and structured evidence records for review.",
         },
       ],
     },
   }[framework];
 
   return (
-    <section className="py-14 sm:py-20 bg-stone-50 border-t border-stone-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Heading */}
-        <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
-          <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#f15e1c] block mb-2">
-            The Operational Reality
+    <section className="py-12 sm:py-16 bg-stone-50 border-t border-stone-200">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Compact Section Heading */}
+        <div className="max-w-2xl mx-auto text-center mb-8 sm:mb-10">
+          <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#b83d00] block mb-1.5">
+            Before &amp; After
           </span>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-stone-900 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight">
             {content.headline}
           </h2>
-          <p className="text-sm sm:text-base text-stone-600 mt-3 leading-relaxed">
+          <p className="text-xs sm:text-sm md:text-base text-stone-600 mt-2 leading-relaxed">
             {content.subline}
           </p>
         </div>
 
-        {/* Side-by-Side Comparison Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
-          {/* Left Card: The Fragmented Way */}
-          <div className="rounded-3xl border border-red-200 bg-red-50/40 p-6 sm:p-8 space-y-6">
-            <div className="flex items-center gap-3 pb-4 border-b border-red-200/60">
-              <div className="w-10 h-10 rounded-xl bg-red-100 flex items-center justify-center text-red-600 shrink-0">
-                <FileSpreadsheet className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="font-mono text-[10px] uppercase font-bold text-red-600 block">
-                  High Friction &amp; Risk
-                </span>
-                <h3 className="text-base sm:text-lg font-bold text-stone-900">
-                  The Fragmented Spreadsheet Approach
-                </h3>
-              </div>
-            </div>
+        {/* Desktop Column Labels */}
+        <div className="hidden md:grid md:grid-cols-2 gap-4 px-2 pb-3 text-xs font-mono font-bold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-red-700">
+            <FileSpreadsheet className="w-4 h-4 shrink-0" />
+            <span>Before • Manual Spreadsheets &amp; Folders</span>
+          </div>
+          <div className="flex items-center gap-2 text-[#006c4d]">
+            <ShieldCheck className="w-4 h-4 shrink-0" />
+            <span>After • OMNiGRC Structured Workspace</span>
+          </div>
+        </div>
 
-            <div className="space-y-4">
-              {content.painPoints.map((item, idx) => (
-                <div key={idx} className="flex items-start gap-3">
-                  <XCircle className="w-4 h-4 text-red-500 shrink-0 mt-1" />
+        {/* Paired Before-vs-After Rows */}
+        <div className="space-y-3">
+          {content.painPoints.map((pain, idx) => {
+            const solution = content.omniSolutions[idx];
+            return (
+              <div
+                key={pain.title}
+                className="grid grid-cols-1 md:grid-cols-2 rounded-2xl border border-stone-200 bg-white overflow-hidden shadow-2xs"
+              >
+                {/* Before Cell */}
+                <div className="p-4 sm:p-5 bg-red-50/35 border-b md:border-b-0 md:border-r border-stone-200 flex items-start gap-3">
+                  <XCircle className="w-4 h-4 text-red-700 shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <h4 className="text-xs sm:text-sm font-bold text-stone-900">
-                      {item.title}
-                    </h4>
+                    <span className="md:hidden text-[10px] font-mono font-bold uppercase tracking-wider text-red-700 block mb-0.5">
+                      Before (Manual)
+                    </span>
+                    <h3 className="text-xs sm:text-sm font-bold text-stone-900">
+                      {pain.title}
+                    </h3>
                     <p className="text-xs text-stone-600 mt-0.5 leading-relaxed">
-                      {item.desc}
+                      {pain.desc}
                     </p>
                   </div>
                 </div>
-              ))}
-            </div>
 
-            <div className="pt-2 text-xs font-mono text-red-700 font-medium">
-              Result: Audit delays, high consultant dependency, and compliance drift.
-            </div>
-          </div>
-
-          {/* Right Card: The OMNiGRC Way */}
-          <div className="rounded-3xl border border-[#2e936f]/40 bg-[#2e936f]/5 p-6 sm:p-8 space-y-6 shadow-sm">
-            <div className="flex items-center gap-3 pb-4 border-b border-[#2e936f]/20">
-              <div className="w-10 h-10 rounded-xl bg-[#2e936f]/15 flex items-center justify-center text-[#2e936f] shrink-0">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="font-mono text-[10px] uppercase font-bold text-[#2e936f] block">
-                  Continuous &amp; Defensible
-                </span>
-                <h3 className="text-base sm:text-lg font-bold text-stone-900">
-                  The OMNiGRC Operating Layer
-                </h3>
-              </div>
-            </div>
-
-            <div className="space-y-4">
-              {content.omniSolutions.map((item, idx) => (
-                <div key={idx} className="flex items-start gap-3">
-                  <CheckCircle2 className="w-4 h-4 text-[#2e936f] shrink-0 mt-1" />
+                {/* After Cell */}
+                <div className="p-4 sm:p-5 bg-[#2e936f]/[0.04] flex items-start gap-3">
+                  <CheckCircle2 className="w-4 h-4 text-[#006c4d] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <h4 className="text-xs sm:text-sm font-bold text-stone-900">
-                      {item.title}
-                    </h4>
+                    <span className="md:hidden text-[10px] font-mono font-bold uppercase tracking-wider text-[#006c4d] block mb-0.5">
+                      After (OMNiGRC)
+                    </span>
+                    <h3 className="text-xs sm:text-sm font-bold text-stone-900">
+                      {solution.title}
+                    </h3>
                     <p className="text-xs text-stone-600 mt-0.5 leading-relaxed">
-                      {item.desc}
+                      {solution.desc}
                     </p>
                   </div>
                 </div>
-              ))}
-            </div>
-
-            <div className="pt-2 text-xs font-mono text-[#2e936f] font-medium flex items-center gap-1.5">
-              <span>Result: Continuous audit readiness, verified ownership, zero data cloning.</span>
-            </div>
-          </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

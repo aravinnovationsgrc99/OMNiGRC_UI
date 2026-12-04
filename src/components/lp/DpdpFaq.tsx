@@ -12,37 +12,37 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     question: "How is pricing structured for OMNiGRC's DPDP software?",
     answer:
-      "OMNiGRC uses transparent commercial scoping based on your chosen deployment architecture (Shared multi-tenant SaaS, Private dedicated instance, or Customer-controlled container), target framework scope, and entity complexity. Submit the demo request form on this page to receive a tailored commercial proposal without hidden consultant fees.",
+      "Pricing is scoped around your framework coverage, entity structure, and deployment preferences. Submit the form on this page to review scope and request a tailored proposal.",
   },
   {
     question: "How do I schedule a product demonstration?",
     answer:
-      "Complete the demo booking form at the top of this page with your work email and contact details. A privacy and compliance specialist will follow up within one business day with walkthrough options tailored to your technical environment and DPDP readiness scope.",
+      "Submit the demo form on this page with your work email and contact details. Our team reviews your enquiry and follows up to arrange a 20-minute walkthrough.",
   },
   {
-    question: "What does the onboarding and implementation timeline look like?",
+    question: "What does onboarding cover?",
     answer:
-      "Onboarding focuses on cataloging your asset and cloud inventory, configuring your third-party vendor register, and cross-walking baseline security safeguards. For cloud-hosted SaaS deployments, initial setup typically takes days rather than the months required by legacy enterprise GRC suites.",
+      "Onboarding focuses on cataloging your asset inventory, setting up your third-party vendor register, and mapping baseline safeguards across your scope.",
   },
   {
-    question: "Can we cross-walk DPDP controls with ISO 27001 or SOC 2?",
+    question: "Can we crosswalk DPDP controls with ISO 27001 or SOC 2?",
     answer:
-      "Yes. OMNiGRC's multi-framework mapping engine allows organizations to link common technical safeguards—such as access control, encryption, and operational testing—simultaneously across ISO 27001, SOC 2, and DPDP Act provisions, eliminating duplicate administrative overhead.",
+      "Yes. You can map technical safeguards—such as access controls, encryption checks, and review cadences—across ISO 27001, SOC 2, and DPDP Section 8(5) with human approval.",
   },
   {
-    question: "How does OMNiGRC handle consent records, vendor registers, and breach workflows?",
+    question: "How does OMNiGRC organize notices, vendors, and incident records?",
     answer:
-      "The platform centralises versioned records of privacy notices, maintains a structured Data Processor inventory with executed DPAs, and organizes internal incident response escalation procedures with timestamped evidence for compliance review.",
+      "Teams organize versioned privacy notices, maintain a Data Processor register with DPA status, and track internal incident escalation tasks with structured evidence links.",
   },
   {
-    question: "Where is our compliance data hosted and how is tenant isolation maintained?",
+    question: "How are hosting regions and deployment models handled?",
     answer:
-      "OMNiGRC supports application-level tenant isolation boundaries and Indian regional data residency. Sensitive context is protected within your perimeter, ensuring your organizational compliance records remain isolated and secure.",
+      "Hosting regions, deployment models, and access isolation details are confirmed directly with your security and engineering leads during scoping and onboarding.",
   },
   {
-    question: "Does using OMNiGRC guarantee DPDP Act 2023 statutory compliance?",
+    question: "Does OMNiGRC guarantee DPDP Act 2023 statutory compliance?",
     answer:
-      "No software platform can guarantee legal compliance or replace legal counsel. OMNiGRC is an operational management tool designed to organize controls, vendor records, and audit evidence. Organizations should consult qualified legal professionals for statutory legal interpretations.",
+      "No software platform can guarantee legal compliance or replace legal counsel. OMNiGRC organizes workflows, vendor records, and evidence; consult qualified counsel for legal advice.",
   },
 ];
 
@@ -58,7 +58,7 @@ export const DpdpFaq: React.FC = () => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="text-center mb-8 sm:mb-10">
-          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#D4521A] dark:text-amber">
+          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b83d00] dark:text-amber">
             FREQUENTLY ASKED QUESTIONS
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-navy-900 dark:text-white tracking-tight mt-1">
@@ -82,12 +82,12 @@ export const DpdpFaq: React.FC = () => {
                   type="button"
                   onClick={() => toggle(idx)}
                   aria-expanded={isOpen}
-                  className="w-full flex items-center justify-between p-4 sm:p-4.5 text-left text-xs sm:text-sm font-bold text-navy-900 dark:text-white hover:text-[#2E936F] dark:hover:text-teal transition-colors"
+                  className="w-full flex items-center justify-between p-4 sm:p-4.5 text-left text-xs sm:text-sm font-bold text-navy-900 dark:text-white hover:text-[#006c4d] dark:hover:text-teal focus:outline-none focus-visible:ring-2 focus-visible:ring-[#006c4d] transition-colors"
                 >
                   <span className="pr-4">{item.question}</span>
                   <ChevronDown
-                    className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${
-                      isOpen ? "rotate-180 text-[#2E936F] dark:text-teal" : ""
+                    className={`w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200 ${
+                      isOpen ? "rotate-180 text-[#006c4d] dark:text-teal" : ""
                     }`}
                   />
                 </button>
