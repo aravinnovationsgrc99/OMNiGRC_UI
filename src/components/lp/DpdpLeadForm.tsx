@@ -256,11 +256,11 @@ export const DpdpLeadForm: React.FC = () => {
     <div
       id="lead-form"
       tabIndex={-1}
-      className="w-full scroll-mt-24 bg-white dark:bg-[#16233F]/95 border border-slate-200 dark:border-navy-700/80 rounded-2xl p-5 sm:p-7 shadow-xl backdrop-blur-md relative focus:outline-none"
+      className="w-full scroll-mt-20 bg-white dark:bg-[#16233F]/95 border border-[#f7d7b0] dark:border-navy-700/80 rounded-2xl p-4 sm:p-5 lg:p-6 shadow-md backdrop-blur-md relative focus:outline-none"
     >
       {/* Lead Form Header */}
-      <div className="mb-5">
-        <div className="flex items-center justify-between mb-1.5 gap-2">
+      <div className="mb-3.5">
+        <div className="flex items-center justify-between mb-1 gap-2">
           <span className="font-mono text-[11px] font-bold tracking-wider uppercase text-[#b83d00] dark:text-amber">
             20-MINUTE WALKTHROUGH
           </span>
@@ -269,10 +269,10 @@ export const DpdpLeadForm: React.FC = () => {
           </span>
         </div>
         <h2 className="text-lg sm:text-xl font-extrabold text-navy-900 dark:text-white tracking-tight">
-          Request a DPDP Software Walkthrough
+          Get Started with DPDP
         </h2>
-        <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
-          Explore DPDP asset visibility, vendor registers, and safeguard mapping in a 20-minute demo.
+        <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5 leading-snug">
+          Scope PII inventory, notice records, processor DPAs, and Section 8(5) safeguards.
         </p>
       </div>
 
@@ -292,7 +292,7 @@ export const DpdpLeadForm: React.FC = () => {
       )}
 
       {/* Form Element */}
-      <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
+      <form onSubmit={handleSubmit} noValidate className="space-y-3">
         {/* Anti-spam honeypot */}
         <div className="hidden" aria-hidden="true">
           <label htmlFor="dpdp-hp_field">Do not fill this field</label>
@@ -331,7 +331,7 @@ export const DpdpLeadForm: React.FC = () => {
               onChange={(e) => handleInputChange("fullName", e.target.value)}
               aria-invalid={!!errors.fullName}
               aria-describedby={errors.fullName ? "dpdp-name-error" : undefined}
-              className={`w-full pl-9 pr-3 py-2.5 text-base sm:text-sm rounded-xl border bg-slate-50/50 dark:bg-navy-900/60 text-navy-900 dark:text-white placeholder-slate-500 focus:outline-none focus:ring-2 transition-all disabled:opacity-60 ${
+              className={`w-full pl-9 pr-3 py-2 text-base sm:text-sm rounded-xl border bg-slate-50/50 dark:bg-navy-900/60 text-navy-900 dark:text-white placeholder-slate-500 focus:outline-none focus:ring-2 transition-all disabled:opacity-60 ${
                 errors.fullName
                   ? "border-red-400 dark:border-red-500 focus:ring-red-400"
                   : "border-slate-300 dark:border-navy-700 focus:ring-[#006c4d] dark:focus:ring-teal focus:border-transparent"
@@ -370,7 +370,7 @@ export const DpdpLeadForm: React.FC = () => {
               onChange={(e) => handleInputChange("workEmail", e.target.value)}
               aria-invalid={!!errors.workEmail}
               aria-describedby={errors.workEmail ? "dpdp-email-error" : undefined}
-              className={`w-full pl-9 pr-3 py-2.5 text-base sm:text-sm rounded-xl border bg-slate-50/50 dark:bg-navy-900/60 text-navy-900 dark:text-white placeholder-slate-500 focus:outline-none focus:ring-2 transition-all disabled:opacity-60 ${
+              className={`w-full pl-9 pr-3 py-2 text-base sm:text-sm rounded-xl border bg-slate-50/50 dark:bg-navy-900/60 text-navy-900 dark:text-white placeholder-slate-500 focus:outline-none focus:ring-2 transition-all disabled:opacity-60 ${
                 errors.workEmail
                   ? "border-red-400 dark:border-red-500 focus:ring-red-400"
                   : "border-slate-300 dark:border-navy-700 focus:ring-[#006c4d] dark:focus:ring-teal focus:border-transparent"
@@ -430,7 +430,7 @@ export const DpdpLeadForm: React.FC = () => {
                 onChange={(e) => handleInputChange("phoneNumber", e.target.value)}
                 aria-invalid={!!errors.phoneNumber}
                 aria-describedby={errors.phoneNumber ? "dpdp-phone-error" : undefined}
-                className={`w-full pl-9 pr-3 py-2.5 text-base sm:text-sm rounded-xl border bg-slate-50/50 dark:bg-navy-900/60 text-navy-900 dark:text-white placeholder-slate-500 focus:outline-none focus:ring-2 transition-all disabled:opacity-60 ${
+                className={`w-full pl-9 pr-3 py-2 text-base sm:text-sm rounded-xl border bg-slate-50/50 dark:bg-navy-900/60 text-navy-900 dark:text-white placeholder-slate-500 focus:outline-none focus:ring-2 transition-all disabled:opacity-60 ${
                   errors.phoneNumber
                     ? "border-red-400 dark:border-red-500 focus:ring-red-400"
                     : "border-slate-300 dark:border-navy-700 focus:ring-[#006c4d] dark:focus:ring-teal focus:border-transparent"
@@ -470,7 +470,7 @@ export const DpdpLeadForm: React.FC = () => {
               onChange={(e) => handleInputChange("companyName", e.target.value)}
               aria-invalid={!!errors.companyName}
               aria-describedby={errors.companyName ? "dpdp-company-error" : undefined}
-              className={`w-full pl-9 pr-3 py-2.5 text-base sm:text-sm rounded-xl border bg-slate-50/50 dark:bg-navy-900/60 text-navy-900 dark:text-white placeholder-slate-500 focus:outline-none focus:ring-2 transition-all disabled:opacity-60 ${
+              className={`w-full pl-9 pr-3 py-2 text-base sm:text-sm rounded-xl border bg-slate-50/50 dark:bg-navy-900/60 text-navy-900 dark:text-white placeholder-slate-500 focus:outline-none focus:ring-2 transition-all disabled:opacity-60 ${
                 errors.companyName
                   ? "border-red-400 dark:border-red-500 focus:ring-red-400"
                   : "border-slate-300 dark:border-navy-700 focus:ring-[#006c4d] dark:focus:ring-teal focus:border-transparent"

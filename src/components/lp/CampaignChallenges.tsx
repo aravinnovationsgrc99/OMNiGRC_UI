@@ -17,9 +17,13 @@ import { FrameworkType } from "./CampaignWorkflowVisual";
 
 interface CampaignChallengesProps {
   framework: FrameworkType;
+  containerClassName?: string;
 }
 
-export const CampaignChallenges: React.FC<CampaignChallengesProps> = ({ framework }) => {
+export const CampaignChallenges: React.FC<CampaignChallengesProps> = ({
+  framework,
+  containerClassName = "max-w-6xl",
+}) => {
   const content = {
     ISO27001: {
       headline: "Why ISO 27001 Fails on Spreadsheets",
@@ -147,8 +151,8 @@ export const CampaignChallenges: React.FC<CampaignChallengesProps> = ({ framewor
   }[framework];
 
   return (
-    <section className="py-12 sm:py-16 bg-stone-50 border-t border-stone-200">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-10 sm:py-14 bg-stone-50 border-t border-stone-200">
+      <div className={`${containerClassName} mx-auto px-4 sm:px-6 lg:px-8`}>
         {/* Compact Section Heading */}
         <div className="max-w-2xl mx-auto text-center mb-8 sm:mb-10">
           <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#b83d00] block mb-1.5">
