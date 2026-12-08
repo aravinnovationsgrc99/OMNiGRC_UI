@@ -167,10 +167,10 @@ const CROSSWALK_CONTROLS: CrosswalkControl[] = [
     riskId: "RSK-009 • Unauthorized Privileged Access",
     riskSeverity: "Residual: Low (2×2)",
     targets: [
-      { framework: "SOC 2 Security", clause: "CC6.1 / CC6.2", textClass: "text-[#b83d00]" },
+      { framework: "SOC 2 Security", clause: "CC6.1 / CC6.2", textClass: "text-[#b8451a]" },
       { framework: "ISO/IEC 27001:2022", clause: "Annex A.8.5", textClass: "text-[#006c4d]" },
-      { framework: "HIPAA Security Rule", clause: "§164.312(a)", textClass: "text-[#784807]" },
-      { framework: "India DPDP Act 2023", clause: "Section 8(5)", textClass: "text-[#b83d00]" },
+      { framework: "HIPAA Security Rule", clause: "§164.312(a)", textClass: "text-stone-900" },
+      { framework: "India DPDP Act 2023", clause: "Section 8(5)", textClass: "text-[#b8451a]" },
     ],
   },
   {
@@ -179,10 +179,10 @@ const CROSSWALK_CONTROLS: CrosswalkControl[] = [
     riskId: "RSK-014 • Unpatched Production Dependency",
     riskSeverity: "Residual: Low (1×3)",
     targets: [
-      { framework: "SOC 2 Security", clause: "CC7.1 / CC7.2", textClass: "text-[#b83d00]" },
+      { framework: "SOC 2 Security", clause: "CC7.1 / CC7.2", textClass: "text-[#b8451a]" },
       { framework: "ISO/IEC 27001:2022", clause: "Annex A.8.8", textClass: "text-[#006c4d]" },
-      { framework: "GDPR Security", clause: "Article 32(1)", textClass: "text-[#784807]" },
-      { framework: "ISO/IEC 42001", clause: "Annex B.6", textClass: "text-[#b83d00]" },
+      { framework: "GDPR Security", clause: "Article 32(1)", textClass: "text-stone-900" },
+      { framework: "ISO/IEC 42001", clause: "Annex B.6", textClass: "text-[#b8451a]" },
     ],
   },
   {
@@ -191,10 +191,10 @@ const CROSSWALK_CONTROLS: CrosswalkControl[] = [
     riskId: "RSK-021 • Unreviewed Production Deployment",
     riskSeverity: "Residual: Low (1×2)",
     targets: [
-      { framework: "SOC 2 Security", clause: "CC8.1", textClass: "text-[#b83d00]" },
+      { framework: "SOC 2 Security", clause: "CC8.1", textClass: "text-[#b8451a]" },
       { framework: "ISO/IEC 27001:2022", clause: "Annex A.8.32", textClass: "text-[#006c4d]" },
-      { framework: "SOC 2 Processing", clause: "PI1.2 / PI1.3", textClass: "text-[#784807]" },
-      { framework: "HIPAA Integrity", clause: "§164.312(c)", textClass: "text-[#b83d00]" },
+      { framework: "SOC 2 Processing", clause: "PI1.2 / PI1.3", textClass: "text-stone-900" },
+      { framework: "HIPAA Integrity", clause: "§164.312(c)", textClass: "text-[#b8451a]" },
     ],
   },
 ];
@@ -204,10 +204,10 @@ const MATRIX_COLS = [1, 2, 3, 4, 5];
 
 function getHeatCellClass(score: number, active: boolean) {
   if (active) {
-    return "bg-[#ce4700] text-white ring-2 ring-stone-900 font-extrabold";
+    return "bg-[#b8451a] text-white ring-2 ring-stone-900 font-extrabold";
   }
-  if (score >= 16) return "bg-[#f15e1c]/25 text-[#9a2e00] border border-[#f15e1c]/45 font-bold";
-  if (score >= 10) return "bg-[#fab60a]/30 text-[#784807] border border-[#fab60a]/55 font-semibold";
+  if (score >= 16) return "bg-[#f15e1c]/25 text-stone-900 border border-[#f15e1c]/45 font-bold";
+  if (score >= 10) return "bg-[#fab60a]/30 text-stone-900 border border-[#fab60a]/55 font-semibold";
   if (score >= 5) return "bg-[#ffec69]/55 text-stone-900 border border-[#fab60a]/35 font-medium";
   return "bg-[#2e936f]/15 text-[#006c4d] border border-[#2e936f]/30 font-medium";
 }
@@ -221,7 +221,7 @@ export const Soc2OverviewSection: React.FC = () => {
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 space-y-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div>
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b83d00] block">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b8451a] block">
               The Type II Operational Challenge
             </span>
             <h2
@@ -242,12 +242,12 @@ export const Soc2OverviewSection: React.FC = () => {
               key={item.code}
               className="py-5 md:px-6 first:md:pl-0 last:md:pr-0 space-y-2.5"
             >
-              <span className="font-mono text-[11px] font-bold uppercase text-[#b83d00] block">
+              <span className="font-mono text-[11px] font-bold uppercase text-[#b8451a] block">
                 {item.code}
               </span>
               <h3 className="text-base font-bold text-stone-900">{item.title}</h3>
               <p className="text-xs text-stone-600 leading-relaxed flex items-start gap-2">
-                <XCircle className="w-3.5 h-3.5 text-[#b83d00] shrink-0 mt-0.5" aria-hidden="true" />
+                <XCircle className="w-3.5 h-3.5 text-[#b8451a] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>{item.problem}</span>
               </p>
               <p className="text-xs text-[#006c4d] font-semibold leading-relaxed flex items-start gap-2">
@@ -276,7 +276,7 @@ export const Soc2ScopeExplorer: React.FC = () => {
           {/* Left Rail: Interactive TSC Selector */}
           <div className="lg:col-span-5 space-y-5">
             <div className="space-y-1.5">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b83d00]">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b8451a]">
                 Trust Services Criteria Scope
               </span>
               <h2
@@ -303,13 +303,13 @@ export const Soc2ScopeExplorer: React.FC = () => {
                     onClick={() => setActiveKey(item.id)}
                     className={`w-full text-left py-3.5 px-3.5 flex items-center justify-between gap-3 transition-colors cursor-pointer border-l-4 ${
                       isSelected
-                        ? "border-l-[#f15e1c] bg-[#fffaf4]"
+                        ? "border-l-[#f15e1c] bg-[#f7d7b0]/20"
                         : "border-l-transparent hover:bg-stone-50"
                     }`}
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-bold text-[#b83d00]">
+                        <span className="font-mono text-xs font-bold text-[#b8451a]">
                           {item.code}
                         </span>
                         {item.required && (
@@ -324,7 +324,7 @@ export const Soc2ScopeExplorer: React.FC = () => {
                     </div>
                     <ArrowRight
                       className={`w-4 h-4 shrink-0 ${
-                        isSelected ? "text-[#b83d00]" : "text-stone-400"
+                        isSelected ? "text-[#b8451a]" : "text-stone-400"
                       }`}
                       aria-hidden="true"
                     />
@@ -374,7 +374,7 @@ export const Soc2ScopeExplorer: React.FC = () => {
                   className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5"
                 >
                   <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-xs font-bold text-[#b83d00] w-20 shrink-0">
+                    <span className="font-mono text-xs font-bold text-[#b8451a] w-20 shrink-0">
                       {c.ref}
                     </span>
                     <span className="text-sm font-bold text-stone-900">{c.title}</span>
@@ -419,7 +419,7 @@ export const Soc2MappingAndRiskSection: React.FC = () => {
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 space-y-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="space-y-1.5 max-w-2xl">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b83d00] block">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b8451a] block">
               Risk &amp; Control Mapping • Map Once
             </span>
             <h2
@@ -442,7 +442,7 @@ export const Soc2MappingAndRiskSection: React.FC = () => {
                   onClick={() => setSelectedIndex(idx)}
                   className={`font-mono text-xs font-bold px-3.5 py-2 rounded-lg transition-colors cursor-pointer ${
                     active
-                      ? "bg-[#ce4700] text-white"
+                      ? "bg-[#b8451a] text-white"
                       : "bg-stone-100 text-stone-800 border border-stone-200 hover:border-[#f15e1c]"
                   }`}
                 >
@@ -458,7 +458,7 @@ export const Soc2MappingAndRiskSection: React.FC = () => {
           {/* Left: Interactive Map-Once Crosswalk Flow */}
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 items-center gap-5">
             <div className="sm:col-span-5 space-y-2.5">
-              <div className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#b83d00]">
+              <div className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#b8451a]">
                 <GitBranch className="w-4 h-4 text-[#f15e1c]" aria-hidden="true" />
                 {current.id}
               </div>
@@ -469,7 +469,7 @@ export const Soc2MappingAndRiskSection: React.FC = () => {
               <div className="flex flex-wrap items-center gap-2 pt-1 font-mono text-xs">
                 <span className="text-[#006c4d] font-semibold">{current.riskSeverity}</span>
                 <span className="text-stone-400">•</span>
-                <span className="inline-flex items-center gap-1 text-[#b83d00]">
+                <span className="inline-flex items-center gap-1 text-[#b8451a]">
                   <UserCheck className="w-3.5 h-3.5" aria-hidden="true" />
                   Human Sign-Off
                 </span>
@@ -481,7 +481,7 @@ export const Soc2MappingAndRiskSection: React.FC = () => {
                 <path d="M0 80 C34 80 46 20 90 20" fill="none" stroke="#f15e1c" strokeWidth="2.5" />
                 <path d="M0 80 C34 80 46 60 90 60" fill="none" stroke="#2e936f" strokeWidth="2.5" />
                 <path d="M0 80 C34 80 46 100 90 100" fill="none" stroke="#fab60a" strokeWidth="2.5" />
-                <path d="M0 80 C34 80 46 140 90 140" fill="none" stroke="#b83d00" strokeWidth="2" />
+                <path d="M0 80 C34 80 46 140 90 140" fill="none" stroke="#b8451a" strokeWidth="2" />
                 <circle cx="34" cy="80" r="7" fill="#ffffff" stroke="#fab60a" strokeWidth="2.5" />
               </svg>
             </div>
@@ -506,7 +506,7 @@ export const Soc2MappingAndRiskSection: React.FC = () => {
           {/* Right: Interactive 5x5 Asset Risk Matrix */}
           <div className="lg:col-span-5 lg:pl-8 lg:border-l border-stone-200 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-xs font-bold uppercase text-[#b83d00]">
+              <span className="font-mono text-xs font-bold uppercase text-[#b8451a]">
                 CC3 Interactive 5×5 Risk Score
               </span>
               <span className="font-mono text-xs font-bold px-2.5 py-1 rounded bg-[#f7d7b0]/40 text-stone-900 border border-[#f7d7b0]">
@@ -613,7 +613,7 @@ export const Soc2EvidenceLifecycleSection: React.FC = () => {
               <div key={m.step} className="space-y-2">
                 <div className="flex items-center gap-3">
                   <span className={`w-4 h-4 rounded-full ring-4 ring-white shrink-0 ${m.dot}`} />
-                  <span className="font-mono text-xs font-bold uppercase text-[#b83d00]">
+                  <span className="font-mono text-xs font-bold uppercase text-[#b8451a]">
                     {m.step} • {m.cadence}
                   </span>
                 </div>
@@ -637,7 +637,7 @@ export const Soc2AuditCollaborationSection: React.FC = () => {
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 space-y-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div>
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b83d00] block">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b8451a] block">
               Audit Collaboration &amp; Independence
             </span>
             <h2
@@ -654,7 +654,7 @@ export const Soc2AuditCollaborationSection: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-stone-200 border-y border-stone-200 bg-white">
           <div className="py-6 lg:pr-8 space-y-3">
-            <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase text-[#b83d00]">
+            <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase text-[#b8451a]">
               <UserCheck className="w-4 h-4" aria-hidden="true" />
               <span>Your Internal Team Inside OMNiGRC</span>
             </div>

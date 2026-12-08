@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { collectClientAttribution } from "@/lib/attribution";
+import { markPendingDemoConversion } from "@/lib/google-ads";
 import {
   ShieldCheck,
   CheckCircle2,
@@ -93,7 +95,7 @@ export const IsoLeadForm: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isSubmitting) return;
+    if (isSubmitting || isSuccess) return;
 
     if (!validate()) {
       const firstErrorKey = Object.keys(errors)[0];
@@ -108,6 +110,7 @@ export const IsoLeadForm: React.FC = () => {
     setSubmitError(null);
 
     try {
+      const attribution = collectClientAttribution();
       const response = await fetch("/api/demo-requests", {
         method: "POST",
         headers: {
@@ -121,6 +124,12 @@ export const IsoLeadForm: React.FC = () => {
           request_type: "DEMO",
           source_page: "/lp/iso-27001",
           hp_field: formData.hp_field,
+          utm_source: attribution.utm_source || undefined,
+          utm_medium: attribution.utm_medium || undefined,
+          utm_campaign: attribution.utm_campaign || undefined,
+          utm_term: attribution.utm_term || undefined,
+          utm_content: attribution.utm_content || undefined,
+          gclid: attribution.gclid || undefined,
         }),
       });
 
@@ -130,7 +139,7 @@ export const IsoLeadForm: React.FC = () => {
         throw new Error(data.error || "Unable to submit request. Please try again or email us directly at contact@omnigrc.co.");
       }
 
-      // Conversion is tracked by Google Ads AW-18503231155 URL-based rule on /thank-you
+      markPendingDemoConversion("/lp/iso-27001", data.submissionId);
       setSubmittedData({ ...formData });
       setIsSuccess(true);
       router.push("/thank-you");
@@ -291,7 +300,7 @@ export const IsoLeadForm: React.FC = () => {
             />
           </div>
           {errors.fullName && (
-            <p id="iso-name-error" className="mt-1 text-[11px] text-[#f15e1c] flex items-center gap-1">
+            <p id="iso-name-error" className="mt-1 text-[11px] text-[#b8451a] flex items-center gap-1">
               <AlertCircle className="w-3 h-3" />
               {errors.fullName}
             </p>
@@ -329,7 +338,7 @@ export const IsoLeadForm: React.FC = () => {
             />
           </div>
           {errors.workEmail && (
-            <p id="iso-email-error" className="mt-1 text-[11px] text-[#f15e1c] flex items-center gap-1">
+            <p id="iso-email-error" className="mt-1 text-[11px] text-[#b8451a] flex items-center gap-1">
               <AlertCircle className="w-3 h-3" />
               {errors.workEmail}
             </p>
@@ -367,7 +376,7 @@ export const IsoLeadForm: React.FC = () => {
             />
           </div>
           {errors.companyName && (
-            <p id="iso-company-error" className="mt-1 text-[11px] text-[#f15e1c] flex items-center gap-1">
+            <p id="iso-company-error" className="mt-1 text-[11px] text-[#b8451a] flex items-center gap-1">
               <AlertCircle className="w-3 h-3" />
               {errors.companyName}
             </p>
@@ -405,7 +414,7 @@ export const IsoLeadForm: React.FC = () => {
             />
           </div>
           {errors.phone && (
-            <p id="iso-phone-error" className="mt-1 text-[11px] text-[#f15e1c] flex items-center gap-1">
+            <p id="iso-phone-error" className="mt-1 text-[11px] text-[#b8451a] flex items-center gap-1">
               <AlertCircle className="w-3 h-3" />
               {errors.phone}
             </p>
@@ -417,7 +426,7 @@ export const IsoLeadForm: React.FC = () => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-[#f15e1c] hover:bg-[#d85016] text-white font-bold text-sm shadow-sm hover:shadow focus:outline-none focus:ring-2 focus:ring-[#f15e1c] focus:ring-offset-2 transition-all disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer group"
+            className="w-full flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-[#b8451a] hover:opacity-90 text-white font-bold text-sm shadow-sm hover:shadow focus:outline-none focus:ring-2 focus:ring-[#b8451a] focus:ring-offset-2 transition-all disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer group"
           >
             {isSubmitting ? (
               <>
@@ -438,7 +447,7 @@ export const IsoLeadForm: React.FC = () => {
           By booking, you agree to our{" "}
           <Link
             href="/privacy-policy"
-            className="text-[#2e936f] hover:underline font-medium"
+            className="text-[#006c4d] hover:underline font-medium"
             target="_blank"
             rel="noopener noreferrer"
           >

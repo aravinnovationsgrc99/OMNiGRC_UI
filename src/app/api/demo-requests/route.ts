@@ -1,5 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createSupabaseServerClient, getSupabaseServiceRoleClient } from "@/lib/supabase-server";
+import { createHash, randomUUID } from "crypto";
+import {
+  createSupabaseServerClient,
+  getSupabaseServiceRoleClient,
+  getSupabaseDiagnostics,
+} from "@/lib/supabase-server";
 import { isAuthenticatedAdmin } from "@/lib/admin-auth";
 import { RequestType } from "@/lib/demo-requests";
 import {
@@ -7,13 +12,27 @@ import {
   parseAttributionCookie,
   sanitizeParam,
   CampaignParamKey,
-  CAMPAIGN_PARAM_KEYS
+  CAMPAIGN_PARAM_KEYS,
 } from "@/lib/attribution";
+import { dispatchLeadNotification } from "@/lib/lead-notifications";
 
 const VALID_REQUEST_TYPES: RequestType[] = ["DEMO", "WALKTHROUGH", "CONTACT", "NEWSLETTER"];
 
+const BLOCKED_PERSONAL_EMAIL_DOMAINS = new Set([
+  "gmail.com", "googlemail.com", "outlook.com", "hotmail.com", "live.com", "msn.com",
+  "yahoo.com", "ymail.com", "rocketmail.com", "yahoo.co.uk", "yahoo.co.in",
+  "icloud.com", "me.com", "mac.com", "aol.com", "aim.com", "proton.me", "protonmail.com",
+  "pm.me", "zoho.com", "zohomail.com", "mail.com", "gmx.com", "gmx.net", "yandex.com",
+  "yandex.ru", "rediffmail.com", "tutanota.com", "tutamail.com", "fastmail.com", "hushmail.com", "inbox.com",
+]);
+
+function getPositiveIntEnv(name: string, fallback: number): number {
+  const raw = Number(process.env[name]);
+  return Number.isFinite(raw) && raw > 0 ? Math.floor(raw) : fallback;
+}
+
 function getAdminDbClient() {
-  if (process.env.SUPABASE_SERVICE_ROLE_KEY) {
+  if (process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.NEXT_PUBLIC_SUPABASE_URL) {
     try {
       return getSupabaseServiceRoleClient();
     } catch {
@@ -23,28 +42,109 @@ function getAdminDbClient() {
   return createSupabaseServerClient();
 }
 
-// Public POST endpoint: Submit a new demo, walkthrough, or contact request
-// Uses public Supabase client with anon key (NEXT_PUBLIC_SUPABASE_ANON_KEY)
-// Does NOT call .select() so public visitors can INSERT without requiring SELECT RLS policy
+function extractClientIp(request: NextRequest): string {
+  const fwd = request.headers.get("x-forwarded-for");
+  if (fwd) return fwd.split(",")[0].trim();
+  return request.headers.get("x-real-ip")?.trim() || "unknown";
+}
+
+function hashIdentifier(value: string): string {
+  return createHash("sha256").update(value).digest("hex").slice(0, 24);
+}
+
+/**
+ * Distributed rate limit check via Upstash Redis REST API (serverless-safe).
+ * Fails open gracefully if Upstash env vars are not configured.
+ */
+async function checkDistributedRateLimit(clientKey: string): Promise<{
+  allowed: boolean;
+  mode: "UPSTASH" | "UNCONFIGURED";
+}> {
+  const url = process.env.UPSTASH_REDIS_REST_URL?.trim();
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+  if (!url || !token) {
+    return { allowed: true, mode: "UNCONFIGURED" };
+  }
+
+  const maxReqs = getPositiveIntEnv("DEMO_RATE_LIMIT_MAX", 10);
+  const windowSecs = getPositiveIntEnv("DEMO_RATE_LIMIT_WINDOW_SECONDS", 900);
+  const redisKey = `rl:demo:${clientKey}`;
+
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 2000);
+    const res = await fetch(`${url.replace(/\/+$/, "")}/pipeline`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      signal: controller.signal,
+      body: JSON.stringify([
+        ["INCR", redisKey],
+        ["EXPIRE", redisKey, windowSecs, "NX"],
+      ]),
+    });
+    clearTimeout(timeout);
+
+    if (!res.ok) return { allowed: true, mode: "UPSTASH" };
+    const results = await res.json();
+    const count = Number(results?.[0]?.result ?? 0);
+    return { allowed: !Number.isFinite(count) || count <= maxReqs, mode: "UPSTASH" };
+  } catch {
+    return { allowed: true, mode: "UPSTASH" };
+  }
+}
+
+/**
+ * Public POST endpoint: Submit a new demo, walkthrough, or contact request.
+ * Never returns internal database errors, schema details, or keys to the browser.
+ */
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    let body: any;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json({ success: false, error: "Invalid request payload format." }, { status: 400 });
+    }
 
-    // 1. Basic anti-spam honeypot check
+    if (!body || typeof body !== "object") {
+      return NextResponse.json({ success: false, error: "Invalid request payload." }, { status: 400 });
+    }
+
+    // 1. Anti-spam honeypot check (returns 200 silently without touching DB or rate limit)
     if (body.website || body.hp_field) {
       return NextResponse.json({ success: true, message: "Submission received" }, { status: 200 });
     }
 
-    // 2. Input validation & sanitization
+    // 2. Distributed rate limiting (when UPSTASH_REDIS_REST_* configured)
+    const clientIpHash = hashIdentifier(`${extractClientIp(request)}:${request.headers.get("user-agent") || ""}`);
+    const rateLimit = await checkDistributedRateLimit(clientIpHash);
+    if (!rateLimit.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          code: "RATE_LIMITED",
+          error: "Too many submissions received. Please wait a few minutes and try again.",
+        },
+        { status: 429 }
+      );
+    }
+
+    // 3. Input validation & sanitization
     const name = typeof body.name === "string" ? body.name.trim() : "";
     const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
-    const company = typeof body.company === "string" ? body.company.trim() : "N/A";
+    const company = typeof body.company === "string" && body.company.trim() ? body.company.trim() : "N/A";
     const phone = typeof body.phone === "string" && body.phone.trim() ? body.phone.trim() : null;
     const message = typeof body.message === "string" && body.message.trim() ? body.message.trim() : null;
-    const source_page = typeof body.source_page === "string" && body.source_page.trim() ? body.source_page.trim() : "/";
+    const source_page = typeof body.source_page === "string" && body.source_page.trim() ? body.source_page.trim().slice(0, 200) : "/";
 
     let request_type: RequestType = "DEMO";
-    if (body.request_type && VALID_REQUEST_TYPES.includes(body.request_type.toUpperCase() as RequestType)) {
+    if (
+      typeof body.request_type === "string" &&
+      VALID_REQUEST_TYPES.includes(body.request_type.toUpperCase() as RequestType)
+    ) {
       request_type = body.request_type.toUpperCase() as RequestType;
     }
 
@@ -57,16 +157,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, error: "Valid email address is required" }, { status: 400 });
     }
 
-    // Validation for demo requests: require corporate email and mandatory valid phone number
     if (request_type === "DEMO" || source_page === "/demo") {
-      const BLOCKED_PERSONAL_EMAIL_DOMAINS = new Set([
-        "gmail.com", "googlemail.com", "outlook.com", "hotmail.com", "live.com", "msn.com",
-        "yahoo.com", "ymail.com", "rocketmail.com", "yahoo.co.uk", "yahoo.co.in",
-        "icloud.com", "me.com", "mac.com", "aol.com", "aim.com", "proton.me", "protonmail.com",
-        "pm.me", "zoho.com", "zohomail.com", "mail.com", "gmx.com", "gmx.net", "yandex.com",
-        "yandex.ru", "rediffmail.com", "tutanota.com", "tutamail.com", "fastmail.com", "hushmail.com", "inbox.com"
-      ]);
-
       const emailDomain = email.split("@")[1] || "";
       if (BLOCKED_PERSONAL_EMAIL_DOMAINS.has(emailDomain)) {
         return NextResponse.json(
@@ -94,8 +185,59 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, error: "Message exceeds maximum length of 5000 characters" }, { status: 400 });
     }
 
-    // 3. Extract and sanitize Google Ads & UTM Attribution parameters
-    // Check request body first; fallback to omnigrc_attribution cookie if missing from body
+    // 4. Verify Supabase runtime configuration safely without exposing internals
+    const diagnostics = getSupabaseDiagnostics();
+    if (!diagnostics.isConfigured) {
+      console.error("[Demo Requests API] Missing/placeholder Supabase config:", {
+        hasUrl: diagnostics.hasUrl,
+        isValidUrl: diagnostics.isValidUrl,
+        isPlaceholder: diagnostics.isPlaceholder,
+        hasAnonKey: diagnostics.hasAnonKey,
+        hasServiceRoleKey: diagnostics.hasServiceRoleKey,
+        host: diagnostics.host,
+      });
+      return NextResponse.json(
+        {
+          success: false,
+          code: "SERVICE_UNAVAILABLE",
+          error: "We could not record your request at the moment. Please try again shortly or email contact@omnigrc.co.",
+        },
+        { status: 503 }
+      );
+    }
+
+    // 5. Server-side email duplicate suppression within configurable window (requires service role SELECT permission)
+    const duplicateWindowMinutes = getPositiveIntEnv("DEMO_DUPLICATE_WINDOW_MINUTES", 15);
+    if (diagnostics.hasServiceRoleKey) {
+      try {
+        const adminClient = getAdminDbClient();
+        const cutoffIso = new Date(Date.now() - duplicateWindowMinutes * 60 * 1000).toISOString();
+        const { data: existingRows, error: dupErr } = await adminClient
+          .from("demo_requests")
+          .select("id")
+          .eq("email", email)
+          .eq("request_type", request_type)
+          .gte("created_at", cutoffIso)
+          .limit(1);
+
+        if (dupErr) {
+          console.warn("[Demo Requests API] Duplicate lookup skipped:", { code: dupErr.code || null });
+        } else if (existingRows && existingRows.length > 0) {
+          return NextResponse.json(
+            {
+              success: false,
+              code: "DUPLICATE_SUBMISSION",
+              error: "A request with this work email was already received recently. Our team will reach out shortly.",
+            },
+            { status: 409 }
+          );
+        }
+      } catch (dupCheckErr: any) {
+        console.warn("[Demo Requests API] Duplicate lookup warning:", { message: dupCheckErr?.message || "unknown" });
+      }
+    }
+
+    // 6. Extract & sanitize attribution: request body takes priority, fallback to cookie
     const rawCookie = request.cookies.get(ATTRIBUTION_COOKIE_NAME)?.value;
     const cookieAttribution = parseAttributionCookie(rawCookie);
 
@@ -105,7 +247,7 @@ export async function POST(request: NextRequest) {
       utm_campaign: null,
       utm_term: null,
       utm_content: null,
-      gclid: null
+      gclid: null,
     };
 
     for (const key of CAMPAIGN_PARAM_KEYS) {
@@ -114,12 +256,14 @@ export async function POST(request: NextRequest) {
       attribution[key] = fromBody || fromCookie || null;
     }
 
-    // 4. Save to Supabase using public server client (uses NEXT_PUBLIC_SUPABASE_ANON_KEY)
+    // 7. Insert row using public server client (or service role if anon policy differs) without exposing raw DB errors
+    const submissionId = randomUUID();
     const supabase = createSupabaseServerClient();
     const { error } = await supabase
       .from("demo_requests")
       .insert([
         {
+          id: submissionId,
           name,
           email,
           company: company || "N/A",
@@ -133,29 +277,56 @@ export async function POST(request: NextRequest) {
           utm_campaign: attribution.utm_campaign,
           utm_term: attribution.utm_term,
           utm_content: attribution.utm_content,
-          gclid: attribution.gclid
-        }
+          gclid: attribution.gclid,
+        },
       ]);
 
     if (error) {
-      console.error("Supabase insert demo_requests error:", error);
+      console.error("[Demo Requests API] Database insert failure:", {
+        code: error.code || null,
+        message: error.message || null,
+        host: diagnostics.host,
+      });
       return NextResponse.json(
-        { success: false, error: "Failed to persist request to database: " + error.message },
+        {
+          success: false,
+          code: "SUBMISSION_FAILED",
+          error: "Unable to process your submission right now. Please try again or email contact@omnigrc.co.",
+        },
         { status: 500 }
       );
+    }
+
+    // 8. Dispatch optional non-blocking sales notification AFTER persistence succeeds
+    const notifyResult = await dispatchLeadNotification({
+      id: submissionId,
+      request_type,
+      source_page,
+      company: company || "N/A",
+      utm_source: attribution.utm_source,
+      utm_campaign: attribution.utm_campaign,
+      gclid: attribution.gclid,
+    });
+    if (!notifyResult.sent && notifyResult.channel !== "NONE") {
+      console.warn("[Demo Requests API] Lead saved cleanly; notification delivery skipped/failed:", notifyResult);
     }
 
     return NextResponse.json(
       {
         success: true,
-        message: "Request submitted successfully"
+        submissionId,
+        message: "Request submitted successfully",
       },
       { status: 201 }
     );
   } catch (err: any) {
-    console.error("API POST /api/demo-requests error:", err);
+    console.error("[Demo Requests API] Unexpected error:", { message: err?.message || "unknown" });
     return NextResponse.json(
-      { success: false, error: err?.message || "Internal server error" },
+      {
+        success: false,
+        code: "INTERNAL_ERROR",
+        error: "Unable to process your submission right now. Please try again later.",
+      },
       { status: 500 }
     );
   }
@@ -187,23 +358,17 @@ export async function GET(request: NextRequest) {
     const { data, error } = await query;
 
     if (error) {
-      console.error("Supabase select demo_requests error:", error);
-      return NextResponse.json(
-        { success: false, error: "Database query failed: " + error.message },
-        { status: 500 }
-      );
+      console.error("[Demo Requests API] Admin select error:", { code: error.code || null, message: error.message || null });
+      return NextResponse.json({ success: false, error: "Database query failed." }, { status: 500 });
     }
 
     return NextResponse.json({
       success: true,
       count: data?.length || 0,
-      requests: data || []
+      requests: data || [],
     });
   } catch (err: any) {
-    console.error("API GET /api/demo-requests error:", err);
-    return NextResponse.json(
-      { success: false, error: err?.message || "Internal server error" },
-      { status: 500 }
-    );
+    console.error("[Demo Requests API] Unexpected admin GET error:", { message: err?.message || "unknown" });
+    return NextResponse.json({ success: false, error: "Internal server error" }, { status: 500 });
   }
 }

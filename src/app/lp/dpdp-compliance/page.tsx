@@ -76,14 +76,14 @@ const HERO_PILLARS = [
 
 export default function DpdpLandingPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#fffdf9] dark:bg-stone-950 text-stone-900 dark:text-stone-100 font-sans selection:bg-[#f7d7b0] selection:text-stone-950 transition-colors">
+    <div className="min-h-screen flex flex-col bg-white dark:bg-stone-950 text-stone-900 dark:text-stone-100 font-sans selection:bg-[#f7d7b0] selection:text-stone-950 transition-colors">
       <DpdpLandingHeader />
 
       <main className="flex-1 w-full">
-        {/* 1. Hero — Warm White & Peach Privacy Governance + Dashboard Visual + Demo Form */}
+        {/* 1. Hero — White & Peach Privacy Governance + Dashboard Visual + Demo Form */}
         <section
           aria-labelledby="dpdp-hero-heading"
-          className="relative w-full bg-gradient-to-b from-[#fffaf3] via-[#fffdfb] to-white dark:from-stone-950 dark:via-stone-950 dark:to-stone-950 border-b border-[#f7d7b0]/80 dark:border-stone-800 overflow-hidden"
+          className="relative w-full bg-gradient-to-b from-[#f7d7b0]/25 via-white to-white dark:from-stone-950 dark:via-stone-950 dark:to-stone-950 border-b border-[#f7d7b0] dark:border-stone-800 overflow-hidden"
         >
           <div
             className="pointer-events-none absolute inset-0 opacity-70 dark:opacity-20"
@@ -94,44 +94,44 @@ export default function DpdpLandingPage() {
             aria-hidden="true"
           />
 
-          <div className="relative max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10 lg:py-12">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-              <div className="lg:col-span-7 space-y-5">
-                <div className="space-y-3">
-                  <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[#006c4d] dark:text-[#2e936f]">
-                    <Scale className="w-3.5 h-3.5" aria-hidden="true" />
+          <div className="relative max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-5 sm:py-6 lg:py-7">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+              <div className="lg:col-span-7 space-y-4">
+                <div className="space-y-2">
+                  <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[#b8451a] dark:text-[#f7d7b0]">
+                    <Scale className="w-3.5 h-3.5 text-[#f15e1c]" aria-hidden="true" />
                     <span>Digital Personal Data Protection Act 2023 Workspace</span>
                   </div>
 
                   <h1
                     id="dpdp-hero-heading"
-                    className="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-stone-900 dark:text-white tracking-tight leading-[1.12]"
+                    className="text-3xl sm:text-4xl lg:text-[2.25rem] xl:text-[2.5rem] font-extrabold text-stone-900 dark:text-white tracking-tight leading-[1.12]"
                   >
                     Turn DPDP Privacy Governance Into a{" "}
-                    <span className="text-[#ce4700] dark:text-[#f7d7b0]">
+                    <span className="text-[#f15e1c] dark:text-[#f7d7b0]">
                       Connected Operating Flow
                     </span>
                   </h1>
 
-                  <p className="text-sm sm:text-base text-stone-700 dark:text-stone-300 leading-relaxed max-w-2xl">
+                  <p className="text-sm sm:text-[15px] text-stone-700 dark:text-stone-300 leading-relaxed max-w-2xl">
                     Unify Section 5 itemized notices, Data Principal rights queues, Data Processor DPAs, and Section 8(6) breach readiness in one auditable workspace.
                   </p>
                 </div>
 
-                <figure className="space-y-2">
-                  <div className="rounded-2xl border border-[#ebd0af] dark:border-stone-800 bg-white dark:bg-stone-900 overflow-hidden shadow-lg">
+                <figure className="space-y-1.5">
+                  <div className="rounded-2xl border border-[#f7d7b0] dark:border-stone-800 bg-white dark:bg-stone-900 overflow-hidden shadow-md max-w-[660px] xl:max-w-[740px]">
                     <Image
                       src="/images/lp/dpdp-privacy-governance-visual.png"
                       alt="Illustrative DPDP Act 2023 Privacy Governance topology connecting personal data sources, Fiduciary Consent and Safeguards hub, Data Principal Rights Section 11-13 requests, Processor oversight, and Section 8(6) breach escalation rail"
                       width={1600}
                       height={1000}
                       priority
-                      sizes="(max-width: 1024px) 100vw, 58vw"
-                      className="w-full h-auto block"
+                      sizes="(max-width: 1024px) 100vw, 56vw"
+                      className="w-full h-auto max-h-[385px] xl:max-h-[430px] object-contain block"
                     />
                   </div>
-                  <figcaption className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-stone-700 dark:text-stone-300 px-1">
-                    <span className="inline-flex items-center gap-1.5 text-[#b83d00] dark:text-[#f7d7b0] font-semibold">
+                  <figcaption className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-stone-700 dark:text-stone-300 px-1 max-w-[660px] xl:max-w-[740px]">
+                    <span className="inline-flex items-center gap-1.5 text-[#b8451a] dark:text-[#f7d7b0] font-semibold">
                       <Info className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       Illustrative Visual Concept — Not a Live Product Capture
                     </span>
@@ -141,7 +141,7 @@ export default function DpdpLandingPage() {
                   </figcaption>
                 </figure>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-[#f7d7b0] dark:border-stone-800">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-3 border-t border-[#f7d7b0] dark:border-stone-800">
                   {HERO_PILLARS.map((pillar) => (
                     <div key={pillar.label}>
                       <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 block">
@@ -192,10 +192,10 @@ export default function DpdpLandingPage() {
         {/* 10. Final CTA */}
         <section
           aria-labelledby="dpdp-closing-heading"
-          className="w-full py-12 sm:py-16 border-t border-[#f7d7b0] dark:border-stone-800 bg-[#fff8ee] dark:bg-stone-900/60"
+          className="w-full py-12 sm:py-16 border-t border-[#f7d7b0] dark:border-stone-800 bg-[#f7d7b0]/20 dark:bg-stone-900/60"
         >
           <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 space-y-8">
-            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#e9c8a2] dark:divide-stone-800 border-y border-[#e9c8a2] dark:border-stone-800">
+            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#f7d7b0] dark:divide-stone-800 border-y border-[#f7d7b0] dark:border-stone-800">
               {NEXT_STEPS.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -204,7 +204,7 @@ export default function DpdpLandingPage() {
                     className="py-5 md:px-6 first:md:pl-0 last:md:pr-0 flex items-start gap-3.5"
                   >
                     <Icon
-                      className="w-5 h-5 text-[#ce4700] dark:text-[#f7d7b0] shrink-0 mt-0.5"
+                      className="w-5 h-5 text-[#b8451a] dark:text-[#f7d7b0] shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <div>
@@ -225,7 +225,7 @@ export default function DpdpLandingPage() {
 
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="space-y-1.5">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#b83d00] dark:text-[#f7d7b0]">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#b8451a] dark:text-[#f7d7b0]">
                   <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Transparent Commercial Scoping</span>
                 </span>
@@ -243,7 +243,7 @@ export default function DpdpLandingPage() {
               <div className="flex flex-col items-start md:items-end gap-2 w-full md:w-auto shrink-0">
                 <a
                   href="#lead-form"
-                  className="inline-flex items-center justify-center gap-2 w-full md:w-auto px-6 py-3.5 rounded-xl bg-[#ce4700] hover:bg-[#b83d00] text-white font-bold text-xs sm:text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[#ce4700] focus:ring-offset-2 transition-all"
+                  className="inline-flex items-center justify-center gap-2 w-full md:w-auto px-6 py-3.5 rounded-xl bg-[#b8451a] hover:opacity-90 text-white font-bold text-xs sm:text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[#b8451a] focus:ring-offset-2 transition-all"
                 >
                   <span>Book a 20-Min Demo</span>
                   <ArrowRight className="w-4 h-4" />

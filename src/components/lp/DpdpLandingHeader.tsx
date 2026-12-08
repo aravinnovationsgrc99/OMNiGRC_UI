@@ -21,7 +21,7 @@ export const DpdpLandingHeader: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 dark:bg-[#0A111F]/95 backdrop-blur-md border-b border-stone-200 dark:border-navy-700/80 shadow-xs transition-colors">
+    <header className="sticky top-0 z-40 w-full bg-white/95 dark:bg-stone-950/95 backdrop-blur-md border-b border-stone-200 dark:border-stone-800 shadow-xs transition-colors">
       <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 h-14 sm:h-16 flex items-center justify-between">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-2 group shrink-0" aria-label="OMNiGRC Home">
@@ -37,7 +37,7 @@ export const DpdpLandingHeader: React.FC = () => {
 
         {/* Right Action & Conversion CTA */}
         <div className="flex items-center gap-2.5 sm:gap-4">
-          <div className="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800/60 text-[#006c4d] dark:text-teal-300 text-xs font-semibold">
+          <div className="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2e936f]/10 dark:bg-stone-900 border border-[#2e936f]/35 dark:border-stone-700 text-[#006c4d] dark:text-[#ffec69] text-xs font-semibold">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>DPDP Act 2023 Ready</span>
           </div>
@@ -46,7 +46,7 @@ export const DpdpLandingHeader: React.FC = () => {
           <button
             type="button"
             onClick={handleScrollToForm}
-            className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-[#ce4700] hover:bg-[#b83d00] text-white font-bold text-xs shadow-sm hover:shadow focus:outline-none focus:ring-2 focus:ring-[#ce4700] focus:ring-offset-2 transition-all group"
+            className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-[#b8451a] hover:opacity-90 text-white font-bold text-xs shadow-sm hover:shadow focus:outline-none focus:ring-2 focus:ring-[#b8451a] focus:ring-offset-2 transition-all group"
             aria-label="Scroll to demo booking form"
           >
             <span>Book a 20-Min Demo</span>
@@ -58,9 +58,9 @@ export const DpdpLandingHeader: React.FC = () => {
             type="button"
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-            className="p-2 rounded-lg text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-navy-800 focus:outline-none focus:ring-2 focus:ring-[#006c4d] transition-colors"
+            className="p-2 rounded-lg text-stone-700 hover:text-stone-900 dark:text-stone-300 dark:hover:text-white hover:bg-[#f7d7b0]/25 dark:hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-[#006c4d] transition-colors"
           >
-            {theme === "dark" ? <Sun className="h-4 w-4 text-amber" /> : <Moon className="h-4 w-4 text-slate-700" />}
+            {theme === "dark" ? <Sun className="h-4 w-4 text-[#fab60a]" /> : <Moon className="h-4 w-4 text-stone-700" />}
           </button>
         </div>
       </div>

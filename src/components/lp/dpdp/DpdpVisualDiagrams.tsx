@@ -43,7 +43,7 @@ const LIFECYCLE_STAGES = [
     clause: "Section 5",
     summary: "Present itemized English & Schedule VIII notice before data intake.",
     dot: "bg-[#f15e1c]",
-    text: "text-[#b83d00] dark:text-[#f7d7b0]",
+    text: "text-[#b8451a] dark:text-[#f7d7b0]",
   },
   {
     step: "02",
@@ -59,7 +59,7 @@ const LIFECYCLE_STAGES = [
     clause: "Section 8(1)–8(5)",
     summary: "Enforce encryption, RBAC, and valid third-party Data Processor contracts.",
     dot: "bg-[#fab60a]",
-    text: "text-[#b83d00] dark:text-[#fab60a]",
+    text: "text-[#b8451a] dark:text-[#fab60a]",
   },
   {
     step: "04",
@@ -212,7 +212,7 @@ export const DpdpOverviewSection: React.FC = () => {
       <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 space-y-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div>
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b83d00] dark:text-[#f7d7b0] block">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b8451a] dark:text-[#f7d7b0] block">
               Data Fiduciary Challenge
             </span>
             <h2
@@ -233,12 +233,12 @@ export const DpdpOverviewSection: React.FC = () => {
               key={item.code}
               className="py-5 md:px-6 first:md:pl-0 last:md:pr-0 space-y-2.5"
             >
-              <span className="font-mono text-[11px] font-bold uppercase text-[#b83d00] dark:text-[#f7d7b0] block">
+              <span className="font-mono text-[11px] font-bold uppercase text-[#b8451a] dark:text-[#f7d7b0] block">
                 {item.code}
               </span>
               <h3 className="text-base font-bold text-stone-900 dark:text-white">{item.title}</h3>
               <p className="text-xs text-stone-600 dark:text-stone-300 leading-relaxed flex items-start gap-2">
-                <XCircle className="w-3.5 h-3.5 text-[#b83d00] dark:text-[#f15e1c] shrink-0 mt-0.5" aria-hidden="true" />
+                <XCircle className="w-3.5 h-3.5 text-[#b8451a] dark:text-[#f15e1c] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>{item.problem}</span>
               </p>
               <p className="text-xs text-[#006c4d] dark:text-[#ffec69] font-semibold leading-relaxed flex items-start gap-2">
@@ -257,12 +257,12 @@ export const DpdpDataLifecycleSection: React.FC = () => {
   return (
     <section
       aria-labelledby="dpdp-lifecycle-heading"
-      className="w-full py-12 sm:py-16 bg-[#fffaf4] dark:bg-stone-900/50 border-b border-[#f7d7b0]/80 dark:border-stone-800"
+      className="w-full py-12 sm:py-16 bg-[#f7d7b0]/20 dark:bg-stone-900/50 border-b border-[#f7d7b0]/80 dark:border-stone-800"
     >
       <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 space-y-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
           <div>
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b83d00] dark:text-[#f7d7b0] block">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b8451a] dark:text-[#f7d7b0] block">
               Personal Data Lifecycle
             </span>
             <h2
@@ -279,7 +279,7 @@ export const DpdpDataLifecycleSection: React.FC = () => {
 
         <div className="relative pt-2">
           <div
-            className="hidden lg:block absolute top-4 left-0 right-0 h-px bg-[#e7c6a0] dark:bg-stone-700"
+            className="hidden lg:block absolute top-4 left-0 right-0 h-px bg-[#f7d7b0] dark:bg-stone-700"
             aria-hidden="true"
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
@@ -287,7 +287,7 @@ export const DpdpDataLifecycleSection: React.FC = () => {
               <div key={stage.step} className="space-y-2">
                 <div className="flex items-center gap-3">
                   <span
-                    className={`w-4 h-4 rounded-full ring-4 ring-[#fffaf4] dark:ring-stone-900 shrink-0 ${stage.dot}`}
+                    className={`w-4 h-4 rounded-full ring-4 ring-white dark:ring-stone-900 shrink-0 ${stage.dot}`}
                   />
                   <span className={`font-mono text-xs font-bold uppercase ${stage.text}`}>
                     {stage.step} • {stage.clause}
@@ -350,7 +350,7 @@ export const DpdpConsentAndInventorySection: React.FC = () => {
                     onClick={() => setActiveNotice(item.id)}
                     className={`w-full text-left py-3.5 px-3 flex items-center justify-between gap-3 cursor-pointer transition-colors border-l-4 ${
                       selected
-                        ? "border-l-[#ce4700] bg-[#fffaf4] dark:bg-stone-900"
+                        ? "border-l-[#b8451a] bg-[#f7d7b0]/20 dark:bg-stone-900"
                         : "border-l-transparent hover:bg-stone-50 dark:hover:bg-stone-900/40"
                     }`}
                   >
@@ -364,7 +364,7 @@ export const DpdpConsentAndInventorySection: React.FC = () => {
                     </div>
                     <ArrowRight
                       className={`w-4 h-4 shrink-0 ${
-                        selected ? "text-[#ce4700] dark:text-[#f7d7b0]" : "text-stone-400"
+                        selected ? "text-[#b8451a] dark:text-[#f7d7b0]" : "text-stone-400"
                       }`}
                       aria-hidden="true"
                     />
@@ -379,7 +379,7 @@ export const DpdpConsentAndInventorySection: React.FC = () => {
               <h3 className="text-xl font-extrabold text-stone-900 dark:text-white">
                 {scenario.label}
               </h3>
-              <span className="font-mono text-xs font-bold px-3 py-1 rounded-full bg-[#fffaf4] dark:bg-stone-900 border border-[#f7d7b0] dark:border-stone-700 text-stone-800 dark:text-stone-200">
+              <span className="font-mono text-xs font-bold px-3 py-1 rounded-full bg-[#f7d7b0]/20 dark:bg-stone-900 border border-[#f7d7b0] dark:border-stone-700 text-stone-800 dark:text-stone-200">
                 {scenario.noticeVersion}
               </span>
             </div>
@@ -417,7 +417,7 @@ export const DpdpConsentAndInventorySection: React.FC = () => {
                   key={art}
                   className="inline-flex items-center gap-1.5 font-mono text-xs bg-stone-50 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 px-3 py-1.5 rounded-full text-stone-800 dark:text-stone-200"
                 >
-                  <FileText className="w-3.5 h-3.5 text-[#ce4700] dark:text-[#f7d7b0]" aria-hidden="true" />
+                  <FileText className="w-3.5 h-3.5 text-[#b8451a] dark:text-[#f7d7b0]" aria-hidden="true" />
                   {art}
                 </span>
               ))}
@@ -431,7 +431,7 @@ export const DpdpConsentAndInventorySection: React.FC = () => {
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b83d00] dark:text-[#f7d7b0] block">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b8451a] dark:text-[#f7d7b0] block">
                 Data Inventory &amp; Processing Register
               </span>
               <h3 className="text-xl sm:text-2xl font-extrabold text-stone-900 dark:text-white tracking-tight mt-0.5">
@@ -462,7 +462,7 @@ export const DpdpConsentAndInventorySection: React.FC = () => {
                       <span className="font-bold text-stone-900 dark:text-white block">
                         {row.store}
                       </span>
-                      <span className="font-mono text-[10px] font-bold uppercase text-[#b83d00] dark:text-[#f7d7b0]">
+                      <span className="font-mono text-[10px] font-bold uppercase text-[#b8451a] dark:text-[#f7d7b0]">
                         {row.category}
                       </span>
                     </td>
@@ -488,7 +488,7 @@ export const DpdpPrincipalRightsSection: React.FC = () => {
   return (
     <section
       aria-labelledby="dpdp-rights-heading"
-      className="w-full py-12 sm:py-16 bg-[#fffaf4] dark:bg-stone-900/50 border-b border-[#f7d7b0]/75 dark:border-stone-800"
+      className="w-full py-12 sm:py-16 bg-[#f7d7b0]/20 dark:bg-stone-900/50 border-b border-[#f7d7b0]/75 dark:border-stone-800"
     >
       <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 space-y-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
@@ -545,7 +545,7 @@ export const DpdpPrincipalRightsSection: React.FC = () => {
             {currentRight.steps.map((s) => (
               <div key={s.label} className="space-y-1.5">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-3.5 h-3.5 rounded-full bg-[#2e936f] ring-4 ring-[#fffaf4] dark:ring-stone-900 shrink-0" />
+                  <span className="w-3.5 h-3.5 rounded-full bg-[#2e936f] ring-4 ring-white dark:ring-stone-900 shrink-0" />
                   <span className="font-mono text-xs font-bold text-[#006c4d] dark:text-[#ffec69]">
                     {s.label}
                   </span>
@@ -571,7 +571,7 @@ export const DpdpProcessorGovernanceSection: React.FC = () => {
     >
       <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 space-y-8">
         <div>
-          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b83d00] dark:text-[#f7d7b0] block">
+          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b8451a] dark:text-[#f7d7b0] block">
             Processor Governance • Sections 8(1)–8(5)
           </span>
           <h2
@@ -585,7 +585,7 @@ export const DpdpProcessorGovernanceSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-stone-200 dark:divide-stone-800 border-y border-stone-200 dark:border-stone-800">
           <div className="py-6 lg:pr-8 space-y-3">
             <div className="flex items-center gap-2.5">
-              <Building2 className="w-5 h-5 text-[#ce4700] dark:text-[#f7d7b0]" aria-hidden="true" />
+              <Building2 className="w-5 h-5 text-[#b8451a] dark:text-[#f7d7b0]" aria-hidden="true" />
               <h3 className="text-lg font-extrabold text-stone-900 dark:text-white">
                 Data Fiduciary Oversight • Sec 8(1)–8(2)
               </h3>
@@ -611,11 +611,11 @@ export const DpdpProcessorGovernanceSection: React.FC = () => {
             </div>
             <ul className="space-y-2 text-xs sm:text-sm text-stone-700 dark:text-stone-300">
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#ce4700] dark:text-[#f7d7b0] shrink-0 mt-0.5" aria-hidden="true" />
+                <CheckCircle2 className="w-4 h-4 text-[#b8451a] dark:text-[#f7d7b0] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>Propagate consent revocation and Section 12 erasure tickets to sub-processors.</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#ce4700] dark:text-[#f7d7b0] shrink-0 mt-0.5" aria-hidden="true" />
+                <CheckCircle2 className="w-4 h-4 text-[#b8451a] dark:text-[#f7d7b0] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>Log end-of-contract data deletion attestations with scheduled annual reviews.</span>
               </li>
             </ul>
@@ -630,14 +630,14 @@ export const DpdpBreachAndAccountabilitySection: React.FC = () => {
   return (
     <section
       aria-labelledby="dpdp-breach-heading"
-      className="w-full py-12 sm:py-16 bg-[#fffaf4] dark:bg-stone-900/50 border-b border-[#f7d7b0]/75 dark:border-stone-800"
+      className="w-full py-12 sm:py-16 bg-[#f7d7b0]/20 dark:bg-stone-900/50 border-b border-[#f7d7b0]/75 dark:border-stone-800"
     >
       <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 space-y-12">
         {/* Breach Response Timeline */}
         <div className="space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
-              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b83d00] dark:text-[#f7d7b0] block">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b8451a] dark:text-[#f7d7b0] block">
                 Breach Response Timeline • Section 8(6)
               </span>
               <h2
@@ -648,15 +648,15 @@ export const DpdpBreachAndAccountabilitySection: React.FC = () => {
               </h2>
             </div>
             <span className="inline-flex items-center gap-1.5 text-xs text-stone-600 dark:text-stone-300">
-              <AlertTriangle className="w-3.5 h-3.5 text-[#b83d00] dark:text-[#f7d7b0]" aria-hidden="true" />
+              <AlertTriangle className="w-3.5 h-3.5 text-[#b8451a] dark:text-[#f7d7b0]" aria-hidden="true" />
               External legal counsel guides statutory Board notifications
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y lg:divide-y-0 lg:divide-x divide-[#e8c6a0] dark:divide-stone-800 border-y border-[#e8c6a0] dark:border-stone-800 bg-white/80 dark:bg-stone-950/60">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y lg:divide-y-0 lg:divide-x divide-[#f7d7b0] dark:divide-stone-800 border-y border-[#f7d7b0] dark:border-stone-800 bg-white/80 dark:bg-stone-950/60">
             {BREACH_STEPS.map((b) => (
               <div key={b.code} className="p-4 space-y-1">
-                <span className="font-mono text-[11px] font-bold text-[#b83d00] dark:text-[#f7d7b0] block">
+                <span className="font-mono text-[11px] font-bold text-[#b8451a] dark:text-[#f7d7b0] block">
                   {b.code}
                 </span>
                 <p className="text-sm font-bold text-stone-900 dark:text-white">{b.title}</p>
@@ -686,7 +686,7 @@ export const DpdpBreachAndAccountabilitySection: React.FC = () => {
             </div>
 
             <div className="py-4 md:px-6 space-y-1.5">
-              <div className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#b83d00] dark:text-[#f7d7b0]">
+              <div className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#b8451a] dark:text-[#f7d7b0]">
                 <ShieldCheck className="w-4 h-4" aria-hidden="true" />
                 <span>SECURITY &amp; ENGINEERING</span>
               </div>

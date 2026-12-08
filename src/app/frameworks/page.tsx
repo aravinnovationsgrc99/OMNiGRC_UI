@@ -4,28 +4,18 @@ import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FRAMEWORKS } from "@/lib/frameworks";
-import { FrameworkOrrery } from "@/components/3d/FrameworkOrrery";
-import {
-  Shield,
-  ShieldCheck,
-  CheckCircle2,
-  ArrowRight,
-  Sparkles,
-  Globe,
-  FileCheck2,
-  Lock,
-  Layers,
-  Award,
-  ChevronRight,
-  BookOpen
-} from "lucide-react";
+import { FrameworkHubInteractive } from "@/components/frameworks/FrameworkHubInteractive";
+import { FrameworkEditorialDirectory } from "@/components/frameworks/FrameworkEditorialDirectory";
+import { ArrowRight, Layers } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Documented Framework Support | OMNiGRC",
-  description: "Map once and align across ISO 27001, SOC 2, ISO 42001, GDPR, DPDP Act 2023, and HIPAA Security Rule with OMNiGRC connected workflows.",
+  description:
+    "Map once and align across ISO 27001, SOC 2, ISO 42001, GDPR, DPDP Act 2023, and HIPAA Security Rule with OMNiGRC connected workflows.",
   openGraph: {
     title: "Documented Framework Support | OMNiGRC",
-    description: "Unified governance architecture across global cybersecurity, data protection, and AI regulations.",
+    description:
+      "Unified governance architecture across global cybersecurity, data protection, and AI regulations.",
     url: "https://omnigrc.co/frameworks",
     siteName: "OMNiGRC",
     type: "website",
@@ -34,151 +24,154 @@ export const metadata: Metadata = {
 
 export default function FrameworksHubPage() {
   return (
-    <div className="min-h-screen bg-transparent text-[#0d1b36] dark:text-slate-100 selection:bg-[#F15E1C]/20 selection:text-[#0d1b36] dark:selection:text-white dark:selection:bg-teal/30 antialiased flex flex-col justify-between">
+    <div className="min-h-screen bg-white dark:bg-stone-950 text-stone-900 dark:text-stone-100 selection:bg-[#f7d7b0] selection:text-stone-950 antialiased flex flex-col justify-between">
       <Header />
 
-      <main className="flex-1 w-full pt-16">
-        {/* HERO SECTION */}
-        <section className="relative w-full px-4 sm:px-6 lg:px-8 pt-6 pb-8 sm:pb-12 overflow-hidden border-b border-slate-200 dark:border-navy-700/60 bg-grid-mesh-adaptive">
-          <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#ffdbcf]/30 rounded-full blur-3xl pointer-events-none -z-10 ambient-motion-1" />
-          <div className="max-w-7xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ffdbcf] dark:bg-orange-950/30 text-[#380d00] dark:text-orange-400 mb-4 sm:mb-6 shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-[#F15E1C] animate-pulse" />
-              <span className="font-mono text-xs font-semibold tracking-wider uppercase">
-                UNIFIED GOVERNANCE ARCHITECTURE
-              </span>
-            </div>
+      <main className="flex-1 w-full pt-16 bg-white dark:bg-stone-950">
+        {/* HERO SECTION — Pure Approved Palette + Architectural Constellation */}
+        <section
+          aria-labelledby="frameworks-hub-hero"
+          className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 py-8 sm:py-10 lg:py-12 border-b border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-950"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[#006c4d] dark:text-[#ffec69]">
+                <Layers className="w-3.5 h-3.5 text-[#f15e1c]" aria-hidden="true" />
+                <span>Unified Governance Architecture</span>
+              </div>
 
-            <h1 className="max-w-4xl text-2xl min-[360px]:text-3xl sm:text-4xl lg:text-5xl text-[#0d1b36] dark:text-white font-extrabold tracking-tight mx-auto mb-4 sm:mb-6 text-center leading-tight">
-              Documented framework coverage. Map once across global standards.
-            </h1>
-
-            <p className="max-w-3xl text-sm sm:text-base lg:text-lg text-[#5a4138] dark:text-slate-300 font-medium mx-auto mb-6 sm:mb-8 leading-relaxed text-left sm:text-center">
-              Maintain a single operational control baseline that crosswalks cleanly across ISO 27001, SOC 2, ISO 42001, GDPR, DPDP, and HIPAA. Advisory AI suggests; human oversight approves.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full">
-              <Link
-                href="/demo"
-                className="w-full sm:w-auto max-w-sm inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-[#F15E1C] to-[#D4521A] hover:shadow-lg transition-all shadow-md text-xs sm:text-sm text-center"
+              <h1
+                id="frameworks-hub-hero"
+                className="text-3xl sm:text-4xl lg:text-[2.65rem] text-stone-900 dark:text-white font-extrabold tracking-tight leading-[1.12]"
               >
-                <span>Request Framework Walkthrough</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </section>
+                Map Once Across{" "}
+                <span className="text-[#f15e1c] dark:text-[#f7d7b0]">
+                  Global Compliance Standards.
+                </span>
+              </h1>
 
-        {/* INTERACTIVE 3D ORRERY SECTION */}
-        <section className="w-full bg-transparent px-4 sm:px-6 lg:px-8 py-8 sm:py-12 md:py-16 border-b border-slate-200 dark:border-navy-700/60">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-2xl mx-auto mb-6">
-              <span className="font-mono text-xs text-[#F15E1C] dark:text-orange-400 font-bold uppercase tracking-widest">
-                INTERACTIVE FRAMEWORK ORRERY
-              </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#0d1b36] dark:text-white mt-1">Explore Framework Correlations</h2>
-            </div>
-            <div className="rounded-2xl overflow-hidden shadow-lg border border-slate-200 dark:border-navy-700/60 bg-white dark:bg-[#0A111F]">
-              <FrameworkOrrery title="Documented Framework Alignment" />
-            </div>
-          </div>
-        </section>
-
-        {/* 6 FRAMEWORK GUIDES GRID */}
-        <section className="w-full bg-transparent px-4 sm:px-6 lg:px-8 py-8 sm:py-12 md:py-16 border-b border-slate-200 dark:border-navy-700/60">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
-              <span className="font-mono text-xs text-[#F15E1C] dark:text-orange-400 font-bold uppercase tracking-widest">
-                SUBSTANTIVE FRAMEWORK GUIDES
-              </span>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl text-[#0d1b36] dark:text-white font-bold mt-2 tracking-tight">
-                Explore Core Framework Taxonomies
-              </h2>
-              <p className="text-xs sm:text-sm text-[#5a4138] dark:text-slate-300 mt-2 text-left sm:text-center">
-                Detailed educational and operational guides for security, data privacy, and artificial intelligence standards.
+              <p className="max-w-2xl text-sm sm:text-base text-stone-600 dark:text-stone-300 font-medium leading-relaxed">
+                Each supported standard in OMNiGRC connects back to a single operational control baseline. Explore distinct visual architectures across ISO 27001, ISO 42001, SOC 2, GDPR, DPDP Act 2023, and HIPAA.
               </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <Link
+                  href="/demo"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-white bg-[#b8451a] hover:opacity-90 transition-opacity shadow-xs text-xs sm:text-sm"
+                >
+                  <span>Request Framework Walkthrough</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <a
+                  href="#framework-guides-list"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-stone-900 dark:text-white bg-[#f7d7b0]/40 dark:bg-stone-900 border border-[#f7d7b0] dark:border-stone-700 hover:border-[#f15e1c] transition-colors text-xs sm:text-sm"
+                >
+                  <span>Explore All 6 Standards</span>
+                </a>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {FRAMEWORKS.map((fw) => (
-                <div key={fw.code} className="bg-[#f1f3ff] dark:bg-[#0A111F] rounded-2xl p-5 sm:p-6 border border-slate-300 dark:border-navy-700/60 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
-                  <div className="text-left">
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="px-2.5 py-1 rounded-full bg-white dark:bg-navy-900 text-[#0d1b36] dark:text-slate-300 font-mono text-[10px] font-bold uppercase border border-slate-200 dark:border-navy-700/60">
-                        {fw.region}
-                      </span>
-                      <span className="font-mono text-xs text-[#006c4d] dark:text-teal-400 font-semibold flex items-center gap-1">
-                        <CheckCircle2 className="h-3.5 w-3.5" /> Documented
-                      </span>
-                    </div>
+            {/* Right Architectural Hub SVG — Strict 6-Color Palette Only */}
+            <div className="lg:col-span-5 flex justify-center">
+              <div className="w-full max-w-md rounded-2xl bg-[#f7d7b0]/20 dark:bg-stone-900 border border-[#f7d7b0] dark:border-stone-800 p-4 sm:p-5">
+                <svg
+                  viewBox="0 0 420 260"
+                  role="img"
+                  aria-label="Diagram showing six regulatory standards linked into one central OMNiGRC operational control baseline"
+                  className="w-full h-auto"
+                >
+                  <line x1="210" y1="130" x2="78" y2="48" stroke="#f15e1c" strokeWidth="1.75" />
+                  <line x1="210" y1="130" x2="342" y2="48" stroke="#fab60a" strokeWidth="1.75" />
+                  <line x1="210" y1="130" x2="54" y2="130" stroke="#2e936f" strokeWidth="1.75" />
+                  <line x1="210" y1="130" x2="366" y2="130" stroke="#2e936f" strokeWidth="1.75" />
+                  <line x1="210" y1="130" x2="78" y2="212" stroke="#f15e1c" strokeWidth="1.75" />
+                  <line x1="210" y1="130" x2="342" y2="212" stroke="#2e936f" strokeWidth="1.75" />
 
-                    <h3 className="text-xl font-bold text-[#0d1b36] dark:text-white mb-1">{fw.name}</h3>
-                    <p className="font-mono text-xs text-[#F15E1C] dark:text-orange-400 font-semibold mb-3">{fw.headerDesc}</p>
-                    <p className="text-xs text-[#5a4138] dark:text-slate-400 leading-relaxed mb-4">{fw.desc}</p>
+                  <ellipse cx="210" cy="130" rx="158" ry="92" fill="none" stroke="#f7d7b0" strokeWidth="1.5" strokeDasharray="4 4" />
 
-                    {/* Citations Preview */}
-                    <div className="p-3 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700/60 mb-4">
-                      <span className="font-mono text-[10px] text-[#5a4138] dark:text-slate-400 uppercase font-semibold block mb-1">
-                        Sample Framework Citations
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {fw.citations.map((c, cIdx) => (
-                          <span key={cIdx} className="px-2 py-0.5 rounded bg-[#ffdbcf] dark:bg-orange-950/30 text-[#380d00] dark:text-orange-400 font-mono text-[10px] font-semibold">
-                            {c}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
+                  <circle cx="210" cy="130" r="46" fill="#ffffff" stroke="#f15e1c" strokeWidth="2.5" />
+                  <circle cx="210" cy="130" r="38" fill="#f7d7b0" fillOpacity="0.25" stroke="#f7d7b0" strokeWidth="1" />
+                  <text x="210" y="126" textAnchor="middle" fill="#1c1917" fontSize="11" fontWeight="800" fontFamily="monospace">
+                    UNIFIED
+                  </text>
+                  <text x="210" y="141" textAnchor="middle" fill="#b8451a" fontSize="10" fontWeight="700" fontFamily="monospace">
+                    CONTROL HUB
+                  </text>
 
-                  <div className="pt-3 border-t border-slate-200 dark:border-navy-700/60">
-                    <Link
-                      href={`/frameworks/${fw.slug}`}
-                      className="text-xs font-bold text-[#F15E1C] dark:text-orange-400 hover:text-[#ce4700] dark:hover:text-orange-300 inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform"
-                    >
-                      <span>Read {fw.name} Operational Guide</span>
-                      <ChevronRight className="h-4 w-4" />
-                    </Link>
-                  </div>
-                </div>
-              ))}
+                  <rect x="20" y="26" width="116" height="40" rx="10" fill="#ffffff" stroke="#f15e1c" strokeWidth="1.75" />
+                  <text x="78" y="43" textAnchor="middle" fill="#1c1917" fontSize="11" fontWeight="800">ISO 27001</text>
+                  <text x="78" y="57" textAnchor="middle" fill="#b8451a" fontSize="9.5" fontFamily="monospace">93 Annex A</text>
+
+                  <rect x="284" y="26" width="116" height="40" rx="10" fill="#ffec69" stroke="#fab60a" strokeWidth="1.75" />
+                  <text x="342" y="43" textAnchor="middle" fill="#1c1917" fontSize="11" fontWeight="800">ISO 42001</text>
+                  <text x="342" y="57" textAnchor="middle" fill="#1c1917" fontSize="9.5" fontFamily="monospace">AI Lifecycle</text>
+
+                  <rect x="10" y="110" width="96" height="40" rx="10" fill="#ffffff" stroke="#2e936f" strokeWidth="1.75" />
+                  <text x="58" y="127" textAnchor="middle" fill="#1c1917" fontSize="11" fontWeight="800">SOC 2</text>
+                  <text x="58" y="141" textAnchor="middle" fill="#006c4d" fontSize="9.5" fontFamily="monospace">CC1–CC9</text>
+
+                  <rect x="314" y="110" width="96" height="40" rx="10" fill="#ffffff" stroke="#2e936f" strokeWidth="1.75" />
+                  <text x="362" y="127" textAnchor="middle" fill="#1c1917" fontSize="11" fontWeight="800">GDPR</text>
+                  <text x="362" y="141" textAnchor="middle" fill="#006c4d" fontSize="9.5" fontFamily="monospace">Art. 30–35</text>
+
+                  <rect x="20" y="194" width="116" height="40" rx="10" fill="#f7d7b0" stroke="#f15e1c" strokeWidth="1.75" />
+                  <text x="78" y="211" textAnchor="middle" fill="#1c1917" fontSize="11" fontWeight="800">DPDP Act</text>
+                  <text x="78" y="225" textAnchor="middle" fill="#1c1917" fontSize="9.5" fontFamily="monospace">Sec 5–13 SLA</text>
+
+                  <rect x="284" y="194" width="116" height="40" rx="10" fill="#ffffff" stroke="#2e936f" strokeWidth="1.75" />
+                  <text x="342" y="211" textAnchor="middle" fill="#1c1917" fontSize="11" fontWeight="800">HIPAA Rule</text>
+                  <text x="342" y="225" textAnchor="middle" fill="#006c4d" fontSize="9.5" fontFamily="monospace">§164.308–314</text>
+                </svg>
+              </div>
             </div>
           </div>
         </section>
+
+        <FrameworkHubInteractive />
+
+        <FrameworkEditorialDirectory />
 
         {/* COMPARISON MATRIX TABLE */}
-        <section className="w-full bg-transparent px-4 sm:px-6 lg:px-8 py-8 sm:py-12 md:py-16 border-b border-slate-200 dark:border-navy-700/60">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
-              <span className="font-mono text-xs text-[#F15E1C] dark:text-orange-400 font-bold uppercase tracking-widest">
-                MAP-ONCE CROSSWALK MATRIX
+        <section
+          aria-labelledby="hub-matrix-heading"
+          className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 py-12 sm:py-14 border-b border-stone-200 dark:border-stone-800 bg-[#f7d7b0]/20 dark:bg-stone-900/40"
+        >
+          <div className="space-y-6">
+            <div>
+              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b8451a] dark:text-[#f7d7b0] block">
+                Map-Once Taxonomy Summary
               </span>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl text-[#0d1b36] dark:text-white font-bold mt-2 tracking-tight">
+              <h2
+                id="hub-matrix-heading"
+                className="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white tracking-tight mt-0.5"
+              >
                 Framework Taxonomies at a Glance
               </h2>
             </div>
 
-            <div className="bg-white dark:bg-navy-900 rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 dark:border-navy-700/60 overflow-x-auto">
-              <table className="w-full text-left font-body-sm text-xs">
-                <thead className="bg-[#f1f3ff] dark:bg-navy-950/50 font-mono text-xs text-[#0d1b36] dark:text-white border-b border-slate-200 dark:border-navy-700/60">
-                  <tr>
-                    <th className="p-3">Framework Standard</th>
-                    <th className="p-3">Region / Scope</th>
-                    <th className="p-3">Key Control Focus</th>
-                    <th className="p-3">OMNiGRC Support Model</th>
+            <div className="overflow-x-auto bg-white dark:bg-stone-950 border-y border-stone-200 dark:border-stone-800">
+              <table className="w-full min-w-[700px] text-left text-xs sm:text-sm border-collapse">
+                <thead>
+                  <tr className="border-b-2 border-stone-300 dark:border-stone-700 font-mono text-[11px] uppercase tracking-wider text-stone-700 dark:text-stone-300">
+                    <th className="py-3.5 pr-4 pl-2">Framework Standard</th>
+                    <th className="py-3.5 px-4">Region / Scope</th>
+                    <th className="py-3.5 px-4">Key Control Focus</th>
+                    <th className="py-3.5 pl-4 pr-2">OMNiGRC Support Model</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 dark:divide-navy-700/60 text-[#0d1b36] dark:text-slate-300">
+                <tbody className="divide-y divide-stone-200 dark:divide-stone-800">
                   {FRAMEWORKS.map((fw) => (
-                    <tr key={fw.code} className="hover:bg-slate-50 dark:hover:bg-navy-800/50 transition-colors">
-                      <td className="p-3 font-bold font-mono text-[#F15E1C] dark:text-orange-400">
+                    <tr key={fw.code} className="align-top">
+                      <td className="py-4 pr-4 pl-2 font-bold font-mono text-[#b8451a] dark:text-[#f7d7b0]">
                         <Link href={`/frameworks/${fw.slug}`} className="hover:underline">
                           {fw.name}
                         </Link>
                       </td>
-                      <td className="p-3 text-[#5a4138] dark:text-slate-400">{fw.region}</td>
-                      <td className="p-3 text-[#0d1b36] dark:text-slate-300">{fw.headerDesc}</td>
-                      <td className="p-3 text-[#006c4d] dark:text-teal-400 font-semibold">{fw.oneLiner}</td>
+                      <td className="py-4 px-4 text-stone-700 dark:text-stone-300">{fw.region}</td>
+                      <td className="py-4 px-4 text-stone-900 dark:text-white font-medium">{fw.headerDesc}</td>
+                      <td className="py-4 pl-4 pr-2 text-[#006c4d] dark:text-[#ffec69] font-semibold">
+                        {fw.oneLiner}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -187,24 +180,27 @@ export default function FrameworksHubPage() {
           </div>
         </section>
 
-        {/* CTA BANNER */}
-        <section className="w-full bg-transparent px-4 sm:px-6 lg:px-8 py-8 sm:py-12 md:py-16 text-center">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl text-[#0d1b36] dark:text-white font-extrabold tracking-tight mb-3 sm:mb-4 text-center leading-tight">
-              Map once and satisfy global compliance standards.
-            </h2>
-            <p className="text-xs sm:text-sm md:text-base text-[#5a4138] dark:text-slate-300 mb-6 sm:mb-8 max-w-2xl mx-auto text-left sm:text-center">
-              Schedule a technical demonstration to see how OMNiGRC streamlines framework crosswalks with human oversight.
-            </p>
-            <div className="flex justify-center w-full">
-              <Link
-                href="/demo"
-                className="w-full sm:w-auto max-w-sm inline-flex items-center justify-center px-6 sm:px-8 py-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-[#F15E1C] to-[#D4521A] hover:shadow-lg transition-all shadow-md text-xs sm:text-sm text-center"
-              >
-                <span>Request Framework Walkthrough</span>
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
+        {/* FINAL CTA */}
+        <section className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 py-12 sm:py-14 bg-white dark:bg-stone-950">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="space-y-1.5">
+              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#006c4d] dark:text-[#ffec69] block">
+                Unified Multi-Framework Walkthrough
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white tracking-tight">
+                Map once and satisfy overlapping compliance standards.
+              </h2>
+              <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 max-w-2xl leading-relaxed">
+                Schedule a 20-minute walkthrough to see how OMNiGRC streamlines framework crosswalks with mandatory human oversight.
+              </p>
             </div>
+            <Link
+              href="/demo"
+              className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl font-bold text-white bg-[#b8451a] hover:opacity-90 transition-opacity shadow-xs text-xs sm:text-sm shrink-0"
+            >
+              <span>Request Framework Walkthrough</span>
+              <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </section>
       </main>

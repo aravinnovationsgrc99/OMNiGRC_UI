@@ -207,8 +207,8 @@ export const FRAMEWORKS: Framework[] = [
         answer: 'Yes. OMNiGRC adheres to the fundamental product boundary: "AI assists, humans decide." Advisory AI suggests control mappings and risk classifications, but human compliance leads must review and approve all decisions.',
       },
       {
-        question: 'Can ISO 42001 controls be crosswalked to ISO 27001 or NIST AI RMF?',
-        answer: 'Yes. Controls established for ISO 42001 in OMNiGRC can be crosswalked directly to ISO 27001 Annex A or NIST AI RMF baselines using the unified control mapping engine.',
+        question: 'Can ISO 42001 controls be crosswalked to ISO 27001 or custom internal baselines like NIST AI RMF?',
+        answer: 'Yes. Controls established for ISO 42001 in OMNiGRC can be crosswalked natively to ISO 27001 Annex A, GDPR, and SOC 2, as well as mapped to custom/configurable organizational control sets such as NIST AI RMF baselines.',
       },
     ],
     relatedWorkflows: [
@@ -407,16 +407,16 @@ export const FRAMEWORKS: Framework[] = [
     subtitle: 'Digital Personal Data Protection Act Fiduciary Operations',
     desc: 'Structured compliance for Indian data fiduciaries. Maintain inventory of personal data flows, processing safeguards, and grievance management controls.',
     controlDomains: [
-      'Section 6: Clear & Granular Consent Notices',
+      'Sections 5 & 6: Clear & Granular Consent Notices',
       'Section 8(5): Reasonable Security Safeguards',
       'Section 8(6): Personal Data Breach Notification',
-      'Section 11: Data Principal Rights & Grievance Redressal',
+      'Sections 11–13: Access, Erasure & Grievance Redressal',
     ],
     controls: [
-      'Section 6 Notice and consent mechanism management',
+      'Sections 5 & 6 Notice and consent mechanism management',
       'Section 8(5) Reasonable security safeguards & technical controls',
       'Section 8(6) Personal data breach reporting protocols',
-      'Section 11 Data principal rights & audit trail governance',
+      'Sections 11, 12 & 13 Principal rights (access, erasure, grievance) governance',
     ],
     omniWorkflow:
       'Maintain vendor registers, asset inventories, and safeguard controls tailored specifically to Indian data fiduciary guidelines.',
@@ -494,7 +494,7 @@ export const FRAMEWORKS: Framework[] = [
     badge: 'Health Data Privacy',
     region: 'Healthcare & PHI Data',
     subtitle: 'Protected Health Information (PHI) Safeguards & Technical Rules',
-    desc: 'Demonstrate compliance with HIPAA Security, Privacy, and Breach Notification Rules. Map administrative, physical, and technical safeguards to PHI data stores and audit trails.',
+    desc: 'Organize administrative, physical, and technical safeguards aligned with the HIPAA Security Rule and Breach Notification readiness. Map safeguards to ePHI data stores and audit trails.',
     controlDomains: [
       'Administrative Safeguards & Access Management',
       'Physical Safeguards & Workstation Security',
@@ -563,8 +563,8 @@ export const FRAMEWORKS: Framework[] = [
         answer: 'OMNiGRC provides vendor management tracking to catalog and reference executed BAAs with your vendors. Formal legal execution of BAAs is an operational legal process between contracting parties.',
       },
       {
-        question: 'Can HIPAA technical safeguards be crosswalked to SOC 2 or NIST SP 800-53?',
-        answer: 'Yes. Technical safeguards under §164.312 (such as access control, audit controls, and transmission security) crosswalk directly to SOC 2 Common Criteria and NIST standards in OMNiGRC.',
+        question: 'Can HIPAA technical safeguards be crosswalked to SOC 2 or custom internal controls like NIST SP 800-53?',
+        answer: 'Yes. Technical safeguards under §164.312 (such as access control, audit controls, and transmission security) crosswalk natively to SOC 2 Common Criteria and ISO 27001, and can be mapped to configurable/custom control libraries such as NIST SP 800-53.',
       },
     ],
     relatedWorkflows: [

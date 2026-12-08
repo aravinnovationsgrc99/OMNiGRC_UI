@@ -10,6 +10,7 @@ import {
   extractCampaignParams,
   CampaignAttributionData
 } from "@/lib/attribution";
+import { markPendingDemoConversion } from "@/lib/google-ads";
 import {
   CheckCircle2,
   Lock,
@@ -33,9 +34,11 @@ export default function DemoPage() {
     size: "50-200",
     message: "",
     agree: false,
+    hp_field: "",
   });
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [attribution, setAttribution] = useState<{
     utm_source: string;
@@ -73,7 +76,7 @@ export default function DemoPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isSubmitting) return;
+    if (isSubmitting || isSubmitted) return;
     setSubmitError("");
     const newErrors: { [key: string]: string } = {};
 
@@ -130,6 +133,7 @@ export default function DemoPage() {
           message: `Role: ${formData.role}, Size: ${formData.size}${formData.message ? `. Priorities: ${formData.message}` : ""}`,
           request_type: "DEMO",
           source_page: "/demo",
+          hp_field: formData.hp_field,
           // Google Ads & UTM Attribution
           utm_source: attribution.utm_source || undefined,
           utm_medium: attribution.utm_medium || undefined,
@@ -145,7 +149,8 @@ export default function DemoPage() {
         throw new Error(data.error || "Failed to submit request");
       }
 
-      // Conversion is tracked by Google Ads AW-18503231155 URL-based rule on /thank-you
+      markPendingDemoConversion("/demo", data.submissionId);
+      setIsSubmitted(true);
       router.push("/thank-you");
     } catch (err: any) {
       setSubmitError(err.message || "Failed to submit request. Please try again.");
@@ -169,7 +174,7 @@ export default function DemoPage() {
               <span className="block sm:inline">the OMNiGRC platform.</span>
             </h1>
 
-            <p className="max-w-3xl text-sm sm:text-base lg:text-lg text-[#5a4138] dark:text-slate-300 font-medium mx-auto mb-1 sm:mb-4 leading-relaxed text-justify sm:text-center">
+            <p className="max-w-3xl text-sm sm:text-base lg:text-lg text-[#5a4138] dark:text-slate-300 font-medium mx-auto mb-1 sm:mb-4 leading-relaxed text-center">
               See how OMNiGRC unifies risk registers, asset inventories, control mapping, and compliance testing in one connected operating workflow for lean teams.
             </p>
           </div>
@@ -181,10 +186,10 @@ export default function DemoPage() {
             {/* Left Column: Expectations & Benefits */}
             <div className="lg:col-span-6 space-y-6 sm:space-y-8">
               <div className="text-left">
-                <h2 className="text-[17px] min-[360px]:text-lg min-[400px]:text-xl sm:text-2xl lg:text-3xl text-[#0d1b36] dark:text-white font-bold tracking-tight text-left whitespace-nowrap sm:whitespace-normal">
+                <h2 className="text-lg sm:text-2xl lg:text-3xl text-[#0d1b36] dark:text-white font-bold tracking-tight text-left">
                   Tailored Technical Walkthrough
                 </h2>
-                <p className="text-xs sm:text-sm text-[#5a4138] dark:text-slate-400 mt-2 leading-relaxed text-left text-justify">
+                <p className="text-xs sm:text-sm text-[#5a4138] dark:text-slate-400 mt-2 leading-relaxed text-left">
                   Our walkthroughs focus on operational capabilities, data isolation boundaries, and practical framework alignment without aggressive sales pitches.
                 </p>
               </div>
@@ -208,10 +213,10 @@ export default function DemoPage() {
 
               {/* Product Truth Boundary Notice */}
               <div className="p-4 sm:p-5 rounded-2xl bg-[#faf8ff] dark:bg-navy-900 border border-slate-300 dark:border-navy-700/60 flex items-start gap-3">
-                <Lock className="h-5 w-5 text-[#F15E1C] shrink-0 mt-0.5" />
+                <Lock className="h-5 w-5 text-[#b83d00] dark:text-[#F15E1C] shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="text-left">
-                  <p className="text-xs font-mono font-bold text-[#F15E1C] uppercase mb-0.5">CONFIDENTIAL & TENANT ISOLATED</p>
-                  <p className="text-xs text-[#5a4138] dark:text-slate-400 leading-relaxed text-justify">
+                  <p className="text-xs font-mono font-bold text-[#b83d00] dark:text-orange-400 uppercase mb-0.5">CONFIDENTIAL &amp; TENANT ISOLATED</p>
+                  <p className="text-xs text-[#5a4138] dark:text-slate-400 leading-relaxed text-left">
                     Your request details remain confidential. OMNiGRC adheres strictly to application-level tenant isolation and data minimization standards.
                   </p>
                 </div>
@@ -222,9 +227,22 @@ export default function DemoPage() {
             <div className="lg:col-span-6">
               <div className="rounded-3xl border border-slate-300 dark:border-navy-700/60 bg-[#f1f3ff] dark:bg-navy-950/30 p-5 sm:p-6 md:p-8 shadow-xl">
                 <h3 className="text-xl sm:text-2xl font-bold text-left text-[#0d1b36] dark:text-white mb-2">Request Your Demo Walkthrough</h3>
-                <p className="text-xs text-[#5a4138] dark:text-slate-400 mb-6 text-left text-justify">Fill in your details and a GRC specialist will connect to coordinate a personalized session.</p>
+                <p className="text-xs text-[#5a4138] dark:text-slate-400 mb-6 text-left">Fill in your details and a GRC specialist will connect to coordinate a personalized session.</p>
 
-                <form onSubmit={handleSubmit} className="space-y-4 text-left">
+                <form onSubmit={handleSubmit} className="space-y-4 text-left" noValidate>
+                  {/* Anti-spam honeypot field (hidden from genuine users) */}
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="demo-hp-field">Leave blank</label>
+                    <input
+                      id="demo-hp-field"
+                      type="text"
+                      name="hp_field"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.hp_field}
+                      onChange={(e) => setFormData({ ...formData, hp_field: e.target.value })}
+                    />
+                  </div>
                   {/* Google Ads & UTM Attribution Hidden Fields */}
                   <input type="hidden" name="utm_source" value={attribution.utm_source} />
                   <input type="hidden" name="utm_medium" value={attribution.utm_medium} />
@@ -234,24 +252,29 @@ export default function DemoPage() {
                   <input type="hidden" name="gclid" value={attribution.gclid} />
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#0d1b36] dark:text-slate-300 mb-1">Full Name *</label>
+                    <label htmlFor="demo-name" className="block text-xs font-semibold text-[#0d1b36] dark:text-slate-300 mb-1">Full Name *</label>
                     <input
+                      id="demo-name"
                       type="text"
                       placeholder="e.g. Alex Morgan"
                       value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      onChange={(e) => {
+                        setFormData({ ...formData, name: e.target.value });
+                        if (errors.name) setErrors((prev) => ({ ...prev, name: "" }));
+                      }}
                       className={`w-full rounded-xl border bg-white dark:bg-navy-900 px-4 py-3 text-sm text-[#0d1b36] dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 ${
                         errors.name
                           ? "border-red-500 focus:ring-red-500"
                           : "border-slate-200 dark:border-navy-700/60 focus:border-[#F15E1C] focus:ring-[#F15E1C]/20"
                       }`}
                     />
-                    {errors.name && <p className="text-[11px] text-red-600 mt-1 font-mono">{errors.name}</p>}
+                    {errors.name && <p className="text-[11px] text-red-700 dark:text-red-400 mt-1 font-mono">{errors.name}</p>}
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#0d1b36] dark:text-slate-300 mb-1">Work Email *</label>
+                    <label htmlFor="demo-email" className="block text-xs font-semibold text-[#0d1b36] dark:text-slate-300 mb-1">Work Email *</label>
                     <input
+                      id="demo-email"
                       type="email"
                       placeholder="alex@company.com"
                       value={formData.email}
@@ -265,29 +288,34 @@ export default function DemoPage() {
                           : "border-slate-200 dark:border-navy-700/60 focus:border-[#F15E1C] focus:ring-[#F15E1C]/20"
                       }`}
                     />
-                    {errors.email && <p className="text-[11px] text-red-600 mt-1 font-mono">{errors.email}</p>}
+                    {errors.email && <p className="text-[11px] text-red-700 dark:text-red-400 mt-1 font-mono">{errors.email}</p>}
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-[#0d1b36] dark:text-slate-300 mb-1">Company Name *</label>
+                      <label htmlFor="demo-company" className="block text-xs font-semibold text-[#0d1b36] dark:text-slate-300 mb-1">Company Name *</label>
                       <input
+                        id="demo-company"
                         type="text"
                         placeholder="Company Inc."
                         value={formData.company}
-                        onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                        onChange={(e) => {
+                          setFormData({ ...formData, company: e.target.value });
+                          if (errors.company) setErrors((prev) => ({ ...prev, company: "" }));
+                        }}
                         className={`w-full rounded-xl border bg-white dark:bg-navy-900 px-4 py-3 text-sm text-[#0d1b36] dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 ${
                           errors.company
                             ? "border-red-500 focus:ring-red-500"
                             : "border-slate-200 dark:border-navy-700/60 focus:border-[#F15E1C] focus:ring-[#F15E1C]/20"
                         }`}
                       />
-                      {errors.company && <p className="text-[11px] text-red-600 mt-1 font-mono">{errors.company}</p>}
+                      {errors.company && <p className="text-[11px] text-red-700 dark:text-red-400 mt-1 font-mono">{errors.company}</p>}
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#0d1b36] dark:text-slate-300 mb-1">Phone Number *</label>
+                      <label htmlFor="demo-phone" className="block text-xs font-semibold text-[#0d1b36] dark:text-slate-300 mb-1">Phone Number *</label>
                       <input
+                        id="demo-phone"
                         type="tel"
                         placeholder="+1 (555) 000-0000"
                         value={formData.phone}
@@ -301,14 +329,15 @@ export default function DemoPage() {
                             : "border-slate-200 dark:border-navy-700/60 focus:border-[#F15E1C] focus:ring-[#F15E1C]/20"
                         }`}
                       />
-                      {errors.phone && <p className="text-[11px] text-red-600 mt-1 font-mono">{errors.phone}</p>}
+                      {errors.phone && <p className="text-[11px] text-red-700 dark:text-red-400 mt-1 font-mono">{errors.phone}</p>}
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-[#0d1b36] dark:text-slate-300 mb-1">Your Role</label>
+                      <label htmlFor="demo-role" className="block text-xs font-semibold text-[#0d1b36] dark:text-slate-300 mb-1">Your Role</label>
                       <select
+                        id="demo-role"
                         value={formData.role}
                         onChange={(e) => setFormData({ ...formData, role: e.target.value })}
                         className="w-full rounded-xl border border-slate-200 dark:border-navy-700/60 bg-white dark:bg-navy-900 px-4 py-3 text-sm text-[#0d1b36] dark:text-slate-200 focus:border-[#F15E1C] focus:outline-none focus:ring-2 focus:ring-[#F15E1C]/20"
@@ -323,8 +352,9 @@ export default function DemoPage() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#0d1b36] dark:text-slate-300 mb-1">Company Size</label>
+                      <label htmlFor="demo-size" className="block text-xs font-semibold text-[#0d1b36] dark:text-slate-300 mb-1">Company Size</label>
                       <select
+                        id="demo-size"
                         value={formData.size}
                         onChange={(e) => setFormData({ ...formData, size: e.target.value })}
                         className="w-full rounded-xl border border-slate-200 dark:border-navy-700/60 bg-white dark:bg-navy-900 px-4 py-3 text-sm text-[#0d1b36] dark:text-slate-200 focus:border-[#F15E1C] focus:outline-none focus:ring-2 focus:ring-[#F15E1C]/20"
@@ -339,8 +369,9 @@ export default function DemoPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#0d1b36] dark:text-slate-300 mb-1">Target Frameworks or Priorities</label>
+                    <label htmlFor="demo-message" className="block text-xs font-semibold text-[#0d1b36] dark:text-slate-300 mb-1">Target Frameworks or Priorities</label>
                     <textarea
+                      id="demo-message"
                       rows={3}
                       placeholder="e.g. Target ISO 27001 & SOC 2, looking to streamline risk register and evidence collection..."
                       value={formData.message}
@@ -354,15 +385,18 @@ export default function DemoPage() {
                       type="checkbox"
                       id="agree"
                       checked={formData.agree}
-                      onChange={(e) => setFormData({ ...formData, agree: e.target.checked })}
-                      className="mt-1 h-4 w-4 rounded border-slate-300 text-[#F15E1C] focus:ring-[#F15E1C]"
+                      onChange={(e) => {
+                        setFormData({ ...formData, agree: e.target.checked });
+                        if (errors.agree) setErrors((prev) => ({ ...prev, agree: "" }));
+                      }}
+                      className="mt-1 h-4 w-4 rounded border-slate-300 text-[#ce4700] focus:ring-[#ce4700]"
                     />
                     <label htmlFor="agree" className="text-xs text-[#5a4138] dark:text-slate-400 leading-relaxed">
                       I agree to OMNiGRC&apos;s{" "}
                       <Link
                         href="/terms-of-service"
                         target="_blank"
-                        className="text-[#F15E1C] underline font-semibold hover:text-[#ce4700] transition-colors"
+                        className="text-[#b83d00] dark:text-orange-400 underline font-semibold hover:text-[#ce4700] transition-colors"
                       >
                         Terms of Service
                       </Link>{" "}
@@ -370,23 +404,23 @@ export default function DemoPage() {
                       <Link
                         href="/privacy-policy"
                         target="_blank"
-                        className="text-[#F15E1C] underline font-semibold hover:text-[#ce4700] transition-colors"
+                        className="text-[#b83d00] dark:text-orange-400 underline font-semibold hover:text-[#ce4700] transition-colors"
                       >
                         Privacy Policy
                       </Link>
                       . My information will remain confidential.
                     </label>
                   </div>
-                  {errors.agree && <p className="text-[11px] text-red-600 font-mono">{errors.agree}</p>}
-                  {submitError && <p className="text-xs text-red-600 font-mono mt-1">{submitError}</p>}
+                  {errors.agree && <p className="text-[11px] text-red-700 dark:text-red-400 font-mono">{errors.agree}</p>}
+                  {submitError && <p className="text-xs text-red-700 dark:text-red-400 font-mono mt-1">{submitError}</p>}
 
                   <button
                     type="submit"
-                    disabled={isSubmitting}
-                    className="w-full rounded-xl bg-gradient-to-r from-[#F15E1C] to-[#D4521A] py-4 text-base font-bold text-white shadow-lg shadow-[#F15E1C]/25 hover:shadow-xl transition-all flex items-center justify-center gap-2 mt-4 disabled:opacity-60 disabled:cursor-not-allowed"
+                    disabled={isSubmitting || isSubmitted}
+                    className="w-full rounded-xl bg-gradient-to-r from-[#ce4700] to-[#b83d00] py-3.5 sm:py-4 px-4 text-sm sm:text-base font-bold text-white shadow-lg shadow-[#F15E1C]/25 hover:shadow-xl transition-all flex items-center justify-center gap-2 mt-4 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                   >
-                    <span>{isSubmitting ? "Submitting Request..." : "Request Demo Walkthrough"}</span>
-                    <ArrowRight className="h-5 w-5" />
+                    <span>{isSubmitting || isSubmitted ? "Submitting Request..." : "Request Demo Walkthrough"}</span>
+                    <ArrowRight className="h-5 w-5 shrink-0" />
                   </button>
                 </form>
               </div>

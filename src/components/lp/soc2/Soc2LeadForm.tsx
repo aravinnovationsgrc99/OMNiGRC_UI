@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { collectClientAttribution } from "@/lib/attribution";
+import { markPendingDemoConversion } from "@/lib/google-ads";
 import {
   ShieldCheck,
   CheckCircle2,
@@ -133,7 +135,7 @@ export const Soc2LeadForm: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isSubmitting) return;
+    if (isSubmitting || isSuccess) return;
 
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
@@ -149,6 +151,7 @@ export const Soc2LeadForm: React.FC = () => {
     setSubmitError(null);
 
     try {
+      const attribution = collectClientAttribution();
       const response = await fetch("/api/demo-requests", {
         method: "POST",
         headers: {
@@ -162,6 +165,12 @@ export const Soc2LeadForm: React.FC = () => {
           request_type: "DEMO",
           source_page: "/lp/soc-2",
           hp_field: formData.hp_field,
+          utm_source: attribution.utm_source || undefined,
+          utm_medium: attribution.utm_medium || undefined,
+          utm_campaign: attribution.utm_campaign || undefined,
+          utm_term: attribution.utm_term || undefined,
+          utm_content: attribution.utm_content || undefined,
+          gclid: attribution.gclid || undefined,
         }),
       });
 
@@ -174,7 +183,7 @@ export const Soc2LeadForm: React.FC = () => {
         );
       }
 
-      // Conversion is tracked by Google Ads AW-18503231155 URL-based rule on /thank-you
+      markPendingDemoConversion("/lp/soc-2", data.submissionId);
       setSubmittedData({ ...formData });
       setIsSuccess(true);
       router.push("/thank-you");
@@ -228,7 +237,7 @@ export const Soc2LeadForm: React.FC = () => {
 
           <div className="w-full p-4 rounded-xl bg-stone-50 border border-stone-200 text-left text-xs space-y-2 text-stone-600">
             <div className="font-bold text-stone-900 flex items-center gap-1.5 font-mono">
-              <Clock className="w-4 h-4 text-[#b83d00]" />
+              <Clock className="w-4 h-4 text-[#b8451a]" />
               <span>What Happens in Your 20-Min Session:</span>
             </div>
             <ul className="space-y-1 list-disc list-inside text-stone-600">
@@ -241,7 +250,7 @@ export const Soc2LeadForm: React.FC = () => {
           <button
             type="button"
             onClick={handleReset}
-            className="text-xs text-stone-600 hover:text-[#ce4700] underline underline-offset-4 cursor-pointer pt-2"
+            className="text-xs text-stone-600 hover:text-[#b8451a] underline underline-offset-4 cursor-pointer pt-2"
           >
             Submit another enquiry
           </button>
@@ -256,7 +265,7 @@ export const Soc2LeadForm: React.FC = () => {
       className="w-full scroll-mt-20 bg-white border border-[#f7d7b0] rounded-2xl p-4 sm:p-5 lg:p-6 shadow-md relative overflow-hidden"
     >
       <div className="space-y-1 mb-4">
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#f7d7b0]/40 border border-[#fab60a]/50 text-[11px] font-semibold text-[#b83d00]">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#f7d7b0]/40 border border-[#fab60a]/50 text-[11px] font-semibold text-[#b8451a]">
           <Clock className="w-3 h-3" />
           <span>20-Minute Product Walkthrough</span>
         </div>
@@ -302,7 +311,7 @@ export const Soc2LeadForm: React.FC = () => {
             htmlFor="soc2-fullName"
             className="block text-xs font-bold text-stone-700 mb-1"
           >
-            Full Name <span className="text-[#ce4700]">*</span>
+            Full Name <span className="text-[#b8451a]">*</span>
           </label>
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-stone-500">
@@ -322,7 +331,7 @@ export const Soc2LeadForm: React.FC = () => {
               className={`w-full pl-9 pr-3 py-2 rounded-xl border text-base sm:text-sm text-stone-900 placeholder:text-stone-500 focus:outline-none focus:ring-2 transition-all ${
                 errors.fullName
                   ? "border-red-400 focus:ring-red-400 bg-red-50/20"
-                  : "border-stone-300 focus:ring-[#ce4700] focus:border-[#ce4700]"
+                  : "border-stone-300 focus:ring-[#b8451a] focus:border-[#b8451a]"
               }`}
             />
           </div>
@@ -339,7 +348,7 @@ export const Soc2LeadForm: React.FC = () => {
             htmlFor="soc2-workEmail"
             className="block text-xs font-bold text-stone-700 mb-1"
           >
-            Corporate Work Email <span className="text-[#ce4700]">*</span>
+            Corporate Work Email <span className="text-[#b8451a]">*</span>
           </label>
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-stone-500">
@@ -359,7 +368,7 @@ export const Soc2LeadForm: React.FC = () => {
               className={`w-full pl-9 pr-3 py-2 rounded-xl border text-base sm:text-sm text-stone-900 placeholder:text-stone-500 focus:outline-none focus:ring-2 transition-all ${
                 errors.workEmail
                   ? "border-red-400 focus:ring-red-400 bg-red-50/20"
-                  : "border-stone-300 focus:ring-[#ce4700] focus:border-[#ce4700]"
+                  : "border-stone-300 focus:ring-[#b8451a] focus:border-[#b8451a]"
               }`}
             />
           </div>
@@ -376,7 +385,7 @@ export const Soc2LeadForm: React.FC = () => {
             htmlFor="soc2-phone"
             className="block text-xs font-bold text-stone-700 mb-1"
           >
-            Contact Phone Number <span className="text-[#ce4700]">*</span>
+            Contact Phone Number <span className="text-[#b8451a]">*</span>
           </label>
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-stone-500">
@@ -396,7 +405,7 @@ export const Soc2LeadForm: React.FC = () => {
               className={`w-full pl-9 pr-3 py-2 rounded-xl border text-base sm:text-sm text-stone-900 placeholder:text-stone-500 focus:outline-none focus:ring-2 transition-all ${
                 errors.phone
                   ? "border-red-400 focus:ring-red-400 bg-red-50/20"
-                  : "border-stone-300 focus:ring-[#ce4700] focus:border-[#ce4700]"
+                  : "border-stone-300 focus:ring-[#b8451a] focus:border-[#b8451a]"
               }`}
             />
           </div>
@@ -413,7 +422,7 @@ export const Soc2LeadForm: React.FC = () => {
             htmlFor="soc2-companyName"
             className="block text-xs font-bold text-stone-700 mb-1"
           >
-            Company Name <span className="text-[#ce4700]">*</span>
+            Company Name <span className="text-[#b8451a]">*</span>
           </label>
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-stone-500">
@@ -433,7 +442,7 @@ export const Soc2LeadForm: React.FC = () => {
               className={`w-full pl-9 pr-3 py-2 rounded-xl border text-base sm:text-sm text-stone-900 placeholder:text-stone-500 focus:outline-none focus:ring-2 transition-all ${
                 errors.companyName
                   ? "border-red-400 focus:ring-red-400 bg-red-50/20"
-                  : "border-stone-300 focus:ring-[#ce4700] focus:border-[#ce4700]"
+                  : "border-stone-300 focus:ring-[#b8451a] focus:border-[#b8451a]"
               }`}
             />
           </div>
@@ -448,7 +457,7 @@ export const Soc2LeadForm: React.FC = () => {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-[#ce4700] hover:bg-[#b83d00] text-white font-bold text-xs sm:text-sm shadow-sm hover:shadow focus:outline-none focus:ring-2 focus:ring-[#ce4700] focus:ring-offset-2 transition-all disabled:opacity-60 cursor-pointer"
+          className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-[#b8451a] hover:opacity-90 text-white font-bold text-xs sm:text-sm shadow-sm hover:shadow focus:outline-none focus:ring-2 focus:ring-[#b8451a] focus:ring-offset-2 transition-all disabled:opacity-60 cursor-pointer"
         >
           {isSubmitting ? (
             <>

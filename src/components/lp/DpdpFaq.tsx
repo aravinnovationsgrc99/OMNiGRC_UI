@@ -47,7 +47,7 @@ export const DpdpFaq: React.FC = () => {
       <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-4 space-y-2">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b83d00] dark:text-[#f7d7b0] block">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b8451a] dark:text-[#f7d7b0] block">
               Essential Answers
             </span>
             <h2

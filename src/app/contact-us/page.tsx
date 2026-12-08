@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageHero } from "@/components/layout/PageHero";
@@ -11,7 +10,6 @@ import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Send, CheckCircle2, Shield, Lock } from "lucide-react";
 
 export default function ContactUsPage() {
-  const router = useRouter();
   const [submitted, setSubmitted] = useState(false);
   const [agree, setAgree] = useState(false);
   const [agreeError, setAgreeError] = useState(false);
@@ -51,8 +49,8 @@ export default function ContactUsPage() {
         throw new Error(data.error || "Failed to send message");
       }
 
-      // Conversion is tracked by Google Ads AW-18503231155 URL-based rule on /thank-you
-      router.push("/thank-you");
+      // General contact inquiries confirm inline so paid demo /thank-you conversions stay clean
+      setSubmitted(true);
     } catch (err: any) {
       setSubmitError(err.message || "Failed to send message. Please try again.");
     } finally {

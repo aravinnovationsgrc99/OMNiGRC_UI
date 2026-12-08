@@ -33,7 +33,7 @@ export interface VerifiedCustomerMetric {
 }
 
 interface CustomerProofSectionProps {
-  framework: "SOC2" | "DPDP";
+  framework: "SOC2" | "DPDP" | "ISO27001";
   containerClassName?: string;
   /**
    * Verified assets supplied after explicit permission & written customer sign-off.
@@ -55,7 +55,7 @@ const VERIFIED_PLATFORM_CAPABILITIES = [
     detail:
       "Map controls once across ISO 27001, ISO 42001, SOC 2, GDPR, DPDP Act 2023, and HIPAA.",
     icon: Layers,
-    accent: "text-[#b83d00] dark:text-[#f7d7b0]",
+    accent: "text-[#b8451a] dark:text-[#f7d7b0]",
     bg: "bg-[#f7d7b0]/30 dark:bg-stone-800 border-[#f7d7b0] dark:border-stone-700",
   },
   {
@@ -73,7 +73,7 @@ const VERIFIED_PLATFORM_CAPABILITIES = [
     detail:
       "Track scheduled access reviews, patch SLAs, and recovery checks by accountable owner.",
     icon: CalendarCheck,
-    accent: "text-[#b83d00] dark:text-[#f7d7b0]",
+    accent: "text-[#b8451a] dark:text-[#f7d7b0]",
     bg: "bg-[#fab60a]/20 dark:bg-stone-800 border-[#fab60a]/45 dark:border-stone-700",
   },
   {
@@ -150,7 +150,7 @@ export const CustomerProofSection: React.FC<CustomerProofSectionProps> = ({
       aria-label="Customer trust and verified platform capabilities"
       className={
         isDpdp
-          ? "w-full py-10 border-y border-[#f7d7b0]/75 dark:border-stone-800 bg-[#fffaf4] dark:bg-stone-950"
+          ? "w-full py-10 border-y border-[#f7d7b0]/75 dark:border-stone-800 bg-[#f7d7b0]/20 dark:bg-stone-950"
           : "w-full py-10 border-y border-stone-200 bg-white"
       }
     >
@@ -209,7 +209,7 @@ export const CustomerProofSection: React.FC<CustomerProofSectionProps> = ({
                 key={metric.code}
                 className="py-4 sm:px-5 first:sm:pl-0 last:sm:pr-0 space-y-1.5"
               >
-                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#b83d00] dark:text-[#f7d7b0] block">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#b8451a] dark:text-[#f7d7b0] block">
                   {metric.code}
                 </span>
                 <p className="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white tracking-tight">
@@ -239,7 +239,7 @@ export const CustomerProofSection: React.FC<CustomerProofSectionProps> = ({
                     >
                       <Icon className="w-4 h-4" aria-hidden="true" />
                     </span>
-                    <span className="font-mono text-[10px] font-bold tracking-wider text-[#b83d00] dark:text-[#f7d7b0]">
+                    <span className="font-mono text-[10px] font-bold tracking-wider text-[#b8451a] dark:text-[#f7d7b0]">
                       {cap.code}
                     </span>
                   </div>
@@ -312,7 +312,7 @@ export const CustomerProofSection: React.FC<CustomerProofSectionProps> = ({
             className="rounded-xl border-2 border-dashed border-[#fab60a] bg-[#ffec69]/15 p-5 sm:p-6 space-y-6"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#b83d00]">
+              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#b8451a]">
                 Internal Design Preview Only — Unpublished in Production
               </span>
               <span className="text-[11px] font-mono text-stone-700">
@@ -330,7 +330,7 @@ export const CustomerProofSection: React.FC<CustomerProofSectionProps> = ({
                     className="w-4 h-4 mx-auto text-stone-500"
                     aria-hidden="true"
                   />
-                  <p className="font-mono text-[10px] font-bold uppercase text-[#b83d00]">
+                  <p className="font-mono text-[10px] font-bold uppercase text-[#b8451a]">
                     {item.slot}
                   </p>
                   <p className="text-xs text-stone-600">{item.label}</p>

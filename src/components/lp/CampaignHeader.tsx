@@ -30,7 +30,7 @@ export const CampaignHeader: React.FC<CampaignHeaderProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 dark:bg-[#0A111F]/95 backdrop-blur-md border-b border-stone-200 dark:border-navy-700/80 shadow-xs transition-colors">
+    <header className="sticky top-0 z-40 w-full bg-white/95 dark:bg-stone-950/95 backdrop-blur-md border-b border-stone-200 dark:border-stone-800 shadow-xs transition-colors">
       <div className={`${containerClassName} mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between`}>
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-2 group shrink-0" aria-label="OMNiGRC Home">
@@ -55,7 +55,7 @@ export const CampaignHeader: React.FC<CampaignHeaderProps> = ({
           <button
             type="button"
             onClick={handleScrollToForm}
-            className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-[#ce4700] hover:bg-[#b83d00] text-white font-bold text-xs shadow-xs hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-[#ce4700] focus:ring-offset-2 transition-all cursor-pointer group"
+            className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-[#b8451a] hover:opacity-90 text-white font-bold text-xs shadow-xs hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-[#b8451a] focus:ring-offset-2 transition-all cursor-pointer group"
             aria-label="Scroll to demo booking form"
           >
             <span>Book a 20-Min Demo</span>

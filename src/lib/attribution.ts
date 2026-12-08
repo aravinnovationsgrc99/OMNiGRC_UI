@@ -203,7 +203,27 @@ export function getAttributionCookieOptions() {
     path: "/",
     sameSite: "lax" as const,
     secure: process.env.NODE_ENV === "production",
-    httpOnly: false, // Must be readable by client-side JS on /demo
+    httpOnly: false, // Must be readable by client-side JS on /demo and /lp/*
+  };
+}
+
+/**
+ * Merges URL query attribution with stored cookie attribution on the browser client.
+ */
+export function collectClientAttribution(): Record<CampaignParamKey, string> {
+  const stored = getStoredAttributionClient();
+  let urlParams: CampaignAttributionData = {};
+  if (typeof window !== "undefined") {
+    urlParams = extractCampaignParams(new URLSearchParams(window.location.search));
+  }
+
+  return {
+    utm_source: urlParams.utm_source || stored?.utm_source || "",
+    utm_medium: urlParams.utm_medium || stored?.utm_medium || "",
+    utm_campaign: urlParams.utm_campaign || stored?.utm_campaign || "",
+    utm_term: urlParams.utm_term || stored?.utm_term || "",
+    utm_content: urlParams.utm_content || stored?.utm_content || "",
+    gclid: urlParams.gclid || stored?.gclid || "",
   };
 }
 

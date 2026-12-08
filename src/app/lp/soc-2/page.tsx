@@ -87,44 +87,44 @@ export default function Soc2LandingPage() {
         {/* 1. Hero — Full-Screen White Audit Intelligence + White Dashboard Visual + Demo Form */}
         <section
           aria-labelledby="soc2-hero-heading"
-          className="w-full bg-white text-stone-900 border-b border-stone-200"
+          className="w-full bg-white text-stone-900 border-b border-[#2e936f]/30"
         >
-          <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 py-8 sm:py-10 lg:py-12">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-              <div className="lg:col-span-7 xl:col-span-8 space-y-5">
-                <div className="space-y-3">
+          <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 py-5 sm:py-6 lg:py-7">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+              <div className="lg:col-span-7 xl:col-span-7 space-y-4">
+                <div className="space-y-2">
                   <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[#006c4d]">
-                    <Layers className="w-3.5 h-3.5 text-[#f15e1c]" aria-hidden="true" />
+                    <Layers className="w-3.5 h-3.5 text-[#2e936f]" aria-hidden="true" />
                     <span>Audit Intelligence &amp; Map-Once Assurance</span>
                   </div>
 
                   <h1
                     id="soc2-hero-heading"
-                    className="text-3xl sm:text-4xl lg:text-[2.7rem] font-extrabold text-stone-900 tracking-tight leading-[1.12]"
+                    className="text-3xl sm:text-4xl lg:text-[2.25rem] xl:text-[2.5rem] font-extrabold text-stone-900 tracking-tight leading-[1.12]"
                   >
                     SOC 2 Type I &amp; II Readiness{" "}
-                    <span className="text-[#ce4700]">Without Evidence Chaos</span>
+                    <span className="text-[#2e936f]">Without Evidence Chaos</span>
                   </h1>
 
-                  <p className="text-sm sm:text-base text-stone-600 leading-relaxed max-w-3xl">
+                  <p className="text-sm sm:text-[15px] text-stone-600 leading-relaxed max-w-2xl">
                     Unify Trust Services Criteria, asset-linked 5×5 risks, rolling owner cadences, and CPA-ready workpapers on one white-canvas enterprise workspace—with mandatory human sign-off.
                   </p>
                 </div>
 
-                <figure className="space-y-2">
-                  <div className="rounded-xl border border-stone-200 bg-white overflow-hidden shadow-sm">
+                <figure className="space-y-1.5">
+                  <div className="rounded-xl border border-[#2e936f]/35 bg-white overflow-hidden shadow-sm max-w-[660px] xl:max-w-[740px]">
                     <Image
                       src="/images/lp/soc2-compliance-dashboard-visual.png"
                       alt="Illustrative SOC 2 Type II Compliance Intelligence Workspace on a white interface showing CC1 through CC9 readiness tracks, Map-Once control crosswalk with human approval, and rolling 30, 60, and 90-day evidence references"
                       width={1600}
                       height={1000}
                       priority
-                      sizes="(max-width: 1024px) 100vw, 66vw"
-                      className="w-full h-auto block"
+                      sizes="(max-width: 1024px) 100vw, 56vw"
+                      className="w-full h-auto max-h-[385px] xl:max-h-[430px] object-contain block"
                     />
                   </div>
-                  <figcaption className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-stone-600 px-1">
-                    <span className="inline-flex items-center gap-1.5 text-[#b83d00] font-semibold">
+                  <figcaption className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-stone-600 px-1 max-w-[660px] xl:max-w-[740px]">
+                    <span className="inline-flex items-center gap-1.5 text-[#b8451a] font-semibold">
                       <Info className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       Illustrative Visual Concept — Not a Live Product Capture
                     </span>
@@ -134,7 +134,7 @@ export default function Soc2LandingPage() {
                   </figcaption>
                 </figure>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-stone-200">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-3 border-t border-[#2e936f]/25">
                   {HERO_PILLARS.map((pillar) => (
                     <div key={pillar.label}>
                       <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-stone-500 block">
@@ -148,7 +148,7 @@ export default function Soc2LandingPage() {
                 </div>
               </div>
 
-              <div className="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-20">
+              <div className="lg:col-span-5 xl:col-span-5 lg:sticky lg:top-20">
                 <Soc2LeadForm />
               </div>
             </div>
@@ -194,7 +194,7 @@ export default function Soc2LandingPage() {
                     className="py-5 md:px-6 first:md:pl-0 last:md:pr-0 flex items-start gap-3.5"
                   >
                     <Icon
-                      className="w-5 h-5 text-[#ce4700] shrink-0 mt-0.5"
+                      className="w-5 h-5 text-[#b8451a] shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <div>
@@ -213,7 +213,7 @@ export default function Soc2LandingPage() {
 
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="space-y-1.5">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#b83d00] uppercase tracking-wider font-mono">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#b8451a] uppercase tracking-wider font-mono">
                   <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Transparent Commercial Scoping</span>
                 </span>
@@ -231,7 +231,7 @@ export default function Soc2LandingPage() {
               <div className="flex flex-col items-start md:items-end gap-2.5 w-full sm:w-auto shrink-0">
                 <a
                   href="#lead-form"
-                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#ce4700] hover:bg-[#b83d00] text-white text-xs sm:text-sm font-extrabold shadow-sm transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#ce4700] focus:ring-offset-2"
+                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#b8451a] hover:opacity-90 text-white text-xs sm:text-sm font-extrabold shadow-sm transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#b8451a] focus:ring-offset-2"
                 >
                   <span>Book a 20-Min Demo</span>
                   <ArrowRight className="w-4 h-4" />
@@ -241,7 +241,7 @@ export default function Soc2LandingPage() {
                   <a
                     href="mailto:contact@omnigrc.co?subject=SOC%202%20Walkthrough%20Enquiry"
                     aria-label="Email OMNiGRC at contact@omnigrc.co regarding SOC 2"
-                    className="font-semibold text-[#006c4d] underline hover:text-[#b83d00] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#006c4d] rounded"
+                    className="font-semibold text-[#006c4d] underline hover:text-[#b8451a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#006c4d] rounded"
                   >
                     contact@omnigrc.co
                   </a>
@@ -268,13 +268,13 @@ export default function Soc2LandingPage() {
           <div className="flex items-center gap-6">
             <Link
               href="/privacy-policy"
-              className="text-stone-700 hover:text-[#b83d00] transition-colors"
+              className="text-stone-700 hover:text-[#b8451a] transition-colors"
             >
               Privacy Policy
             </Link>
             <Link
               href="/terms-of-service"
-              className="text-stone-700 hover:text-[#b83d00] transition-colors"
+              className="text-stone-700 hover:text-[#b8451a] transition-colors"
             >
               Terms of Service
             </Link>

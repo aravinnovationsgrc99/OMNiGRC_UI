@@ -42,7 +42,7 @@ export const Soc2Faq: React.FC = () => {
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-4 space-y-2">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b83d00] block">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#b8451a] block">
               Essential Answers
             </span>
             <h2
@@ -64,7 +64,7 @@ export const Soc2Faq: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    className="w-full py-4 sm:py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:text-[#b83d00] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b83d00] transition-colors"
+                    className="w-full py-4 sm:py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:text-[#b8451a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b8451a] transition-colors"
                     aria-expanded={isOpen}
                   >
                     <span className="text-sm sm:text-base font-bold text-stone-900">
@@ -72,7 +72,7 @@ export const Soc2Faq: React.FC = () => {
                     </span>
                     <ChevronDown
                       className={`w-4 h-4 text-stone-500 shrink-0 transition-transform duration-200 ${
-                        isOpen ? "rotate-180 text-[#b83d00]" : ""
+                        isOpen ? "rotate-180 text-[#b8451a]" : ""
                       }`}
                       aria-hidden="true"
                     />
