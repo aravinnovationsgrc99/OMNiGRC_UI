@@ -34,6 +34,7 @@ const META_BY_CODE: Record<Framework["code"], FrameworkVisualMeta> = {
     accentBarHex: "#fab60a",
     surfaceTint: "bg-[#ffec69]/20",
     badgeClasses: "bg-[#ffec69] text-stone-900 border-[#fab60a]",
+    lpHref: "/lp/iso-42001",
   },
   SOC2: {
     category: "security",
@@ -51,6 +52,7 @@ const META_BY_CODE: Record<Framework["code"], FrameworkVisualMeta> = {
     accentBarHex: "#2e936f",
     surfaceTint: "bg-[#f7d7b0]/15",
     badgeClasses: "bg-[#f7d7b0]/75 text-stone-900 border-[#2e936f]/45",
+    lpHref: "/lp/gdpr",
   },
   DPDP: {
     category: "privacy",
@@ -68,6 +70,7 @@ const META_BY_CODE: Record<Framework["code"], FrameworkVisualMeta> = {
     accentBarHex: "#2e936f",
     surfaceTint: "bg-[#2e936f]/10",
     badgeClasses: "bg-[#ffec69]/80 text-stone-900 border-[#2e936f]/45",
+    lpHref: "/lp/hipaa",
   },
 };
 

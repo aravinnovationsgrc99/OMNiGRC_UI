@@ -87,6 +87,8 @@ export function middleware(request: NextRequest) {
       pathname.startsWith("/demo/") ||
       pathname === "/become-a-partner" ||
       pathname.startsWith("/become-a-partner/") ||
+      pathname === "/compliance" ||
+      pathname.startsWith("/compliance/") ||
       pathname.startsWith("/lp/") ||
       pathname === "/lp";
 

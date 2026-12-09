@@ -33,7 +33,7 @@ export interface VerifiedCustomerMetric {
 }
 
 interface CustomerProofSectionProps {
-  framework: "SOC2" | "DPDP" | "ISO27001";
+  framework: "SOC2" | "DPDP" | "ISO27001" | "ISO42001" | "GDPR" | "HIPAA";
   containerClassName?: string;
   /**
    * Verified assets supplied after explicit permission & written customer sign-off.

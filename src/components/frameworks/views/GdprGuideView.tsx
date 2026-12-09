@@ -354,6 +354,8 @@ export const GdprGuideView: React.FC<{ fw: Framework }> = ({ fw }) => {
         ctaAccentBg="bg-[#006c4d] hover:opacity-90"
         eyebrowColor="text-[#006c4d] dark:text-[#f7d7b0]"
         extraTruthNote="Legal basis determinations, cross-border SCC adequacy reviews, and Art. 33 authority breach notifications must be approved by qualified DPO or legal counsel."
+        lpHref="/lp/gdpr"
+        lpLabel="Interactive GDPR LP"
       />
     </div>
   );

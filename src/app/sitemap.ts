@@ -20,10 +20,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/privacy-policy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${baseUrl}/terms-of-service`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
 
-    // Landing pages (Google Ads)
+    // Compliance & Landing pages
+    { url: `${baseUrl}/compliance`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/lp/iso-27001`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/lp/iso-42001`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/lp/soc-2`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/lp/gdpr`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/lp/dpdp-compliance`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/lp/hipaa`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
 
     // Frameworks hub
     { url: `${baseUrl}/frameworks`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },

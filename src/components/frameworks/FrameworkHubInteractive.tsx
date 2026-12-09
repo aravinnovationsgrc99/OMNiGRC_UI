@@ -37,6 +37,7 @@ const CROSSWALK_LINKS: Record<
       { framework: "SOC 2", clause: "CC7.2 / PI1.3 Integrity", dotColor: "#2e936f" },
       { framework: "India DPDP Act", clause: "Sections 5–6 Purpose", dotColor: "#f15e1c" },
     ],
+    lpHref: "/lp/iso-42001",
   },
   SOC2: {
     sourceControl: "AICPA CC1–CC9 Logical Access, Patching & Change Approvals",
@@ -60,6 +61,7 @@ const CROSSWALK_LINKS: Record<
       { framework: "SOC 2 Privacy", clause: "P1.0–P8.0 Notice/Access", dotColor: "#2e936f" },
       { framework: "ISO 42001:2023", clause: "A.7 Data Lineage", dotColor: "#fab60a" },
     ],
+    lpHref: "/lp/gdpr",
   },
   DPDP: {
     sourceControl: "Data Fiduciary Notices (Sec 5), Safeguards (Sec 8(5)) & Rights",
@@ -83,6 +85,7 @@ const CROSSWALK_LINKS: Record<
       { framework: "GDPR", clause: "Art. 32 Sensitive Data", dotColor: "#2e936f" },
       { framework: "India DPDP Act", clause: "Sec 8(5) Safeguards", dotColor: "#f15e1c" },
     ],
+    lpHref: "/lp/hipaa",
   },
 };
 

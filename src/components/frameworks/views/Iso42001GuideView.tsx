@@ -369,6 +369,8 @@ export const Iso42001GuideView: React.FC<{ fw: Framework }> = ({ fw }) => {
         ctaAccentBg="bg-[#b8451a] hover:opacity-90"
         eyebrowColor="text-[#b8451a] dark:text-[#ffec69]"
         extraTruthNote="Accredited ISO 42001 AIMS certification requires external examination by an accredited registrar."
+        lpHref="/lp/iso-42001"
+        lpLabel="Interactive ISO 42001 LP"
       />
     </div>
   );

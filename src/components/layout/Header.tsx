@@ -353,12 +353,21 @@ export const Header: React.FC = () => {
                         <h4 className="font-bold text-navy-900 dark:text-white text-sm">Documented Framework Support</h4>
                         <p className="text-xs text-slate-500 dark:text-slate-400">Map once and align across core compliance baselines</p>
                       </div>
-                      <Link
-                        href="/frameworks"
-                        className="text-xs font-semibold text-[#2E936F] dark:text-teal hover:underline flex items-center gap-1 group shrink-0 ml-3"
-                      >
-                        All Frameworks <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
-                      </Link>
+                      <div className="flex items-center gap-3 shrink-0 ml-3">
+                        <Link
+                          href="/compliance"
+                          className="text-xs font-semibold text-[#F15E1C] hover:underline flex items-center gap-1 group"
+                        >
+                          Compliance Hub <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
+                        </Link>
+                        <span className="text-slate-300 dark:text-navy-700" aria-hidden="true">|</span>
+                        <Link
+                          href="/frameworks"
+                          className="text-xs font-semibold text-[#2E936F] dark:text-teal hover:underline flex items-center gap-1 group"
+                        >
+                          All Frameworks <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
+                        </Link>
+                      </div>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                       <Link
@@ -732,6 +741,14 @@ export const Header: React.FC = () => {
               </button>
               {mobileExpandedSection === "frameworks" && (
                 <div className="space-y-2 my-2 pl-2">
+                  <Link
+                    href="/compliance"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-between p-3 rounded-xl border border-orange-500/30 bg-orange-500/5 text-xs font-bold text-[#F15E1C] mb-2"
+                  >
+                    <span>Compliance Hub &amp; Landing Pages</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
                   <div className="grid grid-cols-1 gap-2.5">
                     {FRAMEWORKS.map((fw, idx) => (
                       <Link

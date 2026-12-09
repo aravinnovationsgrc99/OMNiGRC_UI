@@ -336,6 +336,8 @@ export const HipaaGuideView: React.FC<{ fw: Framework }> = ({ fw }) => {
         ctaAccentBg="bg-[#006c4d] hover:opacity-90"
         eyebrowColor="text-[#006c4d] dark:text-[#ffec69]"
         extraTruthNote="HHS does not certify private HIPAA compliance software. OMNiGRC organizes §164.308–314 risk analysis and BAA workflows without replacing legal counsel or native EHR systems."
+        lpHref="/lp/hipaa"
+        lpLabel="Interactive HIPAA LP"
       />
     </div>
   );

@@ -29,6 +29,7 @@ const solutions = [
 ];
 
 const resources = [
+  { name: "Compliance Hub", href: "/compliance" },
   { name: "How It Works", href: "/how-it-works" },
   { name: "Resource Hub", href: "/resources" },
   { name: "Trust Vault", href: "/trust" },

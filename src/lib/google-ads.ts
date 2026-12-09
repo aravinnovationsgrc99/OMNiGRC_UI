@@ -35,11 +35,20 @@ export function resolveConfiguredConversionLabel(sourcePage: string): string | n
   if (sourcePage.startsWith("/lp/iso-27001")) {
     return sanitizeLabel(process.env.NEXT_PUBLIC_GOOGLE_ADS_ISO_CONVERSION_LABEL) || globalLabel;
   }
+  if (sourcePage.startsWith("/lp/iso-42001")) {
+    return sanitizeLabel(process.env.NEXT_PUBLIC_GOOGLE_ADS_ISO42001_CONVERSION_LABEL) || globalLabel;
+  }
   if (sourcePage.startsWith("/lp/dpdp-compliance")) {
     return sanitizeLabel(process.env.NEXT_PUBLIC_GOOGLE_ADS_DPDP_CONVERSION_LABEL) || globalLabel;
   }
   if (sourcePage.startsWith("/lp/soc-2")) {
     return sanitizeLabel(process.env.NEXT_PUBLIC_GOOGLE_ADS_SOC2_CONVERSION_LABEL) || globalLabel;
+  }
+  if (sourcePage.startsWith("/lp/gdpr")) {
+    return sanitizeLabel(process.env.NEXT_PUBLIC_GOOGLE_ADS_GDPR_CONVERSION_LABEL) || globalLabel;
+  }
+  if (sourcePage.startsWith("/lp/hipaa")) {
+    return sanitizeLabel(process.env.NEXT_PUBLIC_GOOGLE_ADS_HIPAA_CONVERSION_LABEL) || globalLabel;
   }
   return globalLabel;
 }
