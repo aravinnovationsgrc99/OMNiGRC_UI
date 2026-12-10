@@ -2,6 +2,7 @@
 
 import React from "react";
 import { ArrowRight, ShieldCheck } from "lucide-react";
+import { useI18n } from "@/i18n/context";
 
 interface MobileStickyCtaProps {
   formId?: string;
@@ -10,8 +11,10 @@ interface MobileStickyCtaProps {
 
 export const MobileStickyCta: React.FC<MobileStickyCtaProps> = ({
   formId = "lead-form",
-  label = "Book a 20-Min Demo",
+  label,
 }) => {
+  const { t, tPhrase, isRtl } = useI18n();
+  const displayLabel = label ? tPhrase(label) : t("common.bookDemo");
   const handleScroll = () => {
     const el = document.getElementById(formId);
     if (el) {
@@ -38,8 +41,8 @@ export const MobileStickyCta: React.FC<MobileStickyCtaProps> = ({
         onClick={handleScroll}
         className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#b8451a] hover:opacity-90 text-white text-xs font-bold shadow-sm active:scale-95 transition-all"
       >
-        <span>{label}</span>
-        <ArrowRight className="w-3.5 h-3.5" />
+        <span>{displayLabel}</span>
+        <ArrowRight className={`w-3.5 h-3.5 ${isRtl ? "rtl-mirror" : ""}`} />
       </button>
     </div>
   );

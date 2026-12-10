@@ -28,4 +28,3 @@ COMMENT ON COLUMN public.demo_requests.gclid IS 'Google Click Identifier for off
 
 -- 4. Reload PostgREST Schema Cache Immediately
 NOTIFY pgrst, 'reload schema';
-

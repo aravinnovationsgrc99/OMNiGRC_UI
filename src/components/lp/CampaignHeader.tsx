@@ -4,6 +4,8 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ShieldCheck, ArrowRight } from "lucide-react";
+import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
+import { useI18n } from "@/i18n/context";
 
 interface CampaignHeaderProps {
   frameworkName: string;
@@ -18,6 +20,7 @@ export const CampaignHeader: React.FC<CampaignHeaderProps> = ({
   formId = "lead-form",
   containerClassName = "max-w-7xl",
 }) => {
+  const { t, isRtl } = useI18n();
   const handleScrollToForm = () => {
     const formElement = document.getElementById(formId);
     if (formElement) {
@@ -45,7 +48,8 @@ export const CampaignHeader: React.FC<CampaignHeaderProps> = ({
         </Link>
 
         {/* Right Action & Conversion CTA */}
-        <div className="flex items-center gap-2.5 sm:gap-4">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <LanguageSwitcher compact />
           <div className="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f7d7b0]/40 border border-[#fab60a]/50 text-[#006c4d] text-xs font-semibold">
             <ShieldCheck className="w-3.5 h-3.5 text-[#006c4d]" />
             <span>{frameworkName}</span>
@@ -56,10 +60,10 @@ export const CampaignHeader: React.FC<CampaignHeaderProps> = ({
             type="button"
             onClick={handleScrollToForm}
             className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-[#b8451a] hover:opacity-90 text-white font-bold text-xs shadow-xs hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-[#b8451a] focus:ring-offset-2 transition-all cursor-pointer group"
-            aria-label="Scroll to demo booking form"
+            aria-label={t("common.bookWalkthrough")}
           >
-            <span>Book a 20-Min Demo</span>
-            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+            <span>{t("common.bookDemo")}</span>
+            <ArrowRight className={`w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform ${isRtl ? "rtl-mirror" : ""}`} />
           </button>
         </div>
       </div>

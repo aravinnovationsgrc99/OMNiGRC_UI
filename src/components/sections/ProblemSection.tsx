@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FileSpreadsheet,
@@ -17,11 +17,91 @@ import {
   Target,
 } from "lucide-react";
 
+const MOBILE_SWITCH_INTERVAL_MS = 3500;
+
 export const ProblemSection: React.FC = () => {
+  const sectionRef = useRef<HTMLElement | null>(null);
   const [selectedView, setSelectedView] = useState<"fragmented" | "connected">("fragmented");
   const [hoveredView, setHoveredView] = useState<"fragmented" | "connected" | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [isSectionVisible, setIsSectionVisible] = useState(true);
+  const [isPageVisible, setIsPageVisible] = useState(true);
+  const [interactionTick, setInteractionTick] = useState(0);
 
-  const viewState = hoveredView ?? selectedView;
+  // Track mobile breakpoint (< 768px) & reduced-motion preference safely
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const mobileMq = window.matchMedia("(max-width: 767px)");
+    const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const syncMedia = () => {
+      const mobileMatches = mobileMq.matches;
+      setIsMobile(mobileMatches);
+      if (mobileMatches) {
+        setHoveredView(null);
+      }
+      setPrefersReducedMotion(motionMq.matches);
+    };
+
+    syncMedia();
+
+    mobileMq.addEventListener("change", syncMedia);
+    motionMq.addEventListener("change", syncMedia);
+
+    return () => {
+      mobileMq.removeEventListener("change", syncMedia);
+      motionMq.removeEventListener("change", syncMedia);
+    };
+  }, []);
+
+  // Pause auto-switching when tab is hidden
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+
+    const handleVisibility = () => {
+      setIsPageVisible(!document.hidden);
+    };
+
+    handleVisibility();
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => document.removeEventListener("visibilitychange", handleVisibility);
+  }, []);
+
+  // Pause auto-switching when comparison section is scrolled out of view
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) {
+          setIsSectionVisible(entry.isIntersecting);
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Automatically alternate between both states strictly on visible mobile viewports
+  useEffect(() => {
+    if (!isMobile || prefersReducedMotion || !isSectionVisible || !isPageVisible) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      setSelectedView((prev) => (prev === "fragmented" ? "connected" : "fragmented"));
+    }, MOBILE_SWITCH_INTERVAL_MS);
+
+    return () => window.clearInterval(timer);
+  }, [isMobile, prefersReducedMotion, isSectionVisible, isPageVisible, interactionTick]);
+
+  const viewState = isMobile ? selectedView : (hoveredView ?? selectedView);
 
   const fragmentedItems = [
     {
@@ -78,7 +158,11 @@ export const ProblemSection: React.FC = () => {
   ];
 
   return (
-    <section className="relative w-full bg-transparent px-4 sm:px-6 lg:px-8 py-6 sm:py-10 border-b border-slate-200/60 dark:border-navy-700/60 overflow-hidden">
+    <section
+      ref={sectionRef}
+      data-testid="problem-comparison-section"
+      className="relative w-full bg-transparent px-4 sm:px-6 lg:px-8 py-6 sm:py-10 border-b border-slate-200/60 dark:border-navy-700/60 overflow-hidden"
+    >
       {/* Background Glow */}
       <div
         aria-hidden="true"
@@ -105,39 +189,49 @@ export const ProblemSection: React.FC = () => {
             {/* Top Segmented Tab Switcher */}
             <div className="flex justify-center lg:justify-start">
               <div
-                onMouseLeave={() => setHoveredView(null)}
+                onMouseLeave={() => {
+                  if (!isMobile) setHoveredView(null);
+                }}
                 className="w-full max-w-xl p-1.5 rounded-2xl bg-slate-200/80 dark:bg-navy-900 border border-slate-300/80 dark:border-navy-700/80 grid grid-cols-2 gap-1.5 shadow-inner"
               >
                 <button
                   type="button"
+                  aria-pressed={viewState === "fragmented"}
                   onClick={() => {
                     setSelectedView("fragmented");
                     setHoveredView(null);
+                    setInteractionTick((t) => t + 1);
                   }}
-                  onMouseEnter={() => setHoveredView("fragmented")}
-                  className={`flex items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
+                  onMouseEnter={() => {
+                    if (!isMobile) setHoveredView("fragmented");
+                  }}
+                  className={`flex items-center justify-center gap-1.5 min-[380px]:gap-2 px-2 min-[380px]:px-3 sm:px-4 py-2 rounded-xl text-[11px] min-[380px]:text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
                     viewState === "fragmented"
                       ? "bg-white dark:bg-navy-800 text-[#D4521A] shadow-md border border-[#F15E1C]/30 scale-[1.01]"
                       : "text-slate-700 dark:text-slate-300 hover:text-navy-900 dark:hover:text-white hover:bg-slate-300/40 dark:hover:bg-navy-800/50"
                   }`}
                 >
-                  <XCircle className="h-4 w-4 text-[#D4521A] shrink-0" />
+                  <XCircle className="h-3.5 w-3.5 min-[380px]:h-4 min-[380px]:w-4 text-[#D4521A] shrink-0" />
                   <span className="whitespace-normal text-center leading-snug">Fragmented Workstreams</span>
                 </button>
                 <button
                   type="button"
+                  aria-pressed={viewState === "connected"}
                   onClick={() => {
                     setSelectedView("connected");
                     setHoveredView(null);
+                    setInteractionTick((t) => t + 1);
                   }}
-                  onMouseEnter={() => setHoveredView("connected")}
-                  className={`flex items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
+                  onMouseEnter={() => {
+                    if (!isMobile) setHoveredView("connected");
+                  }}
+                  className={`flex items-center justify-center gap-1.5 min-[380px]:gap-2 px-2 min-[380px]:px-3 sm:px-4 py-2 rounded-xl text-[11px] min-[380px]:text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
                     viewState === "connected"
                       ? "bg-[#2E936F] text-white shadow-md shadow-[#2E936F]/30 scale-[1.01]"
                       : "text-slate-700 dark:text-slate-300 hover:text-navy-900 dark:hover:text-white hover:bg-[#2E936F]/10"
                   }`}
                 >
-                  <Target className="h-4 w-4 shrink-0" />
+                  <Target className="h-3.5 w-3.5 min-[380px]:h-4 min-[380px]:w-4 shrink-0" />
                   <span className="whitespace-normal text-center leading-snug">OMNiGRC Operating Layer</span>
                 </button>
               </div>
@@ -149,10 +243,10 @@ export const ProblemSection: React.FC = () => {
                 {viewState === "fragmented" ? (
                   <motion.div
                     key="fragmented-view"
-                    initial={{ opacity: 0, y: 12 }}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -12 }}
-                    transition={{ duration: 0.35 }}
+                    exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -10 }}
+                    transition={{ duration: prefersReducedMotion ? 0 : 0.35, ease: "easeInOut" }}
                     className="rounded-2xl sm:rounded-3xl border border-amber-200/80 dark:border-rose-900/40 bg-[#FFFDFB] dark:bg-[#0D1526] p-4 sm:p-6 shadow-xl relative space-y-3 sm:space-y-4"
                   >
                     {/* Header Line inside Card */}
@@ -212,10 +306,10 @@ export const ProblemSection: React.FC = () => {
                 ) : (
                   <motion.div
                     key="connected-view"
-                    initial={{ opacity: 0, y: 12 }}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -12 }}
-                    transition={{ duration: 0.35 }}
+                    exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -10 }}
+                    transition={{ duration: prefersReducedMotion ? 0 : 0.35, ease: "easeInOut" }}
                     className="rounded-2xl sm:rounded-3xl border border-[#2E936F]/40 dark:border-[#2E936F]/60 bg-[#F5FDF9] dark:bg-[#0A1A14] p-4 sm:p-6 shadow-xl relative space-y-3 sm:space-y-4"
                   >
                     {/* Header Line inside Card */}

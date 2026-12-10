@@ -61,11 +61,10 @@ export function BlogListingClient({ initialPosts }: BlogListingClientProps) {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap ${
-                  isActive
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap ${isActive
                     ? "bg-[#F15E1C] text-white shadow-sm"
                     : "bg-white dark:bg-navy-900 text-slate-700 dark:text-slate-300 hover:border-[#F15E1C]/40 border border-slate-300 dark:border-navy-700"
-                }`}
+                  }`}
               >
                 {cat}
               </button>

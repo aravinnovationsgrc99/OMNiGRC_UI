@@ -4,11 +4,14 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, FileText, PlusCircle, ExternalLink, LogOut, Shield, Inbox } from "lucide-react";
+import { LayoutDashboard, FileText, PlusCircle, ExternalLink, LogOut, Inbox } from "lucide-react";
+import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
+import { useI18n } from "@/i18n/context";
 
 export function AdminHeader() {
   const pathname = usePathname();
   const router = useRouter();
+  const { t } = useI18n();
 
   const handleLogout = async () => {
     try {
@@ -69,7 +72,9 @@ export function AdminHeader() {
         </nav>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <LanguageSwitcher compact scope="user" />
+
           <Link
             href="/resources/blog"
             target="_blank"
@@ -81,10 +86,10 @@ export function AdminHeader() {
 
           <button
             onClick={handleLogout}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-red-400 bg-red-950/40 border border-red-900/60 hover:bg-red-900/40 transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-red-400 bg-red-950/40 border border-red-900/60 hover:bg-red-900/40 transition-colors cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Logout</span>
+            <span className="hidden sm:inline">{t("admin.signOutButton")}</span>
           </button>
         </div>
       </div>

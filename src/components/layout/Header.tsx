@@ -22,6 +22,8 @@ import {
 } from "lucide-react";
 import { Sun, Moon } from "lucide-react";
 import { useTheme } from "@/context/ThemeContext";
+import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
+import { useI18n } from "@/i18n/context";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { FRAMEWORKS } from "@/lib/frameworks";
@@ -29,6 +31,7 @@ import { PILLARS } from "@/lib/pillars";
 
 export const Header: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
+  const { t, isRtl } = useI18n();
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -566,14 +569,16 @@ export const Header: React.FC = () => {
           </nav>
 
           {/* Right Action CTAs */}
-          <div className="hidden lg:flex items-center gap-3 shrink-0">
+          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+            <LanguageSwitcher compact />
+
             {/* Theme Toggle Button */}
             <button
               suppressHydrationWarning
               onClick={toggleTheme}
               className="p-2 rounded-xl border border-slate-200 dark:border-navy-700/60 bg-slate-100 dark:bg-navy-900/80 text-[#D4521A] dark:text-amber hover:text-[#2E936F] dark:hover:text-white hover:border-[#2E936F]/40 dark:hover:border-teal/40 transition-all focus:outline-none focus:ring-2 focus:ring-[#2E936F] dark:focus:ring-teal"
-              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-              title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+              aria-label={t("common.themeToggleLabel")}
+              title={t("common.themeToggleLabel")}
             >
               {theme === "dark" ? (
                 <Sun className="h-4 w-4 text-amber" />
@@ -582,32 +587,38 @@ export const Header: React.FC = () => {
               )}
             </button>
             <div aria-live="polite" className="sr-only">
-              Current theme is {theme}
+              {theme === "dark" ? t("common.darkMode") : t("common.lightMode")}
             </div>
 
             <Link href="/demo">
-              <Button variant="primary" size="sm" rightIcon={<ArrowRight className="h-3.5 w-3.5" />}>
-                Request Demo
+              <Button
+                variant="primary"
+                size="sm"
+                rightIcon={<ArrowRight className={`h-3.5 w-3.5 ${isRtl ? "rtl-mirror" : ""}`} />}
+              >
+                {t("common.requestDemo")}
               </Button>
             </Link>
           </div>
 
-          {/* Mobile Demo CTA & Hamburger Button */}
-          <div className="flex items-center gap-2 lg:hidden">
+          {/* Mobile Language Switcher, Demo CTA & Hamburger Button */}
+          <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden">
+            <LanguageSwitcher compact />
+
             {/* Mobile Book a Demo CTA */}
             <Link
               href="/demo"
-              className="inline-flex items-center justify-center gap-1.5 h-[28px] px-3 rounded-full bg-gradient-to-r from-[#F15E1C] to-[#D4521A] hover:from-[#e04f0d] hover:to-[#be420f] text-white font-bold text-[11px] leading-none shadow-sm hover:shadow transition-all active:scale-[0.98] shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 h-[28px] px-2.5 sm:px-3 rounded-full bg-gradient-to-r from-[#F15E1C] to-[#D4521A] hover:from-[#e04f0d] hover:to-[#be420f] text-white font-bold text-[11px] leading-none shadow-sm hover:shadow transition-all active:scale-[0.98] shrink-0"
             >
-              <span>Book a Demo</span>
-              <ArrowRight className="h-3 w-3 stroke-[2.5] shrink-0" />
+              <span>{t("common.bookDemo")}</span>
+              <ArrowRight className={`h-3 w-3 stroke-[2.5] shrink-0 ${isRtl ? "rtl-mirror" : ""}`} />
             </Link>
 
             <button
               suppressHydrationWarning
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="min-w-[44px] min-h-[44px] flex items-center justify-center p-2.5 rounded-xl border border-slate-200/60 dark:border-navy-700/40 text-navy-900 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800 hover:text-teal focus:outline-none focus:ring-2 focus:ring-[#2E936F]"
-              aria-label="Toggle Navigation Menu"
+              aria-label={t("nav.openMenu")}
             >
               {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>

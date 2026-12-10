@@ -7,12 +7,23 @@ import {
   parseAttributionCookie,
   mergeAttribution,
   serializeAttributionCookie,
-  getAttributionCookieOptions
+  getAttributionCookieOptions,
 } from "@/lib/attribution";
+import {
+  LOCALE_COOKIE_NAME,
+  LOCALE_HEADER_NAME,
+  ORG_LOCALE_COOKIE_NAME,
+  PATHNAME_HEADER_NAME,
+  USER_LOCALE_COOKIE_NAME,
+  extractLocaleFromPathname,
+  isValidLocale,
+  resolveLocalePreference,
+} from "@/i18n/config";
 
 export function middleware(request: NextRequest) {
   const host = request.headers.get("host") || "";
-  const { pathname } = request.nextUrl;
+  const rawPathname = request.nextUrl.pathname;
+  const { locale: pathLocale, strippedPathname } = extractLocaleFromPathname(rawPathname);
 
   // Detect admin domain via environment variable or hostname pattern
   const isAdminDomain =
@@ -20,80 +31,116 @@ export function middleware(request: NextRequest) {
     host.startsWith("admin.") ||
     host.includes("admin.omnigrc.co");
 
+  const resolvedLocale = resolveLocalePreference({
+    urlLocale: pathLocale,
+    userLocale: request.cookies.get(USER_LOCALE_COOKIE_NAME)?.value,
+    orgLocale: request.cookies.get(ORG_LOCALE_COOKIE_NAME)?.value,
+    cookieLocale: request.cookies.get(LOCALE_COOKIE_NAME)?.value,
+    acceptLanguage: request.headers.get("accept-language"),
+  });
+
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set(LOCALE_HEADER_NAME, resolvedLocale);
+  requestHeaders.set(PATHNAME_HEADER_NAME, strippedPathname);
+
   // =========================================================================
   // 1. DEDICATED ADMIN SUBDOMAIN (admin.omnigrc.co)
   // =========================================================================
   if (isAdminDomain) {
-    // Allow static assets, Next internal files, icons, and API routes
     if (
-      pathname.startsWith("/_next") ||
-      pathname.startsWith("/api") ||
-      pathname.includes(".") ||
-      pathname === "/icon.svg" ||
-      pathname === "/favicon.ico"
+      rawPathname.startsWith("/_next") ||
+      rawPathname.startsWith("/api") ||
+      rawPathname.includes(".") ||
+      rawPathname === "/icon.svg" ||
+      rawPathname === "/favicon.ico"
     ) {
       return NextResponse.next();
     }
 
-    // Root of admin domain redirects to /admin/login
-    if (pathname === "/") {
+    if (rawPathname === "/") {
       return NextResponse.redirect(new URL("/admin/login", request.url));
     }
 
-    // Isolate admin surface: restrict non-admin paths on admin.omnigrc.co
-    if (!pathname.startsWith("/admin")) {
+    if (!rawPathname.startsWith("/admin")) {
       return NextResponse.redirect(new URL("/admin/login", request.url));
     }
 
-    return NextResponse.next();
+    return NextResponse.next({ request: { headers: requestHeaders } });
   }
 
   // =========================================================================
   // 2. PUBLIC MARKETING DOMAIN (omnigrc.co)
   // =========================================================================
-  // Hide /admin routes from public marketing site
-  if (pathname.startsWith("/admin")) {
+  if (strippedPathname.startsWith("/admin")) {
     const adminTarget = process.env.NEXT_PUBLIC_ADMIN_URL || "https://admin.omnigrc.co";
     return NextResponse.redirect(`${adminTarget}/admin/login`, 307);
   }
 
-  // Bypass attribution redirect logic for internal assets, APIs, and static resources
+  // Bypass localization/attribution logic for APIs, Next internals, and static files
   if (
-    pathname.startsWith("/api") ||
-    pathname.startsWith("/_next") ||
-    pathname.includes(".") ||
-    pathname === "/favicon.ico" ||
-    pathname === "/icon.svg"
+    rawPathname.startsWith("/api") ||
+    rawPathname.startsWith("/_next") ||
+    rawPathname.includes(".") ||
+    rawPathname === "/favicon.ico" ||
+    rawPathname === "/icon.svg"
   ) {
     return NextResponse.next();
   }
 
-  // Check for campaign parameters (utm_source, utm_medium, utm_campaign, utm_term, utm_content, gclid)
+  // Allow optional ?lang=<code> override query param cleanly
+  const langQuery = request.nextUrl.searchParams.get("lang");
+  const effectiveLocale = isValidLocale(langQuery) ? langQuery : resolvedLocale;
+  requestHeaders.set(LOCALE_HEADER_NAME, effectiveLocale);
+
+  // Build internal rewrite URL when URL carried /<locale> prefix (preserving query params & existing route tree)
+  const makeForwardResponse = () => {
+    if (pathLocale) {
+      const rewriteUrl = request.nextUrl.clone();
+      rewriteUrl.pathname = strippedPathname;
+      const res = NextResponse.rewrite(rewriteUrl, { request: { headers: requestHeaders } });
+      res.cookies.set(LOCALE_COOKIE_NAME, pathLocale, {
+        path: "/",
+        maxAge: 60 * 60 * 24 * 365,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+      });
+      return res;
+    }
+    const res = NextResponse.next({ request: { headers: requestHeaders } });
+    if (isValidLocale(langQuery)) {
+      res.cookies.set(LOCALE_COOKIE_NAME, langQuery, {
+        path: "/",
+        maxAge: 60 * 60 * 24 * 365,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+      });
+    }
+    return res;
+  };
+
+  // Campaign UTM / GCLID attribution preservation & direct campaign destinations
   const incomingParams = extractCampaignParams(request.nextUrl.searchParams);
   const isCampaignVisit = hasCampaignParams(incomingParams);
 
   if (isCampaignVisit) {
     const rawCookie = request.cookies.get(ATTRIBUTION_COOKIE_NAME)?.value;
     const existingAttribution = parseAttributionCookie(rawCookie);
-    const updatedAttribution = mergeAttribution(existingAttribution, incomingParams, pathname);
+    const updatedAttribution = mergeAttribution(existingAttribution, incomingParams, strippedPathname);
     const serializedCookie = serializeAttributionCookie(updatedAttribution);
     const cookieOpts = getAttributionCookieOptions();
 
-    // Prevent redirect loops & preserve dedicated conversion destinations:
-    // When arriving at /demo, /become-a-partner, or /lp/*, DO NOT redirect away.
-    // Attach the updated attribution cookie to the response and proceed to render the intended destination.
     const isDirectCampaignDestination =
-      pathname === "/demo" ||
-      pathname.startsWith("/demo/") ||
-      pathname === "/become-a-partner" ||
-      pathname.startsWith("/become-a-partner/") ||
-      pathname === "/compliance" ||
-      pathname.startsWith("/compliance/") ||
-      pathname.startsWith("/lp/") ||
-      pathname === "/lp";
+      strippedPathname === "/demo" ||
+      strippedPathname.startsWith("/demo/") ||
+      strippedPathname === "/become-a-partner" ||
+      strippedPathname.startsWith("/become-a-partner/") ||
+      strippedPathname === "/compliance" ||
+      strippedPathname.startsWith("/compliance/") ||
+      strippedPathname.startsWith("/lp/") ||
+      strippedPathname === "/lp";
 
     if (isDirectCampaignDestination) {
-      const response = NextResponse.next();
+      const response = makeForwardResponse();
       response.cookies.set({
         name: cookieOpts.name,
         value: serializedCookie,
@@ -101,15 +148,16 @@ export function middleware(request: NextRequest) {
         path: cookieOpts.path,
         sameSite: cookieOpts.sameSite,
         secure: cookieOpts.secure,
-        httpOnly: cookieOpts.httpOnly
+        httpOnly: cookieOpts.httpOnly,
       });
       return response;
     }
 
-    // When arriving at any non-dedicated page (e.g. /, /about-us, /solutions/*) with campaign parameters:
-    // Capture attribution in cookie and redirect to /demo
-    const redirectUrl = new URL("/demo", request.url);
-    redirectUrl.search = request.nextUrl.search; // Preserve query parameters for client tag visibility
+    const redirectUrl = new URL(
+      pathLocale ? `/${pathLocale}/demo` : "/demo",
+      request.url
+    );
+    redirectUrl.search = request.nextUrl.search;
 
     const response = NextResponse.redirect(redirectUrl, 307);
     response.cookies.set({
@@ -119,17 +167,16 @@ export function middleware(request: NextRequest) {
       path: cookieOpts.path,
       sameSite: cookieOpts.sameSite,
       secure: cookieOpts.secure,
-      httpOnly: cookieOpts.httpOnly
+      httpOnly: cookieOpts.httpOnly,
     });
     return response;
   }
 
-  // Visitors without campaign parameters browse normally without redirect or cookie changes
-  return NextResponse.next();
+  return makeForwardResponse();
 }
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"
-  ]
+    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+  ],
 };
