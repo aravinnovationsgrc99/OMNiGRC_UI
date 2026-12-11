@@ -22,19 +22,18 @@ import {
 import { IsoLeadForm } from "@/components/lp/iso27001/IsoLeadForm";
 import { IsoFaq } from "@/components/lp/iso27001/IsoFaq";
 import { MobileStickyCta } from "@/components/lp/MobileStickyCta";
+import { resolveServerLocale } from "@/i18n/server";
+import { buildLocalizedMetadata } from "@/i18n/seo";
 
-export const metadata: Metadata = {
-  title: "Run ISO 27001 Without Spreadsheets | OMNiGRC",
-  description:
-    "Organize ISO 27001 compliance, risk management, Statement of Applicability (SoA), and supporting evidence in one unified platform.",
-  alternates: {
-    canonical: "https://www.omnigrc.co/lp/iso-27001",
-  },
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale } = await resolveServerLocale();
+  return buildLocalizedMetadata({
+    locale,
+    pathname: "/lp/iso-27001",
+    routeKey: "lpIso27001",
+    noIndex: true,
+  });
+}
 
 const NEXT_STEPS = [
   {

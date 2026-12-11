@@ -1,6 +1,8 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { resolveServerLocale } from "@/i18n/server";
+import { buildLocalizedMetadata } from "@/i18n/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FRAMEWORKS } from "@/lib/frameworks";
@@ -18,17 +20,14 @@ import {
   Search
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Resources & GRC Knowledge Hub | OMNiGRC",
-  description: "Access canonical framework guides, operational workflow walkthroughs, and practical GRC implementation guidance.",
-  openGraph: {
-    title: "Resources & GRC Knowledge Hub | OMNiGRC",
-    description: "Substantive educational guides for security, data privacy, and AI compliance frameworks.",
-    url: "https://omnigrc.co/resources",
-    siteName: "OMNiGRC",
-    type: "website",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale } = await resolveServerLocale();
+  return buildLocalizedMetadata({
+    locale,
+    pathname: "/resources",
+    routeKey: "resources",
+  });
+}
 
 const whitepapers = [
   {

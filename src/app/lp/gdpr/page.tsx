@@ -20,27 +20,18 @@ import {
 } from "@/components/lp/gdpr/GdprVisualDiagrams";
 import { GdprFaq } from "@/components/lp/gdpr/GdprFaq";
 import { MobileStickyCta } from "@/components/lp/MobileStickyCta";
+import { resolveServerLocale } from "@/i18n/server";
+import { buildLocalizedMetadata } from "@/i18n/seo";
 
-export const metadata: Metadata = {
-  title: "EU & UK GDPR Compliance & RoPA Governance Software",
-  description:
-    "Manage GDPR Article 30 Records of Processing Activities (RoPA), Article 28 processor DPAs, Article 35 DPIAs, and Article 32 safeguards in one unified workspace.",
-  alternates: {
-    canonical: "https://www.omnigrc.co/lp/gdpr",
-  },
-  openGraph: {
-    title: "EU & UK GDPR Compliance & RoPA Governance | OMNiGRC",
-    description:
-      "Connect Controller and Processor RoPA inventories, transfer assessments, and technical safeguards across GDPR, DPDP, and ISO 27001.",
-    url: "https://www.omnigrc.co/lp/gdpr",
-    siteName: "OMNiGRC",
-    type: "website",
-  },
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale } = await resolveServerLocale();
+  return buildLocalizedMetadata({
+    locale,
+    pathname: "/lp/gdpr",
+    routeKey: "lpGdpr",
+    noIndex: true,
+  });
+}
 
 const NEXT_STEPS = [
   {

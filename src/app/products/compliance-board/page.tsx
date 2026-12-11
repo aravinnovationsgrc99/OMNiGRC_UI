@@ -2,6 +2,8 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/layout/Header";
+import { getServerI18n } from "@/i18n/server";
+import { buildLocalizedMetadata } from "@/i18n/seo";
 import { Footer } from "@/components/layout/Footer";
 import { ComplianceBoardInteractive } from "@/components/workflows/ComplianceBoardInteractive";
 import {
@@ -32,10 +34,17 @@ import {
   FileText
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Compliance Board | OMNiGRC Connected Workflows",
-  description: "Replace Pre-Audit Panic with a Continuous Compliance Board. Eliminate pre-audit panic with a predictable 30/60/90-day operational cadence.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale, tPhrase } = await getServerI18n();
+  return buildLocalizedMetadata({
+    locale,
+    pathname: "/products/compliance-board",
+    titleOverride: tPhrase("Compliance Board"),
+    descriptionOverride: tPhrase(
+      "Replace Pre-Audit Panic with a Continuous Compliance Board. Eliminate pre-audit panic with a predictable 30/60/90-day operational cadence."
+    ),
+  });
+}
 
 export default function ComplianceBoardPage() {
   return (

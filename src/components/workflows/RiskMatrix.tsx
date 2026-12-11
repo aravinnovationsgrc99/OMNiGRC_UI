@@ -1,8 +1,10 @@
 "use client";
 import React, { useState } from "react";
 import { ShieldAlert, Activity, CheckCircle, Target, ArrowRight, RefreshCw, CheckCircle2 } from "lucide-react";
+import { useI18n } from "@/i18n/context";
 
 export function RiskMatrix() {
+  const { localeConfig } = useI18n();
   const [selectedRisk, setSelectedRisk] = useState("RSK-042");
   const [isRecalibrating, setIsRecalibrating] = useState(false);
   const [recalibratedAt, setRecalibratedAt] = useState<string | null>(null);
@@ -11,7 +13,7 @@ export function RiskMatrix() {
     setIsRecalibrating(true);
     setTimeout(() => {
       setIsRecalibrating(false);
-      setRecalibratedAt(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+      setRecalibratedAt(new Date().toLocaleTimeString(localeConfig.bcp47, { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
     }, 1000);
   };
 

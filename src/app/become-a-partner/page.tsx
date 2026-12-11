@@ -1,28 +1,19 @@
 import React from "react";
 import type { Metadata } from "next";
+import { resolveServerLocale } from "@/i18n/server";
+import { buildLocalizedMetadata } from "@/i18n/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PartnerPageClient } from "@/components/partner/PartnerPageClient";
 
-export const metadata: Metadata = {
-  title: "Become an OMNiGRC Partner | Build Together, Grow Together",
-  description:
-    "Partner with OMNiGRC to deliver connected governance, risk and compliance solutions. Explore partnership opportunities and start a conversation with our team.",
-  openGraph: {
-    title: "Become an OMNiGRC Partner | Build Together, Grow Together",
-    description:
-      "Partner with OMNiGRC to deliver connected governance, risk and compliance solutions. Explore partnership opportunities and start a conversation with our team.",
-    url: "https://omnigrc.co/become-a-partner",
-    siteName: "OMNiGRC",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Become an OMNiGRC Partner | Build Together, Grow Together",
-    description:
-      "Partner with OMNiGRC to deliver connected governance, risk and compliance solutions. Explore partnership opportunities and start a conversation with our team.",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale } = await resolveServerLocale();
+  return buildLocalizedMetadata({
+    locale,
+    pathname: "/become-a-partner",
+    routeKey: "partner",
+  });
+}
 
 export default function BecomeAPartnerPage() {
   return (

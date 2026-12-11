@@ -82,7 +82,7 @@ export const LanguageProvider: React.FC<{
   });
   const [isSwitching, setIsSwitching] = useState(false);
 
-  // Sync HTML attributes & cache when URL or server locale updates
+  // Sync HTML attributes & cache when route pathname changes (e.g. direct URL load or Back/Forward)
   useEffect(() => {
     const { locale: urlLocale } = extractLocaleFromPathname(pathname);
     const active = urlLocale && isValidLocale(urlLocale) ? urlLocale : locale;
@@ -91,8 +91,14 @@ export const LanguageProvider: React.FC<{
     document.documentElement.dir = cfg.dir;
     if (active !== locale) {
       setLocaleState(active);
+      if (active === DEFAULT_LOCALE) {
+        setPhrasebook({});
+      } else {
+        void fetchPhrasebook(active).then(setPhrasebook);
+      }
     }
-  }, [pathname, locale]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
 
   // Restore saved localStorage preference when unprefixed default was loaded anonymously
   useEffect(() => {

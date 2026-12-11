@@ -2,6 +2,8 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/layout/Header";
+import { getServerI18n } from "@/i18n/server";
+import { buildLocalizedMetadata } from "@/i18n/seo";
 import { Footer } from "@/components/layout/Footer";
 import {
   FolderLock,
@@ -21,10 +23,17 @@ import {
   Link as LinkIcon
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Evidence Governance | OMNiGRC Connected Workflows",
-  description: "Connect external proof without binary lock-in. Maintain an auditable, structured index of production proof and cloud telemetry.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale, tPhrase } = await getServerI18n();
+  return buildLocalizedMetadata({
+    locale,
+    pathname: "/products/evidence",
+    titleOverride: tPhrase("Evidence Governance"),
+    descriptionOverride: tPhrase(
+      "Connect external proof without binary lock-in. Maintain an auditable, structured index of production proof and cloud telemetry."
+    ),
+  });
+}
 
 export default function EvidencePage() {
   return (

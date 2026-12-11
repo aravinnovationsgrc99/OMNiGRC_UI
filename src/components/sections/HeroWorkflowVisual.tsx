@@ -13,6 +13,7 @@ import {
   Play,
   Pause,
 } from "lucide-react";
+import { useI18n } from "@/i18n/context";
 
 interface StepData {
   id: number;
@@ -79,6 +80,7 @@ const STEPS: StepData[] = [
 ];
 
 export const HeroWorkflowVisual: React.FC = () => {
+  const { tPhrase } = useI18n();
   const [activeStep, setActiveStep] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
 
@@ -120,7 +122,7 @@ export const HeroWorkflowVisual: React.FC = () => {
               className="sm:hidden text-xs font-mono text-slate-700 dark:text-slate-300 hover:text-navy-900 dark:hover:text-white flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-navy-800 border border-slate-200 dark:border-navy-700 font-semibold"
             >
               {isPlaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
-              <span>{isPlaying ? "Pause" : "Play"}</span>
+              <span>{tPhrase(isPlaying ? "Pause" : "Play")}</span>
             </button>
           </div>
 
@@ -144,7 +146,7 @@ export const HeroWorkflowVisual: React.FC = () => {
                   }`}
                 >
                   <span className="font-mono text-[10px] sm:text-xs opacity-75 shrink-0">{s.stepNumber}.</span>
-                  <span className="whitespace-nowrap leading-none">{buttonText}</span>
+                  <span className="whitespace-nowrap leading-none">{tPhrase(buttonText)}</span>
                 </button>
               );
             })}
@@ -167,10 +169,10 @@ export const HeroWorkflowVisual: React.FC = () => {
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
                   {/* LEFT SIDE: STEP DETAILS & METRIC (5 COLS) */}
-                  <div className="lg:col-span-5 flex flex-col justify-between space-y-4 text-left">
+                  <div className="lg:col-span-5 flex flex-col justify-between space-y-4 text-start">
                     <div className="space-y-2">
                       <div className="min-h-[2.75rem] sm:min-h-[4rem] flex items-center justify-center sm:justify-start">
-                        <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-navy-900 dark:text-white tracking-tight leading-tight text-center sm:text-left">
+                        <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-navy-900 dark:text-white tracking-tight leading-tight text-center sm:text-start">
                           {s.title}
                         </h2>
                       </div>
@@ -266,7 +268,7 @@ export const HeroWorkflowVisual: React.FC = () => {
             className="hidden sm:flex items-center gap-1.5 text-slate-700 dark:text-slate-300 hover:text-navy-900 dark:hover:text-white transition-colors font-bold"
           >
             {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-            <span>{isPlaying ? "Pause Auto-Cycle" : "Play Auto-Cycle"}</span>
+            <span>{tPhrase(isPlaying ? "Pause Auto-Cycle" : "Play Auto-Cycle")}</span>
           </button>
         </div>
 

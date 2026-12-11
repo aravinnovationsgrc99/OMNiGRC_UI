@@ -3,10 +3,13 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { Lock, User, Key, ArrowRight, ShieldCheck, AlertCircle } from "lucide-react";
+import { Lock, User, ArrowRight, ShieldCheck, AlertCircle } from "lucide-react";
+import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
+import { useI18n } from "@/i18n/context";
 
 export default function AdminLoginPage() {
   const router = useRouter();
+  const { t, tPhrase, isRtl } = useI18n();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -15,7 +18,7 @@ export default function AdminLoginPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!username.trim() || !password.trim()) {
-      setError("Please enter both username and password.");
+      setError(t("admin.invalidCredentials"));
       return;
     }
 
@@ -32,13 +35,14 @@ export default function AdminLoginPage() {
       const data = await res.json();
 
       if (!res.ok || !data.success) {
-        throw new Error(data.error || "Authentication failed. Check your credentials.");
+        throw new Error(data.error || t("admin.invalidCredentials"));
       }
 
       router.push("/admin");
       router.refresh();
-    } catch (err: any) {
-      setError(err.message || "An unexpected login error occurred.");
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : t("common.unexpectedError");
+      setError(msg);
     } finally {
       setLoading(false);
     }
@@ -46,6 +50,9 @@ export default function AdminLoginPage() {
 
   return (
     <div className="min-h-screen bg-[#0A111F] text-white flex items-center justify-center p-4 selection:bg-[#F15E1C]/30 relative overflow-hidden bg-grid-mesh-adaptive">
+      <div className="absolute top-4 end-4 z-20">
+        <LanguageSwitcher compact scope="user" />
+      </div>
       {/* Background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#F15E1C]/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -61,9 +68,9 @@ export default function AdminLoginPage() {
               className="h-9 w-auto object-contain"
             />
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-white">OMNiGRC Blog Publishing Admin</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-white">{t("admin.portalTitle")}</h1>
           <p className="text-xs text-slate-400 mt-1 font-medium">
-            Secure lightweight administrative access for editorial management
+            {t("admin.loginSubtitle")}
           </p>
         </div>
 
@@ -79,34 +86,34 @@ export default function AdminLoginPage() {
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label className="block text-xs font-mono font-bold text-slate-300 uppercase tracking-wider mb-2">
-                Admin Username
+                {t("admin.emailLabel")}
               </label>
               <div className="relative">
-                <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                <User className="absolute start-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="text"
                   required
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="Enter admin username"
-                  className="w-full pl-10 pr-4 py-2.5 text-xs font-medium rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 focus:outline-none focus:border-[#F15E1C] transition-colors"
+                  placeholder={tPhrase("Enter admin username")}
+                  className="w-full ps-10 pe-4 py-2.5 text-xs font-medium rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 focus:outline-none focus:border-[#F15E1C] transition-colors"
                 />
               </div>
             </div>
 
             <div>
               <label className="block text-xs font-mono font-bold text-slate-300 uppercase tracking-wider mb-2">
-                Password
+                {t("admin.passwordLabel")}
               </label>
               <div className="relative">
-                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                <Lock className="absolute start-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="w-full pl-10 pr-4 py-2.5 text-xs font-medium rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 focus:outline-none focus:border-[#F15E1C] transition-colors"
+                  className="w-full ps-10 pe-4 py-2.5 text-xs font-medium rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 focus:outline-none focus:border-[#F15E1C] transition-colors"
                 />
               </div>
             </div>
@@ -114,14 +121,14 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 px-4 rounded-xl font-bold text-xs text-white bg-[#F15E1C] hover:bg-[#ce4700] disabled:opacity-50 transition-all shadow-md flex items-center justify-center gap-2 mt-2"
+              className="w-full py-3 px-4 rounded-xl font-bold text-xs text-white bg-[#F15E1C] hover:bg-[#ce4700] disabled:opacity-50 transition-all shadow-md flex items-center justify-center gap-2 mt-2 cursor-pointer"
             >
               {loading ? (
-                <span>Authenticating Admin Session...</span>
+                <span>{t("admin.signingIn")}</span>
               ) : (
                 <>
-                  <span>Sign In to Admin Dashboard</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span>{t("admin.signInButton")}</span>
+                  <ArrowRight className={`w-4 h-4 ${isRtl ? "rtl-mirror" : ""}`} />
                 </>
               )}
             </button>

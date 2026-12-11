@@ -100,7 +100,9 @@ export const Iso27001GuideView: React.FC<{ fw: Framework }> = ({ fw }) => {
           <div className="lg:col-span-6 space-y-4">
             <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[#b8451a] dark:text-[#f7d7b0]">
               <Shield className="w-3.5 h-3.5 text-[#f15e1c]" aria-hidden="true" />
-              <span>{fw.region} • Security Architecture Blueprint</span>
+              <span>{fw.region}</span>
+              <span aria-hidden="true">•</span>
+              <span>Security Architecture Blueprint</span>
             </div>
 
             <h1
@@ -154,7 +156,8 @@ export const Iso27001GuideView: React.FC<{ fw: Framework }> = ({ fw }) => {
                 <span className="text-[#b8451a] dark:text-[#f7d7b0]">SoA Architecture</span>
               </div>
               <svg
-                viewBox="0 0 500 240"
+                style={{ direction: "ltr" }}
+                viewBox="0 0 500 248"
                 role="img"
                 aria-label="Architectural proportional block diagram of ISO 27001 Annex A showing A.5 Organizational 37, A.6 People 8, A.7 Physical 14, and A.8 Technological 34 linked to Statement of Applicability"
                 className="w-full h-auto"
@@ -163,41 +166,49 @@ export const Iso27001GuideView: React.FC<{ fw: Framework }> = ({ fw }) => {
 
                 <rect x="8" y="10" width="192" height="128" rx="8" fill="#ffffff" stroke="#f15e1c" strokeWidth="2" />
                 <rect x="8" y="10" width="192" height="28" rx="8" fill="#f7d7b0" />
-                <text x="20" y="29" fill="#1c1917" fontSize="11" fontWeight="800" fontFamily="monospace">A.5 ORGANIZATIONAL</text>
-                <text x="20" y="68" fill="#1c1917" fontSize="28" fontWeight="900">37</text>
-                <text x="58" y="68" fill="#57534e" fontSize="11" fontWeight="600">controls</text>
-                <text x="20" y="96" fill="#57534e" fontSize="10.5">Policies, roles, supplier</text>
-                <text x="20" y="112" fill="#57534e" fontSize="10.5">governance &amp; asset registers</text>
+                <text x="18" y="29" fill="#1c1917" fontSize="10" fontWeight="800" fontFamily="monospace">A.5 ORGANIZATIONAL</text>
+                <text x="18" y="68" fill="#1c1917" fontSize="28" fontWeight="900">37</text>
+                <text x="56" y="68" fill="#57534e" fontSize="10.5" fontWeight="600">controls</text>
+                <foreignObject x="18" y="80" width="174" height="52">
+                  <div className="text-[10px] leading-tight text-stone-600 font-medium">
+                    Policies, roles, supplier governance &amp; asset registers
+                  </div>
+                </foreignObject>
 
                 <rect x="208" y="10" width="96" height="58" rx="8" fill="#ffffff" stroke="#f15e1c" strokeWidth="1.75" />
-                <text x="218" y="30" fill="#b8451a" fontSize="10" fontWeight="800" fontFamily="monospace">A.6 PEOPLE</text>
-                <text x="218" y="54" fill="#1c1917" fontSize="18" fontWeight="900">8</text>
-                <text x="234" y="53" fill="#57534e" fontSize="10">training</text>
+                <text x="216" y="30" fill="#b8451a" fontSize="9.5" fontWeight="800" fontFamily="monospace">A.6 PEOPLE</text>
+                <text x="216" y="54" fill="#1c1917" fontSize="18" fontWeight="900">8</text>
+                <text x="232" y="53" fill="#57534e" fontSize="9.5">training</text>
 
                 <rect x="208" y="76" width="96" height="62" rx="8" fill="#f7d7b0" fillOpacity="0.25" stroke="#f15e1c" strokeWidth="1.75" />
-                <text x="218" y="96" fill="#b8451a" fontSize="10" fontWeight="800" fontFamily="monospace">A.7 PHYSICAL</text>
-                <text x="218" y="122" fill="#1c1917" fontSize="18" fontWeight="900">14</text>
-                <text x="244" y="121" fill="#57534e" fontSize="10">facility</text>
+                <text x="216" y="96" fill="#b8451a" fontSize="9.5" fontWeight="800" fontFamily="monospace">A.7 PHYSICAL</text>
+                <text x="216" y="122" fill="#1c1917" fontSize="18" fontWeight="900">14</text>
+                <text x="242" y="121" fill="#57534e" fontSize="9.5">facility</text>
 
                 <rect x="312" y="10" width="180" height="128" rx="8" fill="#f7d7b0" fillOpacity="0.45" stroke="#f15e1c" strokeWidth="2" />
                 <rect x="312" y="10" width="180" height="28" rx="8" fill="#f15e1c" />
-                <text x="324" y="29" fill="#1c1917" fontSize="11" fontWeight="900" fontFamily="monospace">A.8 TECHNOLOGICAL</text>
-                <text x="324" y="68" fill="#1c1917" fontSize="28" fontWeight="900">34</text>
-                <text x="364" y="68" fill="#44403c" fontSize="11" fontWeight="600">controls</text>
-                <text x="324" y="96" fill="#44403c" fontSize="10.5">IAM, cryptography, malware,</text>
-                <text x="324" y="112" fill="#44403c" fontSize="10.5">logging &amp; secure SDLC</text>
+                <text x="322" y="29" fill="#1c1917" fontSize="10" fontWeight="900" fontFamily="monospace">A.8 TECHNOLOGICAL</text>
+                <text x="322" y="68" fill="#1c1917" fontSize="28" fontWeight="900">34</text>
+                <text x="362" y="68" fill="#44403c" fontSize="10.5" fontWeight="600">controls</text>
+                <foreignObject x="322" y="80" width="162" height="52">
+                  <div className="text-[10px] leading-tight text-stone-700 font-medium">
+                    IAM, cryptography, malware, logging &amp; secure SDLC
+                  </div>
+                </foreignObject>
 
                 <line x1="104" y1="138" x2="104" y2="178" stroke="#f15e1c" strokeWidth="1.75" />
                 <line x1="256" y1="138" x2="256" y2="178" stroke="#f15e1c" strokeWidth="1.75" />
                 <line x1="402" y1="138" x2="402" y2="178" stroke="#f15e1c" strokeWidth="1.75" />
 
-                <rect x="8" y="178" width="484" height="52" rx="10" fill="#ffffff" stroke="#f15e1c" strokeWidth="2" />
-                <text x="24" y="200" fill="#b8451a" fontSize="10" fontWeight="800" fontFamily="monospace">
+                <rect x="8" y="178" width="484" height="60" rx="10" fill="#ffffff" stroke="#f15e1c" strokeWidth="2" />
+                <text x="22" y="198" fill="#b8451a" fontSize="9.5" fontWeight="800" fontFamily="monospace">
                   LIVE STATEMENT OF APPLICABILITY (SoA) WORKSPACE
                 </text>
-                <text x="24" y="218" fill="#1c1917" fontSize="11.5" fontWeight="600">
-                  Policy Baselines + 5×5 Risk Treatment Decisions + Evidence Reference Pointers
-                </text>
+                <foreignObject x="22" y="204" width="456" height="30">
+                  <div className="text-[10.5px] leading-tight font-semibold text-stone-900">
+                    Policy Baselines + 5×5 Risk Treatment Decisions + Evidence Reference Pointers
+                  </div>
+                </foreignObject>
               </svg>
             </div>
           </div>

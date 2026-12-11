@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { collectClientAttribution } from "@/lib/attribution";
 import { markPendingDemoConversion } from "@/lib/google-ads";
+import { useI18n } from "@/i18n/context";
 import {
   ShieldCheck,
   CheckCircle2,
@@ -51,6 +52,7 @@ const COUNTRY_CODES = [
 ];
 
 export const DpdpLeadForm: React.FC = () => {
+  const { t, tPhrase, isRtl } = useI18n();
   const router = useRouter();
   const [formData, setFormData] = useState<FormState>({
     fullName: "",
@@ -72,36 +74,36 @@ export const DpdpLeadForm: React.FC = () => {
 
     // Full name validation
     if (!formData.fullName.trim()) {
-      newErrors.fullName = "Full name is required";
+      newErrors.fullName = t("forms.errors.nameRequired");
     } else if (formData.fullName.trim().length < 2) {
-      newErrors.fullName = "Please enter your full name (at least 2 characters)";
+      newErrors.fullName = t("forms.errors.nameTooShort");
     }
 
     // Work email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!formData.workEmail.trim()) {
-      newErrors.workEmail = "Work email is required";
+      newErrors.workEmail = t("forms.errors.emailRequired");
     } else if (!emailRegex.test(formData.workEmail.trim())) {
-      newErrors.workEmail = "Please enter a valid business email address";
+      newErrors.workEmail = t("forms.errors.emailInvalid");
     }
 
     // Phone number validation (Indian & international formats)
     const cleanedDigits = formData.phoneNumber.replace(/[\s\-\(\)\.]/g, "");
     if (!formData.phoneNumber.trim()) {
-      newErrors.phoneNumber = "Phone number is required";
+      newErrors.phoneNumber = t("forms.errors.phoneRequired");
     } else if (!/^\d+$/.test(cleanedDigits)) {
-      newErrors.phoneNumber = "Phone number must contain digits only";
+      newErrors.phoneNumber = t("forms.errors.phoneInvalid");
     } else if (formData.countryCode === "+91" && cleanedDigits.length !== 10) {
-      newErrors.phoneNumber = "Please enter a valid 10-digit Indian phone number";
+      newErrors.phoneNumber = t("forms.errors.phoneInvalid");
     } else if (cleanedDigits.length < 7 || cleanedDigits.length > 15) {
-      newErrors.phoneNumber = "Please enter a valid phone number (7-15 digits)";
+      newErrors.phoneNumber = t("forms.errors.phoneInvalid");
     }
 
     // Company name validation
     if (!formData.companyName.trim()) {
-      newErrors.companyName = "Company name is required";
+      newErrors.companyName = t("forms.errors.companyRequired");
     } else if (formData.companyName.trim().length < 2) {
-      newErrors.companyName = "Company name must be at least 2 characters";
+      newErrors.companyName = t("forms.errors.companyRequired");
     }
 
     setErrors(newErrors);
@@ -502,12 +504,12 @@ export const DpdpLeadForm: React.FC = () => {
             {isSubmitting ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin text-white" />
-                <span>Scheduling Demo...</span>
+                <span>{t("common.submitting")}</span>
               </>
             ) : (
               <>
-                <span>Book a 20-Min Demo</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                <span>{tPhrase("Book a 20-Min Demo")}</span>
+                <ArrowRight className={`w-4 h-4 transition-transform ${isRtl ? "rotate-180 group-hover:-translate-x-0.5" : "group-hover:translate-x-0.5"}`} />
               </>
             )}
           </button>

@@ -20,27 +20,18 @@ import {
 } from "@/components/lp/iso42001/Iso42001VisualDiagrams";
 import { Iso42001Faq } from "@/components/lp/iso42001/Iso42001Faq";
 import { MobileStickyCta } from "@/components/lp/MobileStickyCta";
+import { resolveServerLocale } from "@/i18n/server";
+import { buildLocalizedMetadata } from "@/i18n/seo";
 
-export const metadata: Metadata = {
-  title: "ISO/IEC 42001:2023 AI Governance & AIMS Readiness Software",
-  description:
-    "Operationalize ISO/IEC 42001:2023 AI Management System (AIMS) readiness, Annex A impact assessments, model asset registries, and human ratification gates in OMNiGRC.",
-  alternates: {
-    canonical: "https://www.omnigrc.co/lp/iso-42001",
-  },
-  openGraph: {
-    title: "ISO/IEC 42001:2023 AI Governance & AIMS Readiness | OMNiGRC",
-    description:
-      "Catalog AI systems, evaluate algorithmic impact and data lineage under Annex A, and unify AI governance with ISO 27001 and GDPR.",
-    url: "https://www.omnigrc.co/lp/iso-42001",
-    siteName: "OMNiGRC",
-    type: "website",
-  },
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale } = await resolveServerLocale();
+  return buildLocalizedMetadata({
+    locale,
+    pathname: "/lp/iso-42001",
+    routeKey: "lpIso42001",
+    noIndex: true,
+  });
+}
 
 const WALKTHROUGH_STEPS = [
   {

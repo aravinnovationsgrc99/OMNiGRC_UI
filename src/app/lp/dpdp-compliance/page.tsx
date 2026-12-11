@@ -24,27 +24,17 @@ import {
 } from "@/components/lp/dpdp/DpdpVisualDiagrams";
 import { DpdpFaq } from "@/components/lp/DpdpFaq";
 import { MobileStickyCta } from "@/components/lp/MobileStickyCta";
+import { resolveServerLocale } from "@/i18n/server";
+import { buildLocalizedMetadata } from "@/i18n/seo";
 
-export const metadata: Metadata = {
-  title: "DPDP Compliance Software: Consent, Vendors & Breach Readiness",
-  description:
-    "Organise your Digital Personal Data Protection (DPDP) Act 2023 compliance operations. Track privacy documentation, govern vendor sub-processors, and maintain incident readiness with OMNiGRC.",
-  alternates: {
-    canonical: "https://www.omnigrc.co/lp/dpdp-compliance",
-  },
-  openGraph: {
-    title: "DPDP Compliance Software: Consent, Vendors & Breach Readiness | OMNiGRC",
-    description:
-      "Unified operational workspace for Data Fiduciaries and Processors to organize personal data assets, vendor registers, Section 8(5) safeguards, and compliance evidence.",
-    url: "https://www.omnigrc.co/lp/dpdp-compliance",
-    siteName: "OMNiGRC",
-    type: "website",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale } = await resolveServerLocale();
+  return buildLocalizedMetadata({
+    locale,
+    pathname: "/lp/dpdp-compliance",
+    routeKey: "lpDpdp",
+  });
+}
 
 const NEXT_STEPS = [
   {

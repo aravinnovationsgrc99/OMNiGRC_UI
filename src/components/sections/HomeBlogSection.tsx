@@ -3,8 +3,11 @@ import Link from "next/link";
 import { getAllPosts } from "@/lib/blog-storage";
 import { BlogPost } from "@/lib/blog-types";
 import { BookOpen, ArrowRight, Clock, Calendar } from "lucide-react";
+import { getServerI18n } from "@/i18n/server";
+import { formatLocaleDate } from "@/i18n/formatters";
 
 export const HomeBlogSection: React.FC = async () => {
+  const { locale } = await getServerI18n();
   const allPosts = await getAllPosts(false);
   // Take first 3 published posts
   const posts: BlogPost[] = allPosts.slice(0, 3);
@@ -26,11 +29,7 @@ export const HomeBlogSection: React.FC = async () => {
   const formatDate = (dateStr: string) => {
     if (!dateStr) return "";
     try {
-      return new Date(dateStr).toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-      });
+      return formatLocaleDate(dateStr, locale);
     } catch {
       return "";
     }

@@ -12,6 +12,8 @@ import { Soc2GuideView } from "@/components/frameworks/views/Soc2GuideView";
 import { GdprGuideView } from "@/components/frameworks/views/GdprGuideView";
 import { DpdpGuideView } from "@/components/frameworks/views/DpdpGuideView";
 import { HipaaGuideView } from "@/components/frameworks/views/HipaaGuideView";
+import { getServerI18n } from "@/i18n/server";
+import { buildLocalizedMetadata } from "@/i18n/seo";
 
 export async function generateStaticParams() {
   return FRAMEWORKS.map((fw) => ({
@@ -24,25 +26,23 @@ export async function generateMetadata({
 }: {
   params: { slug: string };
 }): Promise<Metadata> {
+  const { locale, tPhrase } = await getServerI18n();
   const fw = getFrameworkBySlug(params.slug);
   if (!fw) {
-    return {
-      title: "Framework Guide | OMNiGRC",
-      description: "Substantive educational and operational governance framework guides.",
-    };
+    return buildLocalizedMetadata({
+      locale,
+      pathname: `/frameworks/${params.slug}`,
+      titleOverride: tPhrase("Framework Guide"),
+      descriptionOverride: tPhrase("Substantive educational and operational governance framework guides."),
+    });
   }
 
-  return {
-    title: `${fw.name} Framework Guide | OMNiGRC`,
-    description: `${fw.subtitle}. ${fw.desc}`,
-    openGraph: {
-      title: `${fw.name} Framework Guide | OMNiGRC`,
-      description: fw.desc,
-      url: `https://omnigrc.co/frameworks/${fw.slug}`,
-      siteName: "OMNiGRC",
-      type: "article",
-    },
-  };
+  return buildLocalizedMetadata({
+    locale,
+    pathname: `/frameworks/${fw.slug}`,
+    titleOverride: `${fw.name} | ${tPhrase(fw.subtitle)}`,
+    descriptionOverride: tPhrase(fw.desc),
+  });
 }
 
 function renderFrameworkView(fw: Framework) {

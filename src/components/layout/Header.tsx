@@ -100,14 +100,14 @@ export const Header: React.FC = () => {
           </Link>
 
           {/* Desktop Nav Items */}
-          <nav className="hidden md:flex items-center gap-1 lg:gap-2">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5">
             {/* Mega Menu: Workflows */}
             <div
               className="relative"
               onMouseEnter={() => setActiveMenu("workflows")}
               onMouseLeave={() => setActiveMenu(null)}
             >
-              <button className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-slate-900 dark:text-slate-100 hover:text-[#2E936F] dark:hover:text-teal transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800/60">
+              <button className="whitespace-nowrap flex items-center gap-1.5 px-2.5 xl:px-3 py-2 text-sm font-semibold text-slate-900 dark:text-slate-100 hover:text-[#2E936F] dark:hover:text-teal transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800/60">
                 Workflows <ChevronDown className={`h-4 w-4 transition-transform ${activeMenu === "workflows" ? "rotate-180 text-[#2E936F] dark:text-teal" : ""}`} />
               </button>
               <AnimatePresence>
@@ -336,7 +336,7 @@ export const Header: React.FC = () => {
               onMouseEnter={() => setActiveMenu("frameworks")}
               onMouseLeave={() => setActiveMenu(null)}
             >
-              <button className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-slate-900 dark:text-slate-100 hover:text-[#2E936F] dark:hover:text-teal transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800/60">
+              <button className="whitespace-nowrap flex items-center gap-1.5 px-2.5 xl:px-3 py-2 text-sm font-semibold text-slate-900 dark:text-slate-100 hover:text-[#2E936F] dark:hover:text-teal transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800/60">
                 Frameworks <ChevronDown className={`h-4 w-4 transition-transform ${activeMenu === "frameworks" ? "rotate-180 text-[#2E936F] dark:text-teal" : ""}`} />
               </button>
               <AnimatePresence>
@@ -492,7 +492,7 @@ export const Header: React.FC = () => {
               onMouseEnter={() => setActiveMenu("solutions")}
               onMouseLeave={() => setActiveMenu(null)}
             >
-              <button className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-slate-900 dark:text-slate-100 hover:text-[#2E936F] dark:hover:text-teal transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800/60">
+              <button className="whitespace-nowrap flex items-center gap-1.5 px-2.5 xl:px-3 py-2 text-sm font-semibold text-slate-900 dark:text-slate-100 hover:text-[#2E936F] dark:hover:text-teal transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800/60">
                 Solutions <ChevronDown className={`h-4 w-4 transition-transform ${activeMenu === "solutions" ? "rotate-180 text-[#2E936F] dark:text-teal" : ""}`} />
               </button>
               <AnimatePresence>
@@ -541,28 +541,28 @@ export const Header: React.FC = () => {
 
             <Link
               href="/how-it-works"
-              className="px-3 py-2 text-sm font-semibold text-slate-900 dark:text-slate-100 hover:text-[#2E936F] dark:hover:text-teal transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800/60"
+              className="whitespace-nowrap px-2.5 xl:px-3 py-2 text-sm font-semibold text-slate-900 dark:text-slate-100 hover:text-[#2E936F] dark:hover:text-teal transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800/60"
             >
               How It Works
             </Link>
 
             <Link
               href="/trust"
-              className="px-3 py-2 text-sm font-semibold text-slate-900 dark:text-slate-100 hover:text-[#2E936F] dark:hover:text-teal transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800/60"
+              className="whitespace-nowrap px-2.5 xl:px-3 py-2 text-sm font-semibold text-slate-900 dark:text-slate-100 hover:text-[#2E936F] dark:hover:text-teal transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800/60"
             >
               Trust
             </Link>
 
             <Link
               href="/resources"
-              className="px-3 py-2 text-sm font-semibold text-slate-900 dark:text-slate-100 hover:text-[#2E936F] dark:hover:text-teal transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800/60"
+              className="whitespace-nowrap px-2.5 xl:px-3 py-2 text-sm font-semibold text-slate-900 dark:text-slate-100 hover:text-[#2E936F] dark:hover:text-teal transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800/60"
             >
               Resources
             </Link>
 
             <Link
               href="/pricing"
-              className="px-3 py-2 text-sm font-semibold text-slate-900 dark:text-slate-100 hover:text-[#2E936F] dark:hover:text-teal transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800/60"
+              className="whitespace-nowrap px-2.5 xl:px-3 py-2 text-sm font-semibold text-slate-900 dark:text-slate-100 hover:text-[#2E936F] dark:hover:text-teal transition-colors rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800/60"
             >
               Pricing
             </Link>

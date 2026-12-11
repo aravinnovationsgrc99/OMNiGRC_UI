@@ -23,27 +23,18 @@ import {
 import { Soc2LeadForm } from "@/components/lp/soc2/Soc2LeadForm";
 import { Soc2Faq } from "@/components/lp/soc2/Soc2Faq";
 import { MobileStickyCta } from "@/components/lp/MobileStickyCta";
+import { resolveServerLocale } from "@/i18n/server";
+import { buildLocalizedMetadata } from "@/i18n/seo";
 
-export const metadata: Metadata = {
-  title: "Continuous SOC 2 Type II Compliance Software",
-  description:
-    "Organize SOC 2 Type II compliance, Common Criteria (CC1-CC9) mapping, 30/60/90-day testing cadences, and CPA auditor workpapers in one unified platform.",
-  alternates: {
-    canonical: "https://www.omnigrc.co/lp/soc-2",
-  },
-  openGraph: {
-    title: "Continuous SOC 2 Type II Compliance Software | OMNiGRC",
-    description:
-      "Organize AICPA Common Criteria (CC1-CC9), track 30/60/90-day testing cadences, and prepare structured evidence references for your external CPA auditor.",
-    url: "https://www.omnigrc.co/lp/soc-2",
-    siteName: "OMNiGRC",
-    type: "website",
-  },
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale } = await resolveServerLocale();
+  return buildLocalizedMetadata({
+    locale,
+    pathname: "/lp/soc-2",
+    routeKey: "lpSoc2",
+    noIndex: true,
+  });
+}
 
 const NEXT_STEPS = [
   {

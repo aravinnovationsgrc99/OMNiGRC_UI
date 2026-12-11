@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useI18n } from "@/i18n/context";
 import {
   ArrowRight,
   BookOpen,
@@ -230,6 +231,7 @@ const FRAMEWORK_ICONS: Record<string, React.ComponentType<{ className?: string }
  * and /frameworks/* technical reference guide.
  */
 export const ComplianceInteractiveHub: React.FC = () => {
+  const { t, tPhrase, isRtl } = useI18n();
   const [selectedCode, setSelectedCode] = useState<string>("ISO 27001");
   const active =
     COMPLIANCE_FRAMEWORK_ITEMS.find((item) => item.code === selectedCode) ||
@@ -404,8 +406,8 @@ export const ComplianceInteractiveHub: React.FC = () => {
 
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ffec69]/75 border border-[#fab60a]/60 text-xs font-bold text-stone-900 self-start md:self-auto shrink-0">
               <BookOpen className="w-3.5 h-3.5 text-[#006c4d]" aria-hidden="true" />
-              <span>Direct Walkthrough &amp; Reference Access</span>
-              <ArrowRight className="w-3.5 h-3.5 text-stone-700" aria-hidden="true" />
+              <span>{tPhrase("Direct Walkthrough & Reference Access")}</span>
+              <ArrowRight className={`w-3.5 h-3.5 text-stone-700 ${isRtl ? "rtl-mirror" : ""}`} aria-hidden="true" />
             </div>
           </div>
 
@@ -434,13 +436,13 @@ export const ComplianceInteractiveHub: React.FC = () => {
                       <div className="min-w-0 flex-1 flex flex-col justify-between h-full">
                         <div>
                           <h4 className="text-base xl:text-lg font-extrabold text-stone-900 leading-snug">
-                            {item.title}
+                            {tPhrase(item.title)}
                           </h4>
                           <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-stone-500 mt-0.5 block">
-                            {item.jurisdiction}
+                            {tPhrase(item.jurisdiction)}
                           </span>
                           <p className="text-xs sm:text-[13px] text-stone-600 leading-relaxed mt-2">
-                            {item.cardDescription}
+                            {tPhrase(item.cardDescription)}
                           </p>
                         </div>
 
@@ -449,15 +451,15 @@ export const ComplianceInteractiveHub: React.FC = () => {
                             href={item.lpHref}
                             className="inline-flex items-center gap-1.5 px-3.5 lg:px-4 py-2 rounded-xl bg-[#b8451a] hover:bg-[#9c3914] text-white text-xs font-bold shadow-xs transition-colors whitespace-nowrap"
                           >
-                            <span>Explore {item.code} Page</span>
-                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>{tPhrase(`Explore ${item.code} Page`)}</span>
+                            <ArrowRight className={`w-3.5 h-3.5 ${isRtl ? "rtl-mirror" : ""}`} aria-hidden="true" />
                           </Link>
                           <Link
                             href={item.guideHref}
                             className="inline-flex items-center gap-1.5 text-xs font-bold text-[#006c4d] hover:underline whitespace-nowrap"
                           >
                             <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-                            <span>Guide</span>
+                            <span>{t("common.guide")}</span>
                           </Link>
                         </div>
                       </div>

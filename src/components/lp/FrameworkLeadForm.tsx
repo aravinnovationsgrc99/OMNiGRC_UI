@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { collectClientAttribution } from "@/lib/attribution";
 import { markPendingDemoConversion } from "@/lib/google-ads";
+import { useI18n } from "@/i18n/context";
 import {
   ShieldCheck,
   CheckCircle2,
@@ -143,12 +144,15 @@ export const FrameworkLeadForm: React.FC<FrameworkLeadFormProps> = ({
   title,
   subtitle,
   ctaLabel,
-  emailPlaceholder = "ananya@yourcompany.com",
-  companyPlaceholder = "Acme Enterprises",
+  emailPlaceholder,
+  companyPlaceholder,
   trustNote,
 }) => {
   const router = useRouter();
+  const { t, tPhrase, isRtl } = useI18n();
   const tone = TONE_STYLES[accentTone];
+  const resolvedEmailPlaceholder = emailPlaceholder || t("forms.workEmailPlaceholder");
+  const resolvedCompanyPlaceholder = companyPlaceholder || t("forms.companyPlaceholder");
 
   const [formData, setFormData] = useState<FormState>({
     fullName: "",
@@ -167,9 +171,9 @@ export const FrameworkLeadForm: React.FC<FrameworkLeadFormProps> = ({
     const newErrors: FormErrors = {};
 
     if (!formData.fullName.trim()) {
-      newErrors.fullName = "Please enter your full name.";
+      newErrors.fullName = t("forms.errors.nameRequired");
     } else if (formData.fullName.trim().length < 2) {
-      newErrors.fullName = "Name must be at least 2 characters.";
+      newErrors.fullName = t("forms.errors.nameTooShort");
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -177,23 +181,22 @@ export const FrameworkLeadForm: React.FC<FrameworkLeadFormProps> = ({
     const emailDomain = emailTrimmed.split("@")[1] || "";
 
     if (!emailTrimmed) {
-      newErrors.workEmail = "Please enter your corporate work email.";
+      newErrors.workEmail = t("forms.errors.emailRequired");
     } else if (!emailRegex.test(emailTrimmed)) {
-      newErrors.workEmail = "Please enter a valid email address.";
+      newErrors.workEmail = t("forms.errors.emailInvalid");
     } else if (BLOCKED_PERSONAL_DOMAINS.has(emailDomain)) {
-      newErrors.workEmail =
-        "Please provide a corporate work email (Gmail, Yahoo, and Outlook are not accepted).";
+      newErrors.workEmail = t("forms.errors.emailCorporateOnly");
     }
 
     if (!formData.companyName.trim()) {
-      newErrors.companyName = "Please enter your company or organisation name.";
+      newErrors.companyName = t("forms.errors.companyRequired");
     }
 
     const phoneDigits = formData.phone.replace(/\D/g, "");
     if (!formData.phone.trim()) {
-      newErrors.phone = "Please enter your contact phone number.";
+      newErrors.phone = t("forms.errors.phoneRequired");
     } else if (phoneDigits.length < 7 || phoneDigits.length > 15) {
-      newErrors.phone = "Please enter a valid phone number (7–15 digits).";
+      newErrors.phone = t("forms.errors.phoneInvalid");
     }
 
     setErrors(newErrors);
@@ -255,10 +258,7 @@ export const FrameworkLeadForm: React.FC<FrameworkLeadFormProps> = ({
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok || !data.success) {
-        throw new Error(
-          data.error ||
-            "Unable to submit request. Please try again or email us directly at contact@omnigrc.co."
-        );
+        throw new Error(data.error || t("forms.errors.submitFailed"));
       }
 
       markPendingDemoConversion(sourcePage, data.submissionId);
@@ -266,9 +266,7 @@ export const FrameworkLeadForm: React.FC<FrameworkLeadFormProps> = ({
       router.push("/thank-you");
     } catch (err: unknown) {
       const message =
-        err instanceof Error
-          ? err.message
-          : "Unable to submit request. Please try again or email us directly at contact@omnigrc.co.";
+        err instanceof Error ? err.message : t("forms.errors.submitFailed");
       setSubmitError(message);
     } finally {
       setIsSubmitting(false);
@@ -285,17 +283,15 @@ export const FrameworkLeadForm: React.FC<FrameworkLeadFormProps> = ({
           <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
         </div>
         <div className="space-y-1.5">
-          <h3 className="text-lg font-extrabold text-stone-900">Walkthrough Request Received</h3>
-          <p className="text-sm text-stone-600">
-            Redirecting you to your confirmation page&hellip;
-          </p>
+          <h3 className="text-lg font-extrabold text-stone-900">{t("forms.thankYouHeading")}</h3>
+          <p className="text-sm text-stone-600">{t("forms.thankYouSubheading")}</p>
         </div>
         <Link
           href="/thank-you"
           className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition-colors ${tone.button}`}
         >
-          Continue to Confirmation
-          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          {t("forms.continueButton")}
+          <ArrowRight className={`w-4 h-4 ${isRtl ? "rtl-mirror" : ""}`} aria-hidden="true" />
         </Link>
       </div>
     );
@@ -314,17 +310,17 @@ export const FrameworkLeadForm: React.FC<FrameworkLeadFormProps> = ({
             <span
               className={`font-mono text-[11px] font-bold uppercase tracking-wider block ${tone.eyebrowText}`}
             >
-              {eyebrow}
+              {tPhrase(eyebrow)}
             </span>
             <h2 className="text-lg sm:text-xl font-extrabold text-stone-900 tracking-tight leading-snug">
-              {title}
+              {tPhrase(title)}
             </h2>
-            <p className="text-xs text-stone-600 leading-relaxed">{subtitle}</p>
+            <p className="text-xs text-stone-600 leading-relaxed">{tPhrase(subtitle)}</p>
           </div>
           <span
             className={`shrink-0 inline-flex items-center px-2.5 py-1 rounded-full border font-mono text-[10px] font-bold ${tone.badge}`}
           >
-            {badgeText}
+            {tPhrase(badgeText)}
           </span>
         </div>
 
@@ -359,11 +355,11 @@ export const FrameworkLeadForm: React.FC<FrameworkLeadFormProps> = ({
               htmlFor={`${fieldIdPrefix}-fullName`}
               className="block text-xs font-bold text-stone-800 mb-1"
             >
-              Full Name <span className="text-[#b8451a]">*</span>
+              {t("forms.fullNameLabel")} <span className="text-[#b8451a]">{t("forms.requiredMark")}</span>
             </label>
             <div className="relative">
               <User
-                className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-4 h-4 text-stone-400 absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
               />
               <input
@@ -374,10 +370,10 @@ export const FrameworkLeadForm: React.FC<FrameworkLeadFormProps> = ({
                 required
                 value={formData.fullName}
                 onChange={handleChange}
-                placeholder="Ananya Sharma"
+                placeholder={t("forms.fullNamePlaceholder")}
                 aria-invalid={Boolean(errors.fullName)}
                 aria-describedby={errors.fullName ? `${fieldIdPrefix}-fullName-err` : undefined}
-                className={`w-full pl-9 pr-3 py-2 rounded-xl border text-sm text-stone-900 placeholder:text-stone-400 bg-white outline-none focus:ring-2 transition-colors ${
+                className={`w-full ps-9 pe-3 py-2 rounded-xl border text-sm text-stone-900 placeholder:text-stone-400 bg-white outline-none focus:ring-2 transition-colors ${
                   errors.fullName
                     ? "border-[#b8451a] focus:border-[#b8451a] focus:ring-[#f15e1c]/20"
                     : `border-stone-300 ${tone.focusBorder}`
@@ -397,11 +393,11 @@ export const FrameworkLeadForm: React.FC<FrameworkLeadFormProps> = ({
               htmlFor={`${fieldIdPrefix}-workEmail`}
               className="block text-xs font-bold text-stone-800 mb-1"
             >
-              Work Email <span className="text-[#b8451a]">*</span>
+              {t("forms.workEmailLabel")} <span className="text-[#b8451a]">{t("forms.requiredMark")}</span>
             </label>
             <div className="relative">
               <Mail
-                className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-4 h-4 text-stone-400 absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
               />
               <input
@@ -412,10 +408,10 @@ export const FrameworkLeadForm: React.FC<FrameworkLeadFormProps> = ({
                 required
                 value={formData.workEmail}
                 onChange={handleChange}
-                placeholder={emailPlaceholder}
+                placeholder={resolvedEmailPlaceholder}
                 aria-invalid={Boolean(errors.workEmail)}
                 aria-describedby={errors.workEmail ? `${fieldIdPrefix}-workEmail-err` : undefined}
-                className={`w-full pl-9 pr-3 py-2 rounded-xl border text-sm text-stone-900 placeholder:text-stone-400 bg-white outline-none focus:ring-2 transition-colors ${
+                className={`w-full ps-9 pe-3 py-2 rounded-xl border text-sm text-stone-900 placeholder:text-stone-400 bg-white outline-none focus:ring-2 transition-colors ${
                   errors.workEmail
                     ? "border-[#b8451a] focus:border-[#b8451a] focus:ring-[#f15e1c]/20"
                     : `border-stone-300 ${tone.focusBorder}`
@@ -436,11 +432,11 @@ export const FrameworkLeadForm: React.FC<FrameworkLeadFormProps> = ({
                 htmlFor={`${fieldIdPrefix}-companyName`}
                 className="block text-xs font-bold text-stone-800 mb-1"
               >
-                Company <span className="text-[#b8451a]">*</span>
+                {t("forms.companyLabel")} <span className="text-[#b8451a]">{t("forms.requiredMark")}</span>
               </label>
               <div className="relative">
                 <Building2
-                  className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                  className="w-4 h-4 text-stone-400 absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none"
                   aria-hidden="true"
                 />
                 <input
@@ -451,10 +447,10 @@ export const FrameworkLeadForm: React.FC<FrameworkLeadFormProps> = ({
                   required
                   value={formData.companyName}
                   onChange={handleChange}
-                  placeholder={companyPlaceholder}
+                  placeholder={resolvedCompanyPlaceholder}
                   aria-invalid={Boolean(errors.companyName)}
                   aria-describedby={errors.companyName ? `${fieldIdPrefix}-companyName-err` : undefined}
-                  className={`w-full pl-9 pr-3 py-2 rounded-xl border text-sm text-stone-900 placeholder:text-stone-400 bg-white outline-none focus:ring-2 transition-colors ${
+                  className={`w-full ps-9 pe-3 py-2 rounded-xl border text-sm text-stone-900 placeholder:text-stone-400 bg-white outline-none focus:ring-2 transition-colors ${
                     errors.companyName
                       ? "border-[#b8451a] focus:border-[#b8451a] focus:ring-[#f15e1c]/20"
                       : `border-stone-300 ${tone.focusBorder}`
@@ -473,11 +469,11 @@ export const FrameworkLeadForm: React.FC<FrameworkLeadFormProps> = ({
                 htmlFor={`${fieldIdPrefix}-phone`}
                 className="block text-xs font-bold text-stone-800 mb-1"
               >
-                Phone <span className="text-[#b8451a]">*</span>
+                {t("forms.phoneLabel")} <span className="text-[#b8451a]">{t("forms.requiredMark")}</span>
               </label>
               <div className="relative">
                 <Phone
-                  className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                  className="w-4 h-4 text-stone-400 absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none"
                   aria-hidden="true"
                 />
                 <input
@@ -488,10 +484,10 @@ export const FrameworkLeadForm: React.FC<FrameworkLeadFormProps> = ({
                   required
                   value={formData.phone}
                   onChange={handleChange}
-                  placeholder="+91 98XXX XXXXX"
+                  placeholder={t("forms.phonePlaceholder")}
                   aria-invalid={Boolean(errors.phone)}
                   aria-describedby={errors.phone ? `${fieldIdPrefix}-phone-err` : undefined}
-                  className={`w-full pl-9 pr-3 py-2 rounded-xl border text-sm text-stone-900 placeholder:text-stone-400 bg-white outline-none focus:ring-2 transition-colors ${
+                  className={`w-full ps-9 pe-3 py-2 rounded-xl border text-sm text-stone-900 placeholder:text-stone-400 bg-white outline-none focus:ring-2 transition-colors ${
                     errors.phone
                       ? "border-[#b8451a] focus:border-[#b8451a] focus:ring-[#f15e1c]/20"
                       : `border-stone-300 ${tone.focusBorder}`
@@ -514,12 +510,12 @@ export const FrameworkLeadForm: React.FC<FrameworkLeadFormProps> = ({
             {isSubmitting ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                Submitting Request&hellip;
+                {t("common.submitting")}
               </>
             ) : (
               <>
-                {ctaLabel}
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                {tPhrase(ctaLabel)}
+                <ArrowRight className={`w-4 h-4 ${isRtl ? "rtl-mirror" : ""}`} aria-hidden="true" />
               </>
             )}
           </button>
@@ -527,20 +523,20 @@ export const FrameworkLeadForm: React.FC<FrameworkLeadFormProps> = ({
           <div className="pt-2 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-600">
             <span className="inline-flex items-center gap-1">
               <ShieldCheck className={`w-3.5 h-3.5 ${tone.trustCheck}`} aria-hidden="true" />
-              {trustNote}
+              {tPhrase(trustNote)}
             </span>
             <span className="inline-flex items-center gap-1">
               <Clock className="w-3.5 h-3.5 text-stone-500" aria-hidden="true" />
-              20-min live session
+              {t("forms.sessionDurationNote")}
             </span>
           </div>
 
           <p className="text-[11px] text-stone-500 leading-relaxed flex items-start gap-1.5">
             <Lock className="w-3 h-3 text-stone-400 shrink-0 mt-0.5" aria-hidden="true" />
             <span>
-              Protected by corporate email validation. By requesting a demo you agree to our{" "}
+              {t("forms.privacyConsentPrefix")}{" "}
               <Link href="/privacy-policy" className="underline hover:text-stone-800">
-                Privacy Policy
+                {t("forms.privacyConsentLink")}
               </Link>
               .
             </span>

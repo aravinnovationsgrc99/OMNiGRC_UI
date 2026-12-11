@@ -1,6 +1,8 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { resolveServerLocale } from "@/i18n/server";
+import { buildLocalizedMetadata } from "@/i18n/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import {
@@ -19,17 +21,14 @@ import {
   HardDrive
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Trust, Security Architecture & Governance Assurance: OMNiGRC",
-  description: "Application-level tenant isolation, advisory AI data minimization, and transparent deployment boundaries for security-conscious GRC teams.",
-  openGraph: {
-    title: "Trust & Security Architecture: OMNiGRC",
-    description: "Verified tenant isolation, human-governed AI workflows, and deployment model specifications.",
-    url: "https://omnigrc.co/trust",
-    siteName: "OMNiGRC",
-    type: "website",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale } = await resolveServerLocale();
+  return buildLocalizedMetadata({
+    locale,
+    pathname: "/trust",
+    routeKey: "trust",
+  });
+}
 
 export default function TrustPage() {
   return (

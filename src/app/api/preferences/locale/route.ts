@@ -74,11 +74,15 @@ export async function POST(request: NextRequest) {
       persistedToDatabase,
     });
 
+    const isHttps =
+      request.nextUrl.protocol === "https:" ||
+      request.headers.get("x-forwarded-proto") === "https";
+
     const cookieOpts = {
       path: "/",
       maxAge: 60 * 60 * 24 * 365,
       sameSite: "lax" as const,
-      secure: process.env.NODE_ENV === "production",
+      secure: isHttps,
     };
 
     response.cookies.set(LOCALE_COOKIE_NAME, requestedLocale, cookieOpts);

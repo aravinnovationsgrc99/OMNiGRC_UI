@@ -1,6 +1,11 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import {
+  resolveServerLocale,
+  getServerI18n,
+} from "@/i18n/server";
+import { buildLocalizedMetadata } from "@/i18n/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ComplianceInteractiveHub } from "@/components/compliance/ComplianceInteractiveHub";
@@ -14,26 +19,14 @@ import {
   Users,
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Enterprise Compliance Management Hub | OMNiGRC",
-  description:
-    "Explore OMNiGRC's connected compliance workflows across ISO 27001, ISO 42001, SOC 2, GDPR, DPDP Act 2023, and HIPAA Security Rule.",
-  alternates: {
-    canonical: "https://www.omnigrc.co/compliance",
-  },
-  openGraph: {
-    title: "Enterprise Compliance Management Hub | OMNiGRC",
-    description:
-      "Map controls once and maintain continuous audit readiness across security, AI governance, data privacy, and healthcare frameworks.",
-    url: "https://www.omnigrc.co/compliance",
-    siteName: "OMNiGRC",
-    type: "website",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale } = await resolveServerLocale();
+  return buildLocalizedMetadata({
+    locale,
+    pathname: "/compliance",
+    routeKey: "compliance",
+  });
+}
 
 const OPERATING_STAGES = [
   {
@@ -62,7 +55,8 @@ const OPERATING_STAGES = [
   },
 ];
 
-export default function ComplianceOverviewPage() {
+export default async function ComplianceOverviewPage() {
+  const { t, tPhrase } = await getServerI18n();
   return (
     <div className="min-h-screen bg-white text-stone-900 selection:bg-[#f7d7b0] selection:text-stone-950 antialiased flex flex-col justify-between">
       <Header />
@@ -85,12 +79,12 @@ export default function ComplianceOverviewPage() {
                   id="compliance-hero-heading"
                   className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight leading-[1.1] text-stone-900"
                 >
-                  One Control Architecture Across{" "}
-                  <span className="text-[#b8451a]">Every Framework You Operate.</span>
+                  {tPhrase("One Control Architecture Across")}{" "}
+                  <span className="text-[#b8451a]">{tPhrase("Every Framework You Operate.")}</span>
                 </h1>
 
                 <p className="text-sm sm:text-base text-stone-600 leading-relaxed max-w-xl">
-                  Stop maintaining disconnected spreadsheets for ISO 27001, ISO 42001, SOC 2, GDPR, India&rsquo;s DPDP Act 2023, and HIPAA. OMNiGRC connects risk scoring, shared controls, and audit evidence into a single system of record.
+                  {tPhrase("Stop maintaining disconnected spreadsheets for ISO 27001, ISO 42001, SOC 2, GDPR, India’s DPDP Act 2023, and HIPAA. OMNiGRC connects risk scoring, shared controls, and audit evidence into a single system of record.")}
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -98,14 +92,14 @@ export default function ComplianceOverviewPage() {
                     href="/demo"
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#b8451a] hover:bg-[#9c3914] text-white font-bold text-sm shadow-sm transition-colors"
                   >
-                    Request Live Demo
+                    {t("common.requestDemo")}
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </Link>
                   <Link
                     href="/frameworks"
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-stone-300 hover:border-stone-500 text-stone-800 font-bold text-sm transition-colors"
                   >
-                    Browse Technical Guides
+                    {tPhrase("Browse Technical Guides")}
                   </Link>
                 </div>
 
@@ -144,6 +138,7 @@ export default function ComplianceOverviewPage() {
                   </div>
 
                   <svg
+                    style={{ direction: "ltr" }}
                     viewBox="0 0 640 340"
                     role="img"
                     aria-label="Diagram illustrating OMNiGRC central operational control core connected to ISO 27001, ISO 42001, SOC 2, GDPR, DPDP, and HIPAA"

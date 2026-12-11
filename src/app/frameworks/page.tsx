@@ -3,24 +3,21 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { resolveServerLocale } from "@/i18n/server";
+import { buildLocalizedMetadata } from "@/i18n/seo";
 import { FRAMEWORKS } from "@/lib/frameworks";
 import { FrameworkHubInteractive } from "@/components/frameworks/FrameworkHubInteractive";
 import { FrameworkEditorialDirectory } from "@/components/frameworks/FrameworkEditorialDirectory";
 import { ArrowRight, Layers } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Documented Framework Support | OMNiGRC",
-  description:
-    "Map once and align across ISO 27001, SOC 2, ISO 42001, GDPR, DPDP Act 2023, and HIPAA Security Rule with OMNiGRC connected workflows.",
-  openGraph: {
-    title: "Documented Framework Support | OMNiGRC",
-    description:
-      "Unified governance architecture across global cybersecurity, data protection, and AI regulations.",
-    url: "https://omnigrc.co/frameworks",
-    siteName: "OMNiGRC",
-    type: "website",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale } = await resolveServerLocale();
+  return buildLocalizedMetadata({
+    locale,
+    pathname: "/frameworks",
+    routeKey: "frameworks",
+  });
+}
 
 export default function FrameworksHubPage() {
   return (

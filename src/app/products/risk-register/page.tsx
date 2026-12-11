@@ -2,6 +2,8 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/layout/Header";
+import { getServerI18n } from "@/i18n/server";
+import { buildLocalizedMetadata } from "@/i18n/seo";
 import { Footer } from "@/components/layout/Footer";
 import {
   ShieldAlert,
@@ -32,10 +34,17 @@ import {
 } from "lucide-react";
 import { RiskMatrix } from "@/components/workflows/RiskMatrix";
 
-export const metadata: Metadata = {
-  title: "Risk Register | OMNiGRC Connected Workflows",
-  description: "Maintain continuous risk registers with calibrated 5x5 Likelihood × Impact scoring mapped directly to tracked infrastructure assets.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale, tPhrase } = await getServerI18n();
+  return buildLocalizedMetadata({
+    locale,
+    pathname: "/products/risk-register",
+    titleOverride: tPhrase("Risk Register"),
+    descriptionOverride: tPhrase(
+      "Maintain continuous risk registers with calibrated 5x5 Likelihood × Impact scoring mapped directly to tracked infrastructure assets."
+    ),
+  });
+}
 
 export default function RiskRegisterPage() {
   return (

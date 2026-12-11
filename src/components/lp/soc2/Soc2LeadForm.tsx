@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { collectClientAttribution } from "@/lib/attribution";
 import { markPendingDemoConversion } from "@/lib/google-ads";
+import { useI18n } from "@/i18n/context";
 import {
   ShieldCheck,
   CheckCircle2,
@@ -70,6 +71,7 @@ const BLOCKED_PERSONAL_DOMAINS = new Set([
 ]);
 
 export const Soc2LeadForm: React.FC = () => {
+  const { t, tPhrase, isRtl } = useI18n();
   const router = useRouter();
   const [formData, setFormData] = useState<FormState>({
     fullName: "",
@@ -89,9 +91,9 @@ export const Soc2LeadForm: React.FC = () => {
     const newErrors: FormErrors = {};
 
     if (!formData.fullName.trim()) {
-      newErrors.fullName = "Please enter your full name.";
+      newErrors.fullName = t("forms.errors.nameRequired");
     } else if (formData.fullName.trim().length < 2) {
-      newErrors.fullName = "Name must be at least 2 characters.";
+      newErrors.fullName = t("forms.errors.nameTooShort");
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -99,23 +101,22 @@ export const Soc2LeadForm: React.FC = () => {
     const emailDomain = emailTrimmed.split("@")[1] || "";
 
     if (!emailTrimmed) {
-      newErrors.workEmail = "Please enter your corporate work email.";
+      newErrors.workEmail = t("forms.errors.emailRequired");
     } else if (!emailRegex.test(emailTrimmed)) {
-      newErrors.workEmail = "Please enter a valid email address.";
+      newErrors.workEmail = t("forms.errors.emailInvalid");
     } else if (BLOCKED_PERSONAL_DOMAINS.has(emailDomain)) {
-      newErrors.workEmail =
-        "Please provide a corporate work email (Gmail, Yahoo, and Outlook are not accepted).";
+      newErrors.workEmail = t("forms.errors.emailCorporateOnly");
     }
 
     if (!formData.companyName.trim()) {
-      newErrors.companyName = "Please enter your company or organisation name.";
+      newErrors.companyName = t("forms.errors.companyRequired");
     }
 
     const phoneDigits = formData.phone.replace(/\D/g, "");
     if (!formData.phone.trim()) {
-      newErrors.phone = "Please enter your contact phone number.";
+      newErrors.phone = t("forms.errors.phoneRequired");
     } else if (phoneDigits.length < 7 || phoneDigits.length > 15) {
-      newErrors.phone = "Please enter a valid phone number (7–15 digits).";
+      newErrors.phone = t("forms.errors.phoneInvalid");
     }
 
     setErrors(newErrors);
@@ -462,12 +463,12 @@ export const Soc2LeadForm: React.FC = () => {
           {isSubmitting ? (
             <>
               <Loader2 className="w-4 h-4 animate-spin" />
-              <span>Scheduling Walkthrough...</span>
+              <span>{t("common.submitting")}</span>
             </>
           ) : (
             <>
-              <span>Book a 20-Min Demo</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>{tPhrase("Book a 20-Min Demo")}</span>
+              <ArrowRight className={`w-4 h-4 ${isRtl ? "rotate-180" : ""}`} />
             </>
           )}
         </button>

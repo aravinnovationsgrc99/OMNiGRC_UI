@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useI18n } from "@/i18n/context";
 import {
   CheckCircle2,
   Lock,
@@ -35,6 +36,7 @@ interface PartnerFormProps {
 }
 
 export const PartnerForm: React.FC<PartnerFormProps> = ({ initialType }) => {
+  const { t, isRtl } = useI18n();
   const router = useRouter();
   const [formData, setFormData] = useState({
     fullName: "",
@@ -85,7 +87,7 @@ export const PartnerForm: React.FC<PartnerFormProps> = ({ initialType }) => {
     const newErrors: { [key: string]: string } = {};
 
     if (!formData.fullName.trim()) {
-      newErrors.fullName = "Full name is required";
+      newErrors.fullName = t("forms.errors.nameRequired");
     }
 
     // Corporate email validation
@@ -129,14 +131,13 @@ export const PartnerForm: React.FC<PartnerFormProps> = ({ initialType }) => {
     const emailDomain = emailTrimmed.split("@")[1] || "";
 
     if (!emailTrimmed || !emailRegex.test(emailTrimmed)) {
-      newErrors.businessEmail = "A valid business email address is required";
+      newErrors.businessEmail = t("forms.errors.emailInvalid");
     } else if (BLOCKED_PERSONAL_DOMAINS.has(emailDomain)) {
-      newErrors.businessEmail =
-        "Please use a business or work email address (personal providers like Gmail, Yahoo, and Outlook are not accepted).";
+      newErrors.businessEmail = t("forms.errors.emailCorporateOnly");
     }
 
     if (!formData.companyName.trim()) {
-      newErrors.companyName = "Company or organization name is required";
+      newErrors.companyName = t("forms.errors.companyRequired");
     }
 
     if (!formData.jobTitle.trim()) {
@@ -541,12 +542,12 @@ export const PartnerForm: React.FC<PartnerFormProps> = ({ initialType }) => {
                     {isSubmitting ? (
                       <>
                         <RefreshCw className="w-4 h-4 animate-spin" />
-                        <span>Submitting Partnership Enquiry...</span>
+                        <span>{t("common.submitting")}</span>
                       </>
                     ) : (
                       <>
-                        <span>Submit Partnership Enquiry</span>
-                        <Send className="w-4 h-4" />
+                        <span>{t("forms.submitPartnerCta")}</span>
+                        <Send className={`w-4 h-4 ${isRtl ? "-scale-x-100" : ""}`} />
                       </>
                     )}
                   </button>

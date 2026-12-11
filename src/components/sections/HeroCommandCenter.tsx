@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useI18n } from "@/i18n/context";
 import {
   Server,
   ShieldCheck,
@@ -93,6 +94,7 @@ const ASSET_NODES: AssetNode[] = [
 ];
 
 export const HeroCommandCenter: React.FC = () => {
+  const { formatNumber, tPhrase } = useI18n();
   const [selectedAssetId, setSelectedAssetId] = useState<string>("asset-aws");
   const [isScanning, setIsScanning] = useState<boolean>(false);
   const [auditScanCount, setAuditScanCount] = useState<number>(1420);
@@ -148,8 +150,8 @@ export const HeroCommandCenter: React.FC = () => {
             <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-navy-950 border border-slate-800 text-xs font-mono text-slate-300">
               <Activity className="h-3.5 w-3.5 text-[#00d2b4] animate-pulse" />
               <span>
-                Total Verifications:{" "}
-                <strong className="text-white font-bold">{auditScanCount.toLocaleString()}</strong>
+                {tPhrase("Total Verifications:")}{" "}
+                <strong className="text-white font-bold">{formatNumber(auditScanCount)}</strong>
               </span>
             </div>
 

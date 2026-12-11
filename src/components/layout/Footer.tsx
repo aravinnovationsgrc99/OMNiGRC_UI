@@ -1,7 +1,10 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Lock } from "lucide-react";
+import { useI18n } from "@/i18n/context";
 
 const coreWorkflows = [
   { name: "Risk Register", href: "/products/risk-register" },
@@ -38,6 +41,7 @@ const resources = [
 ];
 
 export const Footer: React.FC = () => {
+  const { t, tPhrase, isRtl } = useI18n();
   return (
     <footer className="relative w-full overflow-hidden bg-[#FAF6F2] dark:bg-[#0A111F] pt-8 pb-8 sm:pt-10 sm:pb-10 lg:pt-12 lg:pb-10 text-slate-800 dark:text-slate-200 font-sans border-t border-slate-200/80 dark:border-slate-800/80 transition-colors duration-200 select-none">
       {/* 
@@ -172,7 +176,7 @@ export const Footer: React.FC = () => {
           <div>
             <div className="w-7 h-[2.5px] bg-[#F15E1C] rounded-full mb-3" />
             <h3 className="text-[12px] sm:text-[12.5px] font-extrabold text-slate-900 dark:text-slate-100 tracking-[0.06em] uppercase mb-3.5">
-              CORE WORKFLOWS
+              {t("footer.coreWorkflowsCol")}
             </h3>
             <ul className="flex flex-col space-y-2 text-[13px] sm:text-[13.5px]">
               {coreWorkflows.map((item) => (
@@ -181,10 +185,10 @@ export const Footer: React.FC = () => {
                     href={item.href}
                     className="group inline-flex items-center text-slate-700 dark:text-slate-300 hover:text-[#F15E1C] dark:hover:text-[#F15E1C] transition-colors font-medium leading-normal py-0.5"
                   >
-                    <span className="text-[#F15E1C] font-semibold text-[11.5px] leading-none select-none mr-2.5 shrink-0 transition-transform group-hover:translate-x-0.5">
+                    <span className={`text-[#F15E1C] font-semibold text-[11.5px] leading-none select-none me-2.5 shrink-0 transition-transform ${isRtl ? "rtl-mirror" : "group-hover:translate-x-0.5"}`}>
                       &gt;
                     </span>
-                    <span>{item.name}</span>
+                    <span>{tPhrase(item.name)}</span>
                   </Link>
                 </li>
               ))}
@@ -193,10 +197,10 @@ export const Footer: React.FC = () => {
                   href="/products/risk-register"
                   className="group inline-flex items-center text-[#D4521A] dark:text-[#F15E1C] font-bold hover:text-[#F15E1C] dark:hover:text-[#ff783e] transition-colors leading-normal py-0.5"
                 >
-                  <span className="font-bold text-[11.5px] leading-none select-none mr-2.5 shrink-0 transition-transform group-hover:translate-x-0.5">
+                  <span className={`font-bold text-[11.5px] leading-none select-none me-2.5 shrink-0 transition-transform ${isRtl ? "rtl-mirror" : "group-hover:translate-x-0.5"}`}>
                     &gt;
                   </span>
-                  <span>All 10 GRC Modules &rarr;</span>
+                  <span>{t("nav.allModulesLink")}</span>
                 </Link>
               </li>
             </ul>
@@ -206,7 +210,7 @@ export const Footer: React.FC = () => {
           <div>
             <div className="w-7 h-[2.5px] bg-[#F15E1C] rounded-full mb-3" />
             <h3 className="text-[12px] sm:text-[12.5px] font-extrabold text-slate-900 dark:text-slate-100 tracking-[0.06em] uppercase mb-3.5">
-              FRAMEWORKS
+              {t("footer.frameworksCol")}
             </h3>
             <ul className="flex flex-col space-y-2 text-[13px] sm:text-[13.5px]">
               {frameworks.map((item) => (
@@ -215,10 +219,10 @@ export const Footer: React.FC = () => {
                     href={item.href}
                     className="group inline-flex items-center text-slate-700 dark:text-slate-300 hover:text-[#F15E1C] dark:hover:text-[#F15E1C] transition-colors font-medium leading-normal py-0.5"
                   >
-                    <span className="text-[#F15E1C] font-semibold text-[11.5px] leading-none select-none mr-2.5 shrink-0 transition-transform group-hover:translate-x-0.5">
+                    <span className={`text-[#F15E1C] font-semibold text-[11.5px] leading-none select-none me-2.5 shrink-0 transition-transform ${isRtl ? "rtl-mirror" : "group-hover:translate-x-0.5"}`}>
                       &gt;
                     </span>
-                    <span>{item.name}</span>
+                    <span>{tPhrase(item.name)}</span>
                   </Link>
                 </li>
               ))}
@@ -229,7 +233,7 @@ export const Footer: React.FC = () => {
           <div>
             <div className="w-7 h-[2.5px] bg-[#F15E1C] rounded-full mb-3" />
             <h3 className="text-[12px] sm:text-[12.5px] font-extrabold text-slate-900 dark:text-slate-100 tracking-[0.06em] uppercase mb-3.5">
-              SOLUTIONS
+              {t("footer.solutionsCol")}
             </h3>
             <ul className="flex flex-col space-y-2 text-[13px] sm:text-[13.5px]">
               {solutions.map((item) => (
@@ -238,10 +242,10 @@ export const Footer: React.FC = () => {
                     href={item.href}
                     className="group inline-flex items-center text-slate-700 dark:text-slate-300 hover:text-[#F15E1C] dark:hover:text-[#F15E1C] transition-colors font-medium leading-normal py-0.5"
                   >
-                    <span className="text-[#F15E1C] font-semibold text-[11.5px] leading-none select-none mr-2.5 shrink-0 transition-transform group-hover:translate-x-0.5">
+                    <span className={`text-[#F15E1C] font-semibold text-[11.5px] leading-none select-none me-2.5 shrink-0 transition-transform ${isRtl ? "rtl-mirror" : "group-hover:translate-x-0.5"}`}>
                       &gt;
                     </span>
-                    <span>{item.name}</span>
+                    <span>{tPhrase(item.name)}</span>
                   </Link>
                 </li>
               ))}
@@ -252,7 +256,7 @@ export const Footer: React.FC = () => {
           <div>
             <div className="w-7 h-[2.5px] bg-[#F15E1C] rounded-full mb-3" />
             <h3 className="text-[12px] sm:text-[12.5px] font-extrabold text-slate-900 dark:text-slate-100 tracking-[0.06em] uppercase mb-3.5">
-              RESOURCES
+              {t("footer.resourcesCol")}
             </h3>
             <ul className="flex flex-col space-y-2 text-[13px] sm:text-[13.5px]">
               {resources.map((item) => (
@@ -261,10 +265,10 @@ export const Footer: React.FC = () => {
                     href={item.href}
                     className="group inline-flex items-center text-slate-700 dark:text-slate-300 hover:text-[#F15E1C] dark:hover:text-[#F15E1C] transition-colors font-medium leading-normal py-0.5"
                   >
-                    <span className="text-[#F15E1C] font-semibold text-[11.5px] leading-none select-none mr-2.5 shrink-0 transition-transform group-hover:translate-x-0.5">
+                    <span className={`text-[#F15E1C] font-semibold text-[11.5px] leading-none select-none me-2.5 shrink-0 transition-transform ${isRtl ? "rtl-mirror" : "group-hover:translate-x-0.5"}`}>
                       &gt;
                     </span>
-                    <span>{item.name}</span>
+                    <span>{tPhrase(item.name)}</span>
                   </Link>
                 </li>
               ))}
@@ -275,7 +279,7 @@ export const Footer: React.FC = () => {
           <div className="col-span-2 md:col-span-3 lg:col-span-1">
             <div className="w-7 h-[2.5px] bg-[#F15E1C] rounded-full mb-3" />
             <h3 className="text-[12px] sm:text-[12.5px] font-extrabold text-slate-900 dark:text-slate-100 tracking-[0.06em] uppercase mb-3.5">
-              TRUST &amp; SECURITY
+              {t("footer.trustCol")}
             </h3>
 
             {/* Tenant Isolated Security Card */}
@@ -285,10 +289,10 @@ export const Footer: React.FC = () => {
               </div>
               <div className="space-y-1">
                 <div className="text-[13.5px] sm:text-[14px] font-bold text-slate-900 dark:text-white leading-snug">
-                  Tenant Isolated
+                  {t("footer.tenantIsolated")}
                 </div>
                 <p className="text-[11.5px] sm:text-[12px] text-slate-600 dark:text-slate-300 leading-[1.4] font-medium">
-                  Advisory AI with data minimization. AI assists; human oversight approves.
+                  {t("footer.tenantIsolatedDesc")}
                 </p>
               </div>
             </div>
@@ -336,10 +340,10 @@ export const Footer: React.FC = () => {
             <div className="hidden lg:block h-7 sm:h-8 w-px bg-slate-300 dark:bg-slate-700/80 shrink-0 mx-1.5" aria-hidden="true" />
 
             {/* Tagline and Copyright */}
-            <div className="text-[12px] sm:text-[12.5px] leading-tight text-slate-600 dark:text-slate-300 font-medium text-center sm:text-left whitespace-nowrap">
-              <div className="text-slate-800 dark:text-slate-100 font-bold">Unified Risk, Asset, And Control Management.</div>
+            <div className="text-[12px] sm:text-[12.5px] leading-tight text-slate-600 dark:text-slate-300 font-medium text-center sm:text-start">
+              <div className="text-slate-800 dark:text-slate-100 font-bold">{t("footer.tagline")}</div>
               <div className="text-slate-600 dark:text-slate-300 mt-0.5">
-                © 2026 OMNiGRC. All rights reserved.
+                {t("footer.rightsReserved")}
               </div>
             </div>
           </div>
@@ -438,19 +442,19 @@ export const Footer: React.FC = () => {
                 href="/privacy-policy"
                 className="hover:text-[#F15E1C] dark:hover:text-[#F15E1C] transition-colors whitespace-nowrap"
               >
-                Privacy Policy
+                {t("footer.privacyPolicy")}
               </Link>
               <Link
                 href="/terms-of-service"
                 className="hover:text-[#F15E1C] dark:hover:text-[#F15E1C] transition-colors whitespace-nowrap"
               >
-                Terms of Service
+                {t("footer.termsOfService")}
               </Link>
               <Link
                 href="/trust"
                 className="hover:text-[#F15E1C] dark:hover:text-[#F15E1C] transition-colors whitespace-nowrap"
               >
-                Security Overview
+                {t("footer.securityOverview")}
               </Link>
             </div>
           </div>

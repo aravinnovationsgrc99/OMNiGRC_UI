@@ -20,27 +20,18 @@ import {
 } from "@/components/lp/hipaa/HipaaVisualDiagrams";
 import { HipaaFaq } from "@/components/lp/hipaa/HipaaFaq";
 import { MobileStickyCta } from "@/components/lp/MobileStickyCta";
+import { resolveServerLocale } from "@/i18n/server";
+import { buildLocalizedMetadata } from "@/i18n/seo";
 
-export const metadata: Metadata = {
-  title: "HIPAA Security Rule Readiness & BAA Governance Software",
-  description:
-    "Organize HIPAA §164.308 Administrative, §164.310 Physical, and §164.312 Technical Safeguards, §164.308(a)(1) Risk Analyses, and §164.314 BAA tracking in OMNiGRC.",
-  alternates: {
-    canonical: "https://www.omnigrc.co/lp/hipaa",
-  },
-  openGraph: {
-    title: "HIPAA Security Rule Readiness & BAA Governance | OMNiGRC",
-    description:
-      "Demonstrate continuous ePHI safeguard readiness across Covered Entities and Business Associates with SOC 2 & ISO 27001 control reuse.",
-    url: "https://www.omnigrc.co/lp/hipaa",
-    siteName: "OMNiGRC",
-    type: "website",
-  },
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale } = await resolveServerLocale();
+  return buildLocalizedMetadata({
+    locale,
+    pathname: "/lp/hipaa",
+    routeKey: "lpHipaa",
+    noIndex: true,
+  });
+}
 
 const NEXT_STEPS = [
   {

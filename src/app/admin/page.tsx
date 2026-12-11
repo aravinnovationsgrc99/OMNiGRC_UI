@@ -4,7 +4,9 @@ import { redirect } from "next/navigation";
 import { isAuthenticatedAdmin } from "@/lib/admin-auth";
 import { getAllPosts } from "@/lib/blog-storage";
 import { AdminHeader } from "@/components/admin/AdminHeader";
-import { FileText, CheckCircle2, Clock, PlusCircle, ArrowRight, Edit, Sparkles, Eye } from "lucide-react";
+import { getServerI18n } from "@/i18n/server";
+import { formatLocaleDate, formatLocaleNumber } from "@/i18n/formatters";
+import { FileText, CheckCircle2, Clock, PlusCircle, ArrowRight, Edit, Eye } from "lucide-react";
 
 export default async function AdminDashboardPage() {
   const isAdmin = await isAuthenticatedAdmin();
@@ -13,6 +15,7 @@ export default async function AdminDashboardPage() {
     redirect("/admin/login");
   }
 
+  const { locale, t, tPhrase } = await getServerI18n();
   const posts = await getAllPosts(true);
 
   const totalPosts = posts.length;
@@ -30,10 +33,10 @@ export default async function AdminDashboardPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 p-space-card rounded-3xl bg-navy-900 border border-navy-800 shadow-xl">
             <div>
               <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                Blog Management Dashboard
+                {t("admin.dashboardHeading")}
               </h1>
               <p className="text-xs sm:text-sm text-slate-400 mt-1">
-                Manage OMNiGRC public resource articles, draft new compliance guides, and control publication status.
+                {tPhrase("Manage OMNiGRC public resource articles, draft new compliance guides, and control publication status.")}
               </p>
             </div>
 
@@ -51,7 +54,7 @@ export default async function AdminDashboardPage() {
             <div className="p-space-card rounded-2xl bg-navy-900 border border-navy-800 shadow-md flex items-center justify-between">
               <div>
                 <p className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-1">Total Posts</p>
-                <h3 className="text-3xl font-extrabold text-white">{totalPosts}</h3>
+                <h3 className="text-3xl font-extrabold text-white">{formatLocaleNumber(totalPosts, locale)}</h3>
               </div>
               <div className="w-12 h-12 rounded-2xl bg-blue-950/60 border border-blue-800/60 text-blue-400 flex items-center justify-center">
                 <FileText className="w-6 h-6" />
@@ -60,8 +63,8 @@ export default async function AdminDashboardPage() {
 
             <div className="p-space-card rounded-2xl bg-navy-900 border border-navy-800 shadow-md flex items-center justify-between">
               <div>
-                <p className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-1">Published</p>
-                <h3 className="text-3xl font-extrabold text-emerald-400">{publishedPosts}</h3>
+                <p className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-1">{t("admin.statusOptions.PUBLISHED")}</p>
+                <h3 className="text-3xl font-extrabold text-emerald-400">{formatLocaleNumber(publishedPosts, locale)}</h3>
               </div>
               <div className="w-12 h-12 rounded-2xl bg-emerald-950/60 border border-emerald-800/60 text-emerald-400 flex items-center justify-center">
                 <CheckCircle2 className="w-6 h-6" />
@@ -70,8 +73,8 @@ export default async function AdminDashboardPage() {
 
             <div className="p-space-card rounded-2xl bg-navy-900 border border-navy-800 shadow-md flex items-center justify-between">
               <div>
-                <p className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-1">Drafts</p>
-                <h3 className="text-3xl font-extrabold text-amber-400">{draftPosts}</h3>
+                <p className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-1">{t("admin.statusOptions.DRAFT")}</p>
+                <h3 className="text-3xl font-extrabold text-amber-400">{formatLocaleNumber(draftPosts, locale)}</h3>
               </div>
               <div className="w-12 h-12 rounded-2xl bg-amber-950/60 border border-amber-800/60 text-amber-400 flex items-center justify-center">
                 <Clock className="w-6 h-6" />
@@ -138,11 +141,7 @@ export default async function AdminDashboardPage() {
                       </td>
 
                       <td className="px-6 py-4 text-slate-400 font-mono text-[11px]">
-                        {new Date(post.updatedAt || post.createdAt).toLocaleDateString("en-US", {
-                          month: "short",
-                          day: "numeric",
-                          year: "numeric"
-                        })}
+                        {formatLocaleDate(post.updatedAt || post.createdAt, locale)}
                       </td>
 
                       <td className="px-6 py-4 text-right space-x-2">

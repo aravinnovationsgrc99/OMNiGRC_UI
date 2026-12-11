@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { collectClientAttribution } from "@/lib/attribution";
 import { markPendingDemoConversion } from "@/lib/google-ads";
+import { useI18n } from "@/i18n/context";
 import {
   ShieldCheck,
   CheckCircle2,
@@ -35,6 +36,7 @@ interface FormErrors {
 }
 
 export const IsoLeadForm: React.FC = () => {
+  const { t, tPhrase, isRtl } = useI18n();
   const router = useRouter();
   const [formData, setFormData] = useState<FormState>({
     fullName: "",
@@ -54,26 +56,26 @@ export const IsoLeadForm: React.FC = () => {
     const newErrors: FormErrors = {};
 
     if (!formData.fullName.trim()) {
-      newErrors.fullName = "Please enter your full name.";
+      newErrors.fullName = t("forms.errors.nameRequired");
     } else if (formData.fullName.trim().length < 2) {
-      newErrors.fullName = "Name must be at least 2 characters.";
+      newErrors.fullName = t("forms.errors.nameTooShort");
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!formData.workEmail.trim()) {
-      newErrors.workEmail = "Please enter your work email.";
+      newErrors.workEmail = t("forms.errors.emailRequired");
     } else if (!emailRegex.test(formData.workEmail.trim())) {
-      newErrors.workEmail = "Please enter a valid work email address.";
+      newErrors.workEmail = t("forms.errors.emailInvalid");
     }
 
     if (!formData.companyName.trim()) {
-      newErrors.companyName = "Please enter your company or organisation name.";
+      newErrors.companyName = t("forms.errors.companyRequired");
     }
 
     if (!formData.phone.trim()) {
-      newErrors.phone = "Please enter your contact phone number.";
+      newErrors.phone = t("forms.errors.phoneRequired");
     } else if (formData.phone.trim().length < 6) {
-      newErrors.phone = "Please enter a valid phone number.";
+      newErrors.phone = t("forms.errors.phoneInvalid");
     }
 
     setErrors(newErrors);
@@ -136,7 +138,7 @@ export const IsoLeadForm: React.FC = () => {
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok || !data.success) {
-        throw new Error(data.error || "Unable to submit request. Please try again or email us directly at contact@omnigrc.co.");
+        throw new Error(data.error || t("forms.errors.submitFailed"));
       }
 
       markPendingDemoConversion("/lp/iso-27001", data.submissionId);
@@ -144,10 +146,7 @@ export const IsoLeadForm: React.FC = () => {
       setIsSuccess(true);
       router.push("/thank-you");
     } catch (err: any) {
-      setSubmitError(
-        err?.message ||
-          "Unable to submit request. Please try again or email us directly at contact@omnigrc.co."
-      );
+      setSubmitError(err?.message || t("forms.errors.submitFailed"));
     } finally {
       setIsSubmitting(false);
     }
@@ -431,12 +430,12 @@ export const IsoLeadForm: React.FC = () => {
             {isSubmitting ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin text-white" />
-                <span>Scheduling Demo...</span>
+                <span>{t("common.submitting")}</span>
               </>
             ) : (
               <>
-                <span>Book a 20-Min Demo</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                <span>{tPhrase("Book a 20-Min Demo")}</span>
+                <ArrowRight className={`w-4 h-4 transition-transform ${isRtl ? "rotate-180 group-hover:-translate-x-0.5" : "group-hover:translate-x-0.5"}`} />
               </>
             )}
           </button>

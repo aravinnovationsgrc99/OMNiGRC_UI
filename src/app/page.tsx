@@ -1,4 +1,7 @@
 import React from "react";
+import type { Metadata } from "next";
+import { resolveServerLocale } from "@/i18n/server";
+import { buildLocalizedMetadata } from "@/i18n/seo";
 
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -11,6 +14,15 @@ import { CoverageSection } from "@/components/sections/CoverageSection";
 import { HomeBlogSection } from "@/components/sections/HomeBlogSection";
 import { DeploymentSection } from "@/components/sections/DeploymentSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale } = await resolveServerLocale();
+  return buildLocalizedMetadata({
+    locale,
+    pathname: "/",
+    routeKey: "home",
+  });
+}
 
 export default function Home() {
   return (

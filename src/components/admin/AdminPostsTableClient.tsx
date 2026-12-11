@@ -5,12 +5,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BlogPost, PostStatus } from "@/lib/blog-types";
 import { Search, PlusCircle, Filter, Edit, Trash2, Eye, ToggleLeft, ToggleRight, Sparkles, AlertCircle } from "lucide-react";
+import { useI18n } from "@/i18n/context";
 
 interface AdminPostsTableClientProps {
   initialPosts: BlogPost[];
 }
 
 export function AdminPostsTableClient({ initialPosts }: AdminPostsTableClientProps) {
+  const { formatDate, t, tPhrase } = useI18n();
   const router = useRouter();
   const [posts, setPosts] = useState<BlogPost[]>(initialPosts);
   const [searchQuery, setSearchQuery] = useState("");
@@ -211,8 +213,8 @@ export function AdminPostsTableClient({ initialPosts }: AdminPostsTableClientPro
 
                     <td className="px-6 py-4 font-mono text-[11px] text-slate-400 whitespace-nowrap">
                       {post.publishedAt
-                        ? new Date(post.publishedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
-                        : "Draft (Not Published)"}
+                        ? formatDate(post.publishedAt)
+                        : tPhrase("Draft (Not Published)")}
                     </td>
 
                     <td className="px-6 py-4 text-right space-x-2 whitespace-nowrap">
