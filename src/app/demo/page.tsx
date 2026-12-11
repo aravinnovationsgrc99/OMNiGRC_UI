@@ -216,11 +216,11 @@ function DemoPageContent() {
           <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Left Column: Expectations & Benefits */}
             <div className="lg:col-span-6 space-y-6 sm:space-y-8">
-              <div className="text-left">
-                <h2 className="text-lg sm:text-2xl lg:text-3xl text-[#0d1b36] dark:text-white font-bold tracking-tight text-left">
+              <div className="text-start">
+                <h2 className="text-lg sm:text-2xl lg:text-3xl text-[#0d1b36] dark:text-white font-bold tracking-tight text-start">
                   {content.walkthroughTitle}
                 </h2>
-                <p className="text-xs sm:text-sm text-[#5a4138] dark:text-slate-400 mt-2 leading-relaxed text-left">
+                <p className="text-xs sm:text-sm text-[#5a4138] dark:text-slate-400 mt-2 leading-relaxed text-start">
                   {content.walkthroughDescription}
                 </p>
               </div>
@@ -231,7 +231,7 @@ function DemoPageContent() {
                     <div className="p-1 rounded-full bg-[#ffdbcf] dark:bg-orange-950/30 text-[#380d00] dark:text-orange-400 shrink-0 mt-0.5">
                       <CheckCircle2 className="h-4 w-4 text-[#F15E1C]" />
                     </div>
-                    <span className="text-[#0d1b36] dark:text-slate-200 text-xs font-semibold leading-relaxed text-left">{benefit}</span>
+                    <span className="text-[#0d1b36] dark:text-slate-200 text-xs font-semibold leading-relaxed text-start">{benefit}</span>
                   </div>
                 ))}
               </div>
@@ -239,9 +239,9 @@ function DemoPageContent() {
               {/* Product Truth Boundary Notice */}
               <div className="p-4 sm:p-5 rounded-2xl bg-[#faf8ff] dark:bg-navy-900 border border-slate-300 dark:border-navy-700/60 flex items-start gap-3">
                 <Lock className="h-5 w-5 text-[#b83d00] dark:text-[#F15E1C] shrink-0 mt-0.5" aria-hidden="true" />
-                <div className="text-left">
+                <div className="text-start">
                   <p className="text-xs font-mono font-bold text-[#b83d00] dark:text-orange-400 uppercase mb-0.5">CONFIDENTIAL &amp; TENANT ISOLATED</p>
-                  <p className="text-xs text-[#5a4138] dark:text-slate-400 leading-relaxed text-left">
+                  <p className="text-xs text-[#5a4138] dark:text-slate-400 leading-relaxed text-start">
                     Your request details remain confidential. OMNiGRC adheres strictly to application-level tenant isolation and data minimization standards.
                   </p>
                 </div>
@@ -251,10 +251,10 @@ function DemoPageContent() {
             {/* Right Column: Intake Form Card */}
             <div className="lg:col-span-6">
               <div className="rounded-3xl border border-slate-300 dark:border-navy-700/60 bg-[#f1f3ff] dark:bg-navy-950/30 p-5 sm:p-6 md:p-8 shadow-xl">
-                <h3 className="text-xl sm:text-2xl font-bold text-left text-[#0d1b36] dark:text-white mb-2">{content.formTitle}</h3>
-                <p className="text-xs text-[#5a4138] dark:text-slate-400 mb-6 text-left">{content.formDescription}</p>
+                <h3 className="text-xl sm:text-2xl font-bold text-start text-[#0d1b36] dark:text-white mb-2">{content.formTitle}</h3>
+                <p className="text-xs text-[#5a4138] dark:text-slate-400 mb-6 text-start">{content.formDescription}</p>
 
-                <form onSubmit={handleSubmit} className="space-y-4 text-left" noValidate>
+                <form onSubmit={handleSubmit} className="space-y-4 text-start" noValidate>
                   {/* Anti-spam honeypot field (hidden from genuine users) */}
                   <div className="hidden" aria-hidden="true">
                     <label htmlFor="demo-hp-field">Leave blank</label>
@@ -450,7 +450,7 @@ function DemoPageContent() {
                         ? t("common.submitting")
                         : tPhrase("Request Demo Walkthrough")}
                     </span>
-                    <ArrowRight className="h-5 w-5 shrink-0" />
+                    <ArrowRight className="h-5 w-5 shrink-0 rtl-mirror" />
                   </button>
                 </form>
               </div>

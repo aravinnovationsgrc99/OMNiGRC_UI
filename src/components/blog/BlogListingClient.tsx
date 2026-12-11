@@ -54,7 +54,7 @@ export function BlogListingClient({ initialPosts }: BlogListingClientProps) {
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 p-4 rounded-2xl bg-[#faf8ff] dark:bg-navy-950/60 border border-slate-300 dark:border-navy-700/60 shadow-sm">
         {/* Category Pills */}
         <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar">
-          <Filter className="w-4 h-4 text-[#F15E1C] shrink-0 ml-1 hidden sm:block" />
+          <Filter className="w-4 h-4 text-[#F15E1C] shrink-0 ms-1 hidden sm:block" />
           {categories.map((cat) => {
             const isActive = selectedCategory === cat;
             return (
@@ -74,13 +74,13 @@ export function BlogListingClient({ initialPosts }: BlogListingClientProps) {
 
         {/* Search Input */}
         <div className="relative min-w-[260px]">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+          <Search className="absolute start-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
           <input
             type="text"
             placeholder="Search articles, SOC 2, NIST..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 text-xs font-medium rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-navy-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#F15E1C] transition-colors"
+            className="w-full ps-10 pe-4 py-2 text-xs font-medium rounded-xl bg-white dark:bg-navy-900 border border-slate-300 dark:border-navy-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#F15E1C] transition-colors"
           />
         </div>
       </div>
