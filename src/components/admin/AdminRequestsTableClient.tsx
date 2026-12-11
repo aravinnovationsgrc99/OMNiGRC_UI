@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { DemoRequest, RequestStatus, RequestType } from "@/lib/demo-requests";
+import { extractCampaignNameFromRecord } from "@/lib/campaigns";
 import {
   Search,
   Filter,
@@ -22,12 +23,14 @@ import {
   ChevronRight,
   X
 } from "lucide-react";
+import { useI18n } from "@/i18n/context";
 
 interface AdminRequestsTableClientProps {
   initialRequests: DemoRequest[];
 }
 
 export function AdminRequestsTableClient({ initialRequests }: AdminRequestsTableClientProps) {
+  const { formatDateTime, formatNumber, tPhrase } = useI18n();
   const [requests, setRequests] = useState<DemoRequest[]>(initialRequests);
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
@@ -172,8 +175,8 @@ export function AdminRequestsTableClient({ initialRequests }: AdminRequestsTable
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
         <div className="p-5 rounded-2xl bg-navy-900 border border-navy-800 shadow-md flex items-center justify-between">
           <div>
-            <p className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-1">Total Submissions</p>
-            <h3 className="text-2xl font-extrabold text-white">{totalCount}</h3>
+            <p className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-1">{tPhrase("Total Submissions")}</p>
+            <h3 className="text-2xl font-extrabold text-white">{formatNumber(totalCount)}</h3>
           </div>
           <div className="w-10 h-10 rounded-xl bg-navy-950 border border-navy-700 text-slate-300 flex items-center justify-center">
             <Inbox className="w-5 h-5" />
@@ -182,8 +185,8 @@ export function AdminRequestsTableClient({ initialRequests }: AdminRequestsTable
 
         <div className="p-5 rounded-2xl bg-navy-900 border border-navy-800 shadow-md flex items-center justify-between">
           <div>
-            <p className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-1">New Pending</p>
-            <h3 className="text-2xl font-extrabold text-blue-400">{newCount}</h3>
+            <p className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-1">{tPhrase("New Pending")}</p>
+            <h3 className="text-2xl font-extrabold text-blue-400">{formatNumber(newCount)}</h3>
           </div>
           <div className="w-10 h-10 rounded-xl bg-blue-950/80 border border-blue-800 text-blue-400 flex items-center justify-center">
             <Sparkles className="w-5 h-5" />
@@ -192,8 +195,8 @@ export function AdminRequestsTableClient({ initialRequests }: AdminRequestsTable
 
         <div className="p-5 rounded-2xl bg-navy-900 border border-navy-800 shadow-md flex items-center justify-between">
           <div>
-            <p className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-1">Contacted</p>
-            <h3 className="text-2xl font-extrabold text-amber-400">{contactedCount}</h3>
+            <p className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-1">{tPhrase("Contacted")}</p>
+            <h3 className="text-2xl font-extrabold text-amber-400">{formatNumber(contactedCount)}</h3>
           </div>
           <div className="w-10 h-10 rounded-xl bg-amber-950/80 border border-amber-800 text-amber-400 flex items-center justify-center">
             <UserCheck className="w-5 h-5" />
@@ -202,8 +205,8 @@ export function AdminRequestsTableClient({ initialRequests }: AdminRequestsTable
 
         <div className="p-5 rounded-2xl bg-navy-900 border border-navy-800 shadow-md flex items-center justify-between">
           <div>
-            <p className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-1">Closed / Qualified</p>
-            <h3 className="text-2xl font-extrabold text-emerald-400">{closedCount}</h3>
+            <p className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-1">{tPhrase("Closed / Qualified")}</p>
+            <h3 className="text-2xl font-extrabold text-emerald-400">{formatNumber(closedCount)}</h3>
           </div>
           <div className="w-10 h-10 rounded-xl bg-emerald-950/80 border border-emerald-800 text-emerald-400 flex items-center justify-center">
             <CheckCheck className="w-5 h-5" />
@@ -268,7 +271,7 @@ export function AdminRequestsTableClient({ initialRequests }: AdminRequestsTable
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
           <input
             type="text"
-            placeholder="Search by name, email, company..."
+            placeholder={tPhrase("Search by name, email, company...")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-10 pr-4 py-2 text-xs font-medium rounded-xl bg-navy-950 border border-navy-800 text-white placeholder-slate-500 focus:outline-none focus:border-[#F15E1C] transition-colors"
@@ -323,6 +326,11 @@ export function AdminRequestsTableClient({ initialRequests }: AdminRequestsTable
                         <span className="px-2 py-0.5 rounded bg-navy-950 text-slate-400 font-mono text-[10px] border border-navy-800">
                           {req.source_page}
                         </span>
+                        {extractCampaignNameFromRecord(req) && (
+                          <span className="px-1.5 py-0.5 rounded bg-orange-950/60 text-orange-300 font-mono text-[9px] border border-orange-800/80 font-bold">
+                            {extractCampaignNameFromRecord(req)}
+                          </span>
+                        )}
                         {(req.gclid || req.utm_campaign) && (
                           <span className="px-1.5 py-0.5 rounded bg-amber-950/60 text-amber-400 font-mono text-[9px] border border-amber-800/80 font-bold">
                             {req.gclid ? "Google Ads" : req.utm_campaign}
@@ -332,13 +340,7 @@ export function AdminRequestsTableClient({ initialRequests }: AdminRequestsTable
                     </td>
 
                     <td className="px-6 py-4 font-mono text-[11px] text-slate-400 whitespace-nowrap">
-                      {new Date(req.created_at).toLocaleDateString("en-US", {
-                        month: "short",
-                        day: "numeric",
-                        year: "numeric",
-                        hour: "2-digit",
-                        minute: "2-digit"
-                      })}
+                      {formatDateTime(req.created_at)}
                     </td>
 
                     <td className="px-6 py-4 text-right space-x-2 whitespace-nowrap">
@@ -447,7 +449,8 @@ export function AdminRequestsTableClient({ initialRequests }: AdminRequestsTable
               </div>
 
               {/* Campaign Attribution (Google Ads & UTMs) */}
-              {(selectedRequest.utm_source ||
+              {(extractCampaignNameFromRecord(selectedRequest) ||
+                selectedRequest.utm_source ||
                 selectedRequest.utm_campaign ||
                 selectedRequest.gclid) && (
                 <div className="space-y-2">
@@ -456,6 +459,14 @@ export function AdminRequestsTableClient({ initialRequests }: AdminRequestsTable
                     <span>Paid Ads &amp; Campaign Attribution</span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-navy-950 border border-navy-800 text-xs">
+                    {extractCampaignNameFromRecord(selectedRequest) && (
+                      <div className="sm:col-span-2">
+                        <p className="text-[10px] font-mono text-slate-400 uppercase">Detected Campaign</p>
+                        <p className="font-semibold text-orange-300">
+                          {extractCampaignNameFromRecord(selectedRequest)}
+                        </p>
+                      </div>
+                    )}
                     <div>
                       <p className="text-[10px] font-mono text-slate-400 uppercase">Source / Medium</p>
                       <p className="font-semibold text-white">
@@ -463,7 +474,7 @@ export function AdminRequestsTableClient({ initialRequests }: AdminRequestsTable
                       </p>
                     </div>
                     <div>
-                      <p className="text-[10px] font-mono text-slate-400 uppercase">Campaign</p>
+                      <p className="text-[10px] font-mono text-slate-400 uppercase">UTM Campaign</p>
                       <p className="font-semibold text-emerald-400">
                         {selectedRequest.utm_campaign || "N/A"}
                       </p>
@@ -492,8 +503,8 @@ export function AdminRequestsTableClient({ initialRequests }: AdminRequestsTable
 
               {/* Timestamps */}
               <div className="flex flex-wrap items-center justify-between text-[11px] font-mono text-slate-400 border-t border-navy-800 pt-4">
-                <span>Created: {new Date(selectedRequest.created_at).toLocaleString()}</span>
-                <span>Updated: {new Date(selectedRequest.updated_at).toLocaleString()}</span>
+                <span>{tPhrase("Created:")} {formatDateTime(selectedRequest.created_at)}</span>
+                <span>{tPhrase("Updated:")} {formatDateTime(selectedRequest.updated_at)}</span>
               </div>
 
               {/* Actions Footer */}

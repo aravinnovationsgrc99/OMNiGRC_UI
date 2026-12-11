@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import {
@@ -10,21 +10,24 @@ import {
   extractCampaignParams,
   CampaignAttributionData
 } from "@/lib/attribution";
+import {
+  resolveCampaign,
+  CampaignContentConfig,
+  GENERIC_DEMO_CONTENT,
+} from "@/lib/campaigns";
 import { markPendingDemoConversion } from "@/lib/google-ads";
+import { useI18n } from "@/i18n/context";
 import {
   CheckCircle2,
   Lock,
   ArrowRight,
   ShieldCheck,
-  Building2,
-  Sparkles,
-  FileCheck2,
-  Layers,
-  Info
 } from "lucide-react";
 
-export default function DemoPage() {
+function DemoPageContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const { t, tPhrase, isRtl } = useI18n();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -40,6 +43,7 @@ export default function DemoPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const [activeCampaign, setActiveCampaign] = useState<CampaignContentConfig | null>(null);
   const [attribution, setAttribution] = useState<{
     utm_source: string;
     utm_medium: string;
@@ -56,13 +60,10 @@ export default function DemoPage() {
     gclid: ""
   });
 
-  // Load attribution data on mount from centralized cookie and current URL parameters
+  // Load attribution data and resolve campaign context from URL params, referrer, and centralized cookie
   useEffect(() => {
     const stored = getStoredAttributionClient();
-    let urlParams: CampaignAttributionData = {};
-    if (typeof window !== "undefined") {
-      urlParams = extractCampaignParams(new URLSearchParams(window.location.search));
-    }
+    const urlParams: CampaignAttributionData = extractCampaignParams(searchParams);
 
     setAttribution({
       utm_source: urlParams.utm_source || stored?.utm_source || "",
@@ -72,7 +73,16 @@ export default function DemoPage() {
       utm_content: urlParams.utm_content || stored?.utm_content || "",
       gclid: urlParams.gclid || stored?.gclid || ""
     });
-  }, []);
+
+    const resolved = resolveCampaign({
+      searchParams,
+      cookieAttribution: stored,
+      referrer: typeof document !== "undefined" ? document.referrer : null,
+    });
+    setActiveCampaign(resolved);
+  }, [searchParams]);
+
+  const content = activeCampaign || GENERIC_DEMO_CONTENT;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -80,7 +90,7 @@ export default function DemoPage() {
     setSubmitError("");
     const newErrors: { [key: string]: string } = {};
 
-    if (!formData.name.trim()) newErrors.name = "Full name is required";
+    if (!formData.name.trim()) newErrors.name = t("forms.errors.nameRequired");
 
     // Corporate email validation (block free/personal email providers)
     const BLOCKED_PERSONAL_EMAIL_DOMAINS = new Set([
@@ -95,24 +105,24 @@ export default function DemoPage() {
     const emailTrimmed = formData.email.trim().toLowerCase();
     const emailDomain = emailTrimmed.split("@")[1] || "";
     if (!emailTrimmed || !emailRegex.test(emailTrimmed)) {
-      newErrors.email = "Valid corporate email is required";
+      newErrors.email = t("forms.errors.emailInvalid");
     } else if (BLOCKED_PERSONAL_EMAIL_DOMAINS.has(emailDomain)) {
-      newErrors.email = "Please use a corporate or work email address (personal providers like Gmail, Yahoo, Outlook are not accepted)";
+      newErrors.email = t("forms.errors.emailCorporateOnly");
     }
 
-    if (!formData.company.trim()) newErrors.company = "Company name is required";
+    if (!formData.company.trim()) newErrors.company = t("forms.errors.companyRequired");
 
     // Mandatory phone number validation
     const phoneTrimmed = formData.phone.trim();
     const phoneDigits = phoneTrimmed.replace(/\D/g, "");
     const phonePattern = /^\+?[0-9\s\-().]{7,25}$/;
     if (!phoneTrimmed) {
-      newErrors.phone = "Phone number is required";
+      newErrors.phone = t("forms.errors.phoneRequired");
     } else if (!phonePattern.test(phoneTrimmed) || phoneDigits.length < 7 || phoneDigits.length > 15) {
-      newErrors.phone = "Please enter a valid phone number (7-15 digits)";
+      newErrors.phone = t("forms.errors.phoneInvalid");
     }
 
-    if (!formData.agree) newErrors.agree = "You must agree to the Privacy Policy";
+    if (!formData.agree) newErrors.agree = tPhrase("You must agree to the Privacy Policy");
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
@@ -122,6 +132,12 @@ export default function DemoPage() {
     setIsSubmitting(true);
 
     try {
+      const sourcePage = activeCampaign ? `/demo?campaign=${activeCampaign.id}` : "/demo";
+      const baseDetails = `Role: ${formData.role}, Size: ${formData.size}${formData.message ? `. Priorities: ${formData.message}` : ""}`;
+      const composedMessage = activeCampaign
+        ? `Campaign: ${activeCampaign.name} | ${baseDetails}`
+        : baseDetails;
+
       const res = await fetch("/api/demo-requests", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -130,9 +146,10 @@ export default function DemoPage() {
           email: formData.email,
           company: formData.company,
           phone: formData.phone,
-          message: `Role: ${formData.role}, Size: ${formData.size}${formData.message ? `. Priorities: ${formData.message}` : ""}`,
+          message: composedMessage,
           request_type: "DEMO",
-          source_page: "/demo",
+          source_page: sourcePage,
+          campaign_name: activeCampaign?.name || undefined,
           hp_field: formData.hp_field,
           // Google Ads & UTM Attribution
           utm_source: attribution.utm_source || undefined,
@@ -149,9 +166,17 @@ export default function DemoPage() {
         throw new Error(data.error || "Failed to submit request");
       }
 
+      if (typeof window !== "undefined") {
+        try {
+          window.sessionStorage.setItem("omnigrc_last_demo_campaign", activeCampaign ? activeCampaign.id : "");
+        } catch {
+          // Ignore storage unavailability
+        }
+      }
+
       markPendingDemoConversion("/demo", data.submissionId);
       setIsSubmitted(true);
-      router.push("/thank-you");
+      router.push(activeCampaign ? `/thank-you?campaign=${activeCampaign.id}` : "/thank-you");
     } catch (err: any) {
       setSubmitError(err.message || "Failed to submit request. Please try again.");
     } finally {
@@ -163,19 +188,25 @@ export default function DemoPage() {
     <div className="min-h-screen bg-transparent text-[#0d1b36] dark:text-slate-100 selection:bg-[#F15E1C]/20 selection:text-[#0d1b36] dark:selection:text-white dark:selection:bg-teal/30 antialiased flex flex-col justify-between">
       <Header />
 
-      <main className="flex-1 w-full pt-16">
+      <main key={activeCampaign?.id || "generic"} className="flex-1 w-full pt-16">
         {/* HERO SECTION */}
         <section className="relative w-full px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-4 sm:pb-8 md:pb-12 overflow-hidden border-b border-slate-200 dark:border-navy-700/60 bg-grid-mesh-adaptive">
           <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#ffdbcf]/30 rounded-full blur-3xl pointer-events-none -z-10 ambient-motion-1" />
 
           <div className="max-w-7xl mx-auto text-center">
+            {activeCampaign && (
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ffdbcf]/70 dark:bg-orange-950/40 border border-[#F15E1C]/30 text-[#b83d00] dark:text-orange-300 text-xs font-semibold mb-3 sm:mb-4">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#F15E1C]" />
+                <span>{activeCampaign.name}</span>
+              </div>
+            )}
+
             <h1 className="max-w-4xl text-2xl min-[360px]:text-3xl sm:text-4xl lg:text-5xl text-[#0d1b36] dark:text-white font-extrabold tracking-tight mx-auto mb-3 sm:mb-6 text-center leading-tight">
-              <span className="block sm:inline">Request a walkthrough of </span>
-              <span className="block sm:inline">the OMNiGRC platform.</span>
+              {content.heroHeading}
             </h1>
 
             <p className="max-w-3xl text-sm sm:text-base lg:text-lg text-[#5a4138] dark:text-slate-300 font-medium mx-auto mb-1 sm:mb-4 leading-relaxed text-center">
-              See how OMNiGRC unifies risk registers, asset inventories, control mapping, and compliance testing in one connected operating workflow for lean teams.
+              {content.heroDescription}
             </p>
           </div>
         </section>
@@ -187,21 +218,15 @@ export default function DemoPage() {
             <div className="lg:col-span-6 space-y-6 sm:space-y-8">
               <div className="text-left">
                 <h2 className="text-lg sm:text-2xl lg:text-3xl text-[#0d1b36] dark:text-white font-bold tracking-tight text-left">
-                  Tailored Technical Walkthrough
+                  {content.walkthroughTitle}
                 </h2>
                 <p className="text-xs sm:text-sm text-[#5a4138] dark:text-slate-400 mt-2 leading-relaxed text-left">
-                  Our walkthroughs focus on operational capabilities, data isolation boundaries, and practical framework alignment without aggressive sales pitches.
+                  {content.walkthroughDescription}
                 </p>
               </div>
 
               <div className="space-y-3 sm:space-y-4">
-                {[
-                  "Live demonstration mapped to your target frameworks (ISO 27001, ISO 42001, SOC 2, GDPR, DPDP, HIPAA)",
-                  "See the 5x5 Risk Matrix connected directly to asset repositories and protective controls",
-                  "Explore the Advisory AI control mapper with data minimization & human approval workflows",
-                  "Review the Compliance Testing Board with rolling 30/60/90-day visibility",
-                  "Discuss deployment model options (Shared SaaS, Private MSSP, or Customer-Controlled Docker)",
-                ].map((benefit, idx) => (
+                {content.highlights.map((benefit, idx) => (
                   <div key={idx} className="flex items-start gap-3 p-3 rounded-xl bg-[#f1f3ff] dark:bg-navy-950/40 border border-slate-300 dark:border-navy-700/60">
                     <div className="p-1 rounded-full bg-[#ffdbcf] dark:bg-orange-950/30 text-[#380d00] dark:text-orange-400 shrink-0 mt-0.5">
                       <CheckCircle2 className="h-4 w-4 text-[#F15E1C]" />
@@ -226,8 +251,8 @@ export default function DemoPage() {
             {/* Right Column: Intake Form Card */}
             <div className="lg:col-span-6">
               <div className="rounded-3xl border border-slate-300 dark:border-navy-700/60 bg-[#f1f3ff] dark:bg-navy-950/30 p-5 sm:p-6 md:p-8 shadow-xl">
-                <h3 className="text-xl sm:text-2xl font-bold text-left text-[#0d1b36] dark:text-white mb-2">Request Your Demo Walkthrough</h3>
-                <p className="text-xs text-[#5a4138] dark:text-slate-400 mb-6 text-left">Fill in your details and a GRC specialist will connect to coordinate a personalized session.</p>
+                <h3 className="text-xl sm:text-2xl font-bold text-left text-[#0d1b36] dark:text-white mb-2">{content.formTitle}</h3>
+                <p className="text-xs text-[#5a4138] dark:text-slate-400 mb-6 text-left">{content.formDescription}</p>
 
                 <form onSubmit={handleSubmit} className="space-y-4 text-left" noValidate>
                   {/* Anti-spam honeypot field (hidden from genuine users) */}
@@ -244,6 +269,7 @@ export default function DemoPage() {
                     />
                   </div>
                   {/* Google Ads & UTM Attribution Hidden Fields */}
+                  <input type="hidden" name="campaign_name" value={activeCampaign?.name || ""} />
                   <input type="hidden" name="utm_source" value={attribution.utm_source} />
                   <input type="hidden" name="utm_medium" value={attribution.utm_medium} />
                   <input type="hidden" name="utm_campaign" value={attribution.utm_campaign} />
@@ -373,7 +399,7 @@ export default function DemoPage() {
                     <textarea
                       id="demo-message"
                       rows={3}
-                      placeholder="e.g. Target ISO 27001 & SOC 2, looking to streamline risk register and evidence collection..."
+                      placeholder={content.messagePlaceholder}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       className="w-full rounded-xl border border-slate-200 dark:border-navy-700/60 bg-white dark:bg-navy-900 px-4 py-3 text-sm text-[#0d1b36] dark:text-slate-200 placeholder-slate-400 focus:border-[#F15E1C] focus:outline-none focus:ring-2 focus:ring-[#F15E1C]/20"
@@ -419,7 +445,11 @@ export default function DemoPage() {
                     disabled={isSubmitting || isSubmitted}
                     className="w-full rounded-xl bg-gradient-to-r from-[#ce4700] to-[#b83d00] py-3.5 sm:py-4 px-4 text-sm sm:text-base font-bold text-white shadow-lg shadow-[#F15E1C]/25 hover:shadow-xl transition-all flex items-center justify-center gap-2 mt-4 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                   >
-                    <span>{isSubmitting || isSubmitted ? "Submitting Request..." : "Request Demo Walkthrough"}</span>
+                    <span>
+                      {isSubmitting || isSubmitted
+                        ? t("common.submitting")
+                        : tPhrase("Request Demo Walkthrough")}
+                    </span>
                     <ArrowRight className="h-5 w-5 shrink-0" />
                   </button>
                 </form>
@@ -431,5 +461,13 @@ export default function DemoPage() {
 
       <Footer />
     </div>
+  );
+}
+
+export default function DemoPage() {
+  return (
+    <Suspense fallback={null}>
+      <DemoPageContent />
+    </Suspense>
   );
 }

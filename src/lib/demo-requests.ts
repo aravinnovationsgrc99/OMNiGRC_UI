@@ -11,6 +11,7 @@ export interface DemoRequest {
   request_type: RequestType;
   source_page: string;
   status: RequestStatus;
+  campaign_name?: string | null;
   // Google Ads & UTM Campaign Attribution
   utm_source?: string | null;
   utm_medium?: string | null;
@@ -30,6 +31,7 @@ export interface CreateDemoRequestPayload {
   message?: string;
   request_type: RequestType;
   source_page: string;
+  campaign_name?: string | null;
   // Google Ads & UTM Campaign Attribution (optional)
   utm_source?: string | null;
   utm_medium?: string | null;

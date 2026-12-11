@@ -10,6 +10,7 @@ export interface LeadNotificationSummary {
   request_type: string;
   source_page: string;
   company: string;
+  campaign_name?: string | null;
   utm_source?: string | null;
   utm_campaign?: string | null;
   gclid?: string | null;
@@ -45,6 +46,7 @@ export async function dispatchLeadNotification(lead: LeadNotificationSummary): P
             `Record ID: ${lead.id || "n/a"}`,
             `Company: ${lead.company}`,
             `Source Page: ${lead.source_page}`,
+            ...(lead.campaign_name ? [`Campaign Name: ${lead.campaign_name}`] : []),
             `UTM Source: ${lead.utm_source || "-"} | Campaign: ${lead.utm_campaign || "-"} | GCLID: ${lead.gclid ? "present" : "-"}`,
             `Review full contact details inside Admin Requests (/admin/requests).`,
           ].join("\n"),
@@ -75,6 +77,7 @@ export async function dispatchLeadNotification(lead: LeadNotificationSummary): P
           request_type: lead.request_type,
           source_page: lead.source_page,
           company: lead.company,
+          campaign_name: lead.campaign_name || null,
           utm_source: lead.utm_source || null,
           utm_campaign: lead.utm_campaign || null,
           has_gclid: Boolean(lead.gclid),

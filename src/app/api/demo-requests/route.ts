@@ -14,6 +14,7 @@ import {
   CampaignParamKey,
   CAMPAIGN_PARAM_KEYS,
 } from "@/lib/attribution";
+import { matchCampaignByToken, resolveCampaign } from "@/lib/campaigns";
 import { dispatchLeadNotification } from "@/lib/lead-notifications";
 
 const VALID_REQUEST_TYPES: RequestType[] = ["DEMO", "WALKTHROUGH", "CONTACT", "NEWSLETTER"];
@@ -256,6 +257,26 @@ export async function POST(request: NextRequest) {
       attribution[key] = fromBody || fromCookie || null;
     }
 
+    // Resolve canonical campaign name strictly from known campaign tokens or landing-page context
+    const resolvedCampaign =
+      matchCampaignByToken(sanitizeParam(body.campaign_name)) ||
+      matchCampaignByToken(sanitizeParam(body.campaign)) ||
+      matchCampaignByToken(attribution.utm_campaign) ||
+      resolveCampaign({
+        cookieAttribution,
+        sourcePage: source_page,
+      });
+    const campaignName = resolvedCampaign?.name || null;
+
+    // Persist campaign context in the existing message column if not already included
+    let persistedMessage = message;
+    if (campaignName && (!persistedMessage || !persistedMessage.includes(`Campaign: ${campaignName}`))) {
+      persistedMessage = persistedMessage ? `Campaign: ${campaignName} | ${persistedMessage}` : `Campaign: ${campaignName}`;
+    }
+    if (persistedMessage && persistedMessage.length > 5000) {
+      persistedMessage = persistedMessage.slice(0, 5000);
+    }
+
     // 7. Insert row using public server client (or service role if anon policy differs) without exposing raw DB errors
     const submissionId = randomUUID();
     const supabase = createSupabaseServerClient();
@@ -268,7 +289,7 @@ export async function POST(request: NextRequest) {
           email,
           company: company || "N/A",
           phone,
-          message,
+          message: persistedMessage,
           request_type,
           source_page,
           status: "NEW",
@@ -303,6 +324,7 @@ export async function POST(request: NextRequest) {
       request_type,
       source_page,
       company: company || "N/A",
+      campaign_name: campaignName,
       utm_source: attribution.utm_source,
       utm_campaign: attribution.utm_campaign,
       gclid: attribution.gclid,

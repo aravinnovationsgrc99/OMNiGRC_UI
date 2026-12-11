@@ -9,6 +9,7 @@ import {
   serializeAttributionCookie,
   getAttributionCookieOptions,
 } from "@/lib/attribution";
+import { isCampaignLandingPath } from "@/lib/campaigns";
 import {
   LOCALE_COOKIE_NAME,
   LOCALE_HEADER_NAME,
@@ -92,6 +93,10 @@ export function middleware(request: NextRequest) {
   const effectiveLocale = isValidLocale(langQuery) ? langQuery : resolvedLocale;
   requestHeaders.set(LOCALE_HEADER_NAME, effectiveLocale);
 
+  const isHttps =
+    request.nextUrl.protocol === "https:" ||
+    request.headers.get("x-forwarded-proto") === "https";
+
   // Build internal rewrite URL when URL carried /<locale> prefix (preserving query params & existing route tree)
   const makeForwardResponse = () => {
     if (pathLocale) {
@@ -102,7 +107,7 @@ export function middleware(request: NextRequest) {
         path: "/",
         maxAge: 60 * 60 * 24 * 365,
         sameSite: "lax",
-        secure: process.env.NODE_ENV === "production",
+        secure: isHttps,
       });
       return res;
     }
@@ -112,7 +117,7 @@ export function middleware(request: NextRequest) {
         path: "/",
         maxAge: 60 * 60 * 24 * 365,
         sameSite: "lax",
-        secure: process.env.NODE_ENV === "production",
+        secure: isHttps,
       });
     }
     return res;
@@ -160,6 +165,33 @@ export function middleware(request: NextRequest) {
     redirectUrl.search = request.nextUrl.search;
 
     const response = NextResponse.redirect(redirectUrl, 307);
+    response.cookies.set({
+      name: cookieOpts.name,
+      value: serializedCookie,
+      maxAge: cookieOpts.maxAge,
+      path: cookieOpts.path,
+      sameSite: cookieOpts.sameSite,
+      secure: cookieOpts.secure,
+      httpOnly: cookieOpts.httpOnly,
+    });
+    return response;
+  }
+
+  // Preserve landing-page context when visitors navigate to dedicated campaign landing pages (/lp/*) without UTMs.
+  // Skip Next.js RSC / <Link> prefetch requests so background prefetches never overwrite attribution cookies.
+  const isPrefetch =
+    request.headers.get("next-router-prefetch") === "1" ||
+    request.headers.get("purpose") === "prefetch" ||
+    request.headers.get("rsc") === "1";
+
+  if (!isPrefetch && strippedPathname.startsWith("/lp/") && isCampaignLandingPath(strippedPathname)) {
+    const rawCookie = request.cookies.get(ATTRIBUTION_COOKIE_NAME)?.value;
+    const existingAttribution = parseAttributionCookie(rawCookie);
+    const updatedAttribution = mergeAttribution(existingAttribution, {}, strippedPathname);
+    const serializedCookie = serializeAttributionCookie(updatedAttribution);
+    const cookieOpts = getAttributionCookieOptions();
+
+    const response = makeForwardResponse();
     response.cookies.set({
       name: cookieOpts.name,
       value: serializedCookie,
