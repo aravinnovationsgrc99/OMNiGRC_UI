@@ -43,6 +43,16 @@ function getAdminDbClient() {
   return createSupabaseServerClient();
 }
 
+function getDemoWriteClient() {
+  if (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    return createSupabaseServerClient();
+  }
+  if (process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    return getSupabaseServiceRoleClient();
+  }
+  return createSupabaseServerClient();
+}
+
 function extractClientIp(request: NextRequest): string {
   const fwd = request.headers.get("x-forwarded-for");
   if (fwd) return fwd.split(",")[0].trim();
@@ -279,7 +289,7 @@ export async function POST(request: NextRequest) {
 
     // 7. Insert row using public server client (or service role if anon policy differs) without exposing raw DB errors
     const submissionId = randomUUID();
-    const supabase = createSupabaseServerClient();
+    const supabase = getDemoWriteClient();
     const { error } = await supabase
       .from("demo_requests")
       .insert([

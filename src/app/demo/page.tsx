@@ -22,7 +22,57 @@ import {
   Lock,
   ArrowRight,
   ShieldCheck,
+  Network,
+  Database,
+  SlidersHorizontal,
+  CalendarDays,
+  Search,
+  Link2,
+  Map,
+  Activity,
 } from "lucide-react";
+
+const DEMO_CHALLENGES = [
+  {
+    title: "Fragmented GRC information",
+    description: "Connect risks, assets, controls and evidence instead of managing disconnected records.",
+  },
+  {
+    title: "Limited inventory visibility",
+    description: "Understand where assets and vendors sit within the organization's risk and compliance context.",
+  },
+  {
+    title: "Repeated control mapping",
+    description: "Reuse mapped controls across frameworks while keeping human approval mandatory.",
+  },
+  {
+    title: "Unclear ownership",
+    description: "Give compliance work clear owners, testing dates and a visible action trail.",
+  },
+];
+
+const DEMO_PILLARS = [
+  {
+    title: "Risk Register",
+    description: "Create and track risks with likelihood, impact, scoring, treatment and audit history.",
+    icon: Network,
+  },
+  {
+    title: "Asset & Inventory",
+    description: "View assets, vendors and data relationships alongside associated risks and controls.",
+    icon: Database,
+  },
+  {
+    title: "Control Mapping",
+    description: "Connect one control to multiple framework clauses with advisory AI and human review.",
+    icon: SlidersHorizontal,
+  },
+  {
+    title: "Compliance Board",
+    description: "Organize ownership, testing frequency, deadlines and 30/60/90-day compliance activities.",
+    icon: CalendarDays,
+  },
+];
 
 function DemoPageContent() {
   const router = useRouter();
@@ -190,29 +240,187 @@ function DemoPageContent() {
 
       <main key={activeCampaign?.id || "generic"} className="flex-1 w-full pt-16">
         {/* HERO SECTION */}
-        <section className="relative w-full px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-4 sm:pb-8 md:pb-12 overflow-hidden border-b border-slate-200 dark:border-navy-700/60 bg-grid-mesh-adaptive">
-          <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#ffdbcf]/30 rounded-full blur-3xl pointer-events-none -z-10 ambient-motion-1" />
-
-          <div className="max-w-7xl mx-auto text-center">
-            {activeCampaign && (
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ffdbcf]/70 dark:bg-orange-950/40 border border-[#F15E1C]/30 text-[#b83d00] dark:text-orange-300 text-xs font-semibold mb-3 sm:mb-4">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#F15E1C]" />
-                <span>{activeCampaign.name}</span>
+        <section className="relative w-full overflow-hidden border-b border-[#E8C090]/70 bg-[#FFFDFB] px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-16 dark:border-navy-700/70 dark:bg-[#080E1B]">
+          <div className="pointer-events-none absolute right-0 top-12 h-72 w-72 rounded-full bg-[#F7D7B0]/35 blur-3xl" aria-hidden="true" />
+          <div className="mx-auto max-w-7xl 2xl:max-w-[1600px]">
+            <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-7">
+                {activeCampaign && (
+                  <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#F15E1C]/30 bg-[#FFF1EB] px-3 py-1.5 text-xs font-semibold text-[#D4521A] dark:border-orange-800/40 dark:bg-orange-950/40 dark:text-[#FF7A3D]">
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#F15E1C]" />
+                    <span>{activeCampaign.name}</span>
+                  </div>
+                )}
+                {!activeCampaign && (
+                  <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#E8C090] bg-[#F7D7B0]/50 px-3 py-1.5 text-xs font-semibold text-[#1B664B] dark:border-navy-700 dark:bg-navy-900">
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#2E936F]" />
+                    <span>Connected GRC walkthrough</span>
+                  </div>
+                )}
+                <h1 className="max-w-3xl text-3xl font-bold leading-[1.12] tracking-tight text-navy-900 sm:text-4xl lg:text-[2.75rem] dark:text-white">
+                  {activeCampaign
+                    ? content.heroHeading
+                    : "See How OMNiGRC Connects Your Governance, Risk & Compliance Operations"}
+                </h1>
+                <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+                  {activeCampaign
+                    ? content.heroDescription
+                    : "Bring risk management, asset visibility, control mapping and compliance tracking into one connected operating experience."}
+                </p>
+                <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                  <button
+                    type="button"
+                    onClick={() => document.getElementById("demo-request-form")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                    className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#F15E1C] px-5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#D4521A] active:scale-[0.99]"
+                  >
+                    Request a Demo
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                  <a
+                    href="#demo-capabilities"
+                    className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-[#2E936F] bg-white px-5 text-sm font-bold text-[#1E6048] transition-colors hover:bg-[#E6F4EF] dark:border-emerald-700 dark:bg-navy-900 dark:text-emerald-300"
+                  >
+                    Explore Capabilities
+                  </a>
+                </div>
               </div>
-            )}
+              <div className="lg:col-span-5">
+                <div className="rounded-2xl border border-[#E8C090] bg-white p-4 shadow-sm sm:p-5 dark:border-navy-700/80 dark:bg-[#0D1526]">
+                  <div className="flex items-center justify-between border-b border-slate-200 pb-3 dark:border-navy-700">
+                    <div>
+                      <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#D4521A] dark:text-[#FF7A3D]">GRC operating view</p>
+                      <p className="mt-1 text-sm font-bold text-navy-900 dark:text-white">Connected posture</p>
+                    </div>
+                    <span className="rounded-md border border-[#2E936F]/30 bg-[#E6F4EF] px-2 py-1 text-[10px] font-bold text-[#1B664B] dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Overview</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3 py-4">
+                    {DEMO_PILLARS.map((pillar) => {
+                      const Icon = pillar.icon;
+                      return (
+                        <div key={pillar.title} className="rounded-xl border border-slate-200 bg-[#FFFDFB] p-3 dark:border-navy-700 dark:bg-navy-900/60">
+                          <Icon className="h-4 w-4 text-[#F15E1C]" />
+                          <p className="mt-2 text-xs font-bold text-navy-900 dark:text-white">{pillar.title}</p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div className="rounded-xl border border-[#E8C090]/70 bg-[#F7D7B0]/25 p-3 dark:border-navy-700 dark:bg-navy-950">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-semibold text-slate-600 dark:text-slate-300">Connected activities</span>
+                      <span className="font-mono font-bold text-[#2E936F]">30 / 60 / 90</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
-            <h1 className="max-w-4xl text-2xl min-[360px]:text-3xl sm:text-4xl lg:text-5xl text-[#0d1b36] dark:text-white font-extrabold tracking-tight mx-auto mb-3 sm:mb-6 text-center leading-tight">
-              {content.heroHeading}
-            </h1>
+        {/* WHY OMNIGRC */}
+        <section className="border-b border-[#E8C090]/70 bg-white px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16 dark:border-navy-700/70 dark:bg-[#080E1B]">
+          <div className="mx-auto max-w-7xl 2xl:max-w-[1600px]">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D4521A] dark:text-[#FF7A3D]">Why OMNiGRC</p>
+              <h2 className="mt-2 text-2xl font-bold leading-tight tracking-tight text-navy-900 sm:text-3xl dark:text-white">
+                Replace fragmented GRC work with connected context
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
+                Bring the records your teams already need into a single, structured operating view.
+              </p>
+            </div>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {DEMO_CHALLENGES.map((item, index) => (
+                <div key={item.title} className="rounded-2xl border border-[#E8C090]/80 bg-[#FFFDFB] p-5 shadow-sm dark:border-navy-700/80 dark:bg-[#0D1526]">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#F15E1C]/20 bg-[#FFF1EB] font-mono text-xs font-bold text-[#D4521A] dark:border-orange-800/40 dark:bg-orange-950/40 dark:text-[#FF7A3D]">
+                    0{index + 1}
+                  </div>
+                  <h3 className="mt-4 text-base font-bold text-navy-900 dark:text-white">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-            <p className="max-w-3xl text-sm sm:text-base lg:text-lg text-[#5a4138] dark:text-slate-300 font-medium mx-auto mb-1 sm:mb-4 leading-relaxed text-center">
-              {content.heroDescription}
-            </p>
+        {/* CORE PRODUCT PILLARS */}
+        <section id="demo-capabilities" className="scroll-mt-20 border-b border-[#E8C090]/70 bg-[#FFFDFB] px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16 dark:border-navy-700/70 dark:bg-transparent">
+          <div className="mx-auto max-w-7xl 2xl:max-w-[1600px]">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2E936F] dark:text-emerald-400">What you can explore</p>
+              <h2 className="mt-2 text-2xl font-bold leading-tight tracking-tight text-navy-900 sm:text-3xl dark:text-white">
+                Four connected GRC pillars
+              </h2>
+            </div>
+            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+              {DEMO_PILLARS.map((pillar) => {
+                const Icon = pillar.icon;
+                return (
+                  <div key={pillar.title} className="flex h-full flex-col rounded-2xl border border-[#E8C090]/80 bg-white p-5 shadow-sm dark:border-navy-700/80 dark:bg-[#0D1526]">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#2E936F]/25 bg-[#E6F4EF] text-[#2E936F] dark:border-emerald-800/40 dark:bg-emerald-950/40">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h3 className="mt-4 text-base font-bold text-navy-900 dark:text-white">{pillar.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{pillar.description}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* HOW OMNIGRC WORKS */}
+        <section className="border-b border-[#E8C090]/70 bg-white px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16 dark:border-navy-700/70 dark:bg-[#080E1B]">
+          <div className="mx-auto max-w-7xl 2xl:max-w-[1600px]">
+            <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-7">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D4521A] dark:text-[#FF7A3D]">How it works</p>
+                <h2 className="mt-2 text-2xl font-bold leading-tight tracking-tight text-navy-900 sm:text-3xl dark:text-white">One connected GRC approach</h2>
+                <div className="mt-7 grid gap-3 sm:grid-cols-2">
+                  {[
+                    { title: "Understand", description: "Identify assets, risks and compliance requirements.", icon: Search },
+                    { title: "Connect", description: "Relate assets, risks and protective controls.", icon: Link2 },
+                    { title: "Map", description: "Associate controls with framework requirements.", icon: Map },
+                    { title: "Monitor", description: "Track owners, testing dates and overall progress.", icon: Activity },
+                  ].map((step, index) => {
+                    const Icon = step.icon;
+                    return (
+                      <div key={step.title} className="flex gap-3 rounded-2xl border border-slate-200 bg-[#FFFDFB] p-4 dark:border-navy-700 dark:bg-[#0D1526]">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F7D7B0]/60 text-[#D4521A] dark:bg-navy-800 dark:text-[#FF7A3D]">
+                          <Icon className="h-4 w-4" />
+                        </div>
+                        <div>
+                          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">Step 0{index + 1}</p>
+                          <h3 className="mt-1 text-sm font-bold text-navy-900 dark:text-white">{step.title}</h3>
+                          <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{step.description}</p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+              <div className="lg:col-span-5">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2E936F] dark:text-emerald-400">After you request a demo</p>
+                <h2 className="mt-2 text-xl font-bold text-navy-900 dark:text-white">What happens next</h2>
+                <div className="mt-5 space-y-3">
+                  {[
+                    "Submit your organization and requirements.",
+                    "The OMNiGRC team reviews the enquiry.",
+                    "The team contacts you with relevant next steps.",
+                    "A walkthrough is arranged around your priorities.",
+                  ].map((step, index) => (
+                    <div key={step} className="flex items-center gap-3 rounded-xl border border-[#E8C090]/70 bg-[#FFFDFB] px-4 py-3 dark:border-navy-700 dark:bg-[#0D1526]">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#E6F4EF] font-mono text-[10px] font-bold text-[#1B664B] dark:bg-emerald-950 dark:text-emerald-300">0{index + 1}</span>
+                      <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">{step}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
         {/* SECTION: INTAKE FORM & WALKTHROUGH SCOPE */}
-        <section className="w-full bg-transparent px-4 sm:px-6 lg:px-8 pt-4 sm:pt-10 md:pt-14 pb-8 sm:pb-12 md:pb-16 border-b border-slate-200 dark:border-navy-700/60">
+        <section id="demo-request-form" className="scroll-mt-20 w-full bg-[#FFFDFB] px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16 border-b border-[#E8C090]/70 dark:border-navy-700/70 dark:bg-transparent">
           <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Left Column: Expectations & Benefits */}
             <div className="lg:col-span-6 space-y-6 sm:space-y-8">
@@ -227,7 +435,7 @@ function DemoPageContent() {
 
               <div className="space-y-3 sm:space-y-4">
                 {content.highlights.map((benefit, idx) => (
-                  <div key={idx} className="flex items-start gap-3 p-3 rounded-xl bg-[#f1f3ff] dark:bg-navy-950/40 border border-slate-300 dark:border-navy-700/60">
+                  <div key={idx} className="flex items-start gap-3 p-3 rounded-xl bg-white dark:bg-navy-950/40 border border-[#E8C090]/80 dark:border-navy-700/60">
                     <div className="p-1 rounded-full bg-[#ffdbcf] dark:bg-orange-950/30 text-[#380d00] dark:text-orange-400 shrink-0 mt-0.5">
                       <CheckCircle2 className="h-4 w-4 text-[#F15E1C]" />
                     </div>
@@ -237,12 +445,12 @@ function DemoPageContent() {
               </div>
 
               {/* Product Truth Boundary Notice */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#faf8ff] dark:bg-navy-900 border border-slate-300 dark:border-navy-700/60 flex items-start gap-3">
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#F7D7B0]/25 dark:bg-navy-900 border border-[#E8C090]/80 dark:border-navy-700/60 flex items-start gap-3">
                 <Lock className="h-5 w-5 text-[#b83d00] dark:text-[#F15E1C] shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="text-start">
-                  <p className="text-xs font-mono font-bold text-[#b83d00] dark:text-orange-400 uppercase mb-0.5">CONFIDENTIAL &amp; TENANT ISOLATED</p>
+                  <p className="text-xs font-mono font-bold text-[#b83d00] dark:text-orange-400 uppercase mb-0.5">CONFIDENTIAL DEMO REQUEST</p>
                   <p className="text-xs text-[#5a4138] dark:text-slate-400 leading-relaxed text-start">
-                    Your request details remain confidential. OMNiGRC adheres strictly to application-level tenant isolation and data minimization standards.
+                    Your request details are used to arrange and prepare a relevant OMNiGRC product walkthrough.
                   </p>
                 </div>
               </div>
@@ -250,9 +458,15 @@ function DemoPageContent() {
 
             {/* Right Column: Intake Form Card */}
             <div className="lg:col-span-6">
-              <div className="rounded-3xl border border-slate-300 dark:border-navy-700/60 bg-[#f1f3ff] dark:bg-navy-950/30 p-5 sm:p-6 md:p-8 shadow-xl">
-                <h3 className="text-xl sm:text-2xl font-bold text-start text-[#0d1b36] dark:text-white mb-2">{content.formTitle}</h3>
-                <p className="text-xs text-[#5a4138] dark:text-slate-400 mb-6 text-start">{content.formDescription}</p>
+              <div className="rounded-2xl border border-[#E8C090] dark:border-navy-700/60 bg-white dark:bg-navy-950/30 p-5 sm:p-6 md:p-8 shadow-sm">
+                <h3 className="text-xl sm:text-2xl font-bold text-start text-[#0d1b36] dark:text-white mb-2">
+                  {activeCampaign ? content.formTitle : "Let's Explore OMNiGRC for Your Organization"}
+                </h3>
+                <p className="text-xs text-[#5a4138] dark:text-slate-400 mb-6 text-start">
+                  {activeCampaign
+                    ? content.formDescription
+                    : "Tell us a little about your organization and compliance requirements. Our team will connect with you to arrange a relevant product walkthrough."}
+                </p>
 
                 <form onSubmit={handleSubmit} className="space-y-4 text-start" noValidate>
                   {/* Anti-spam honeypot field (hidden from genuine users) */}
@@ -443,7 +657,7 @@ function DemoPageContent() {
                   <button
                     type="submit"
                     disabled={isSubmitting || isSubmitted}
-                    className="w-full rounded-xl bg-gradient-to-r from-[#ce4700] to-[#b83d00] py-3.5 sm:py-4 px-4 text-sm sm:text-base font-bold text-white shadow-lg shadow-[#F15E1C]/25 hover:shadow-xl transition-all flex items-center justify-center gap-2 mt-4 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+                    className="w-full rounded-xl bg-[#F15E1C] py-3.5 sm:py-4 px-4 text-sm sm:text-base font-bold text-white shadow-sm hover:bg-[#D4521A] transition-colors flex items-center justify-center gap-2 mt-4 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <span>
                       {isSubmitting || isSubmitted
@@ -455,6 +669,25 @@ function DemoPageContent() {
                 </form>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* FINAL CTA */}
+        <section className="bg-[#FFFDFB] px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16 dark:bg-[#080E1B]">
+          <div className="mx-auto max-w-4xl rounded-2xl border border-[#E8C090] bg-white px-5 py-8 text-center shadow-sm sm:px-8 dark:border-navy-700 dark:bg-[#0D1526]">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2E936F] dark:text-emerald-400">Start the conversation</p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl dark:text-white">Ready to See OMNiGRC in Action?</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
+              Explore how connected GRC operations could support your organization&apos;s risk, compliance and operational priorities.
+            </p>
+            <button
+              type="button"
+              onClick={() => document.getElementById("demo-request-form")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+              className="mt-6 inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#F15E1C] px-6 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#D4521A]"
+            >
+              Request a Demo
+              <ArrowRight className="h-4 w-4" />
+            </button>
           </div>
         </section>
       </main>
