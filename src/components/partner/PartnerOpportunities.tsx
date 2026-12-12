@@ -109,30 +109,30 @@ export const PartnerOpportunities: React.FC<PartnerOpportunitiesProps> = ({ onSe
   return (
     <section
       id="partner-opportunities"
-      className="relative w-full py-12 sm:py-16 lg:py-20 bg-[#FFFDFB] dark:bg-[#080E1B] border-b border-slate-200/70 dark:border-navy-700/70 transition-colors duration-300"
+      className="relative w-full py-12 sm:py-14 lg:py-16 bg-[#FFFDFB] dark:bg-[#080E1B] border-b border-[#E8C090]/70 dark:border-navy-700/70 transition-colors duration-300 scroll-mt-20"
     >
-      <div className="w-full max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+      <div className="w-full max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4">
-          <span className="font-mono text-xs uppercase tracking-wider text-[#D4521A] dark:text-[#FF7A3D] font-bold">
+        <div className="text-center max-w-2xl mx-auto space-y-2">
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D4521A] dark:text-[#FF7A3D] font-semibold">
             PARTNERSHIP MODELS
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-navy-900 dark:text-white tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-white tracking-tight leading-tight">
             Find the Right Way to Partner With Us
           </h2>
-          <p className="text-sm sm:text-base text-slate-700 dark:text-slate-200 font-medium leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-200 font-medium leading-relaxed">
             Whether you help organizations manage compliance, deliver technology solutions, or provide expert advisory services, there&apos;s an opportunity to collaborate with OMNiGRC.
           </p>
         </div>
 
         {/* 4 Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-stretch">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
           {PARTNER_TRACKS.map((track) => {
             const Icon = track.icon;
             return (
               <div
                 key={track.id}
-                className={`flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-navy-700/80 bg-white dark:bg-[#0D1526] p-5 sm:p-6 shadow-md hover:shadow-xl transition-all duration-300 ${track.accentBorder} group`}
+                className={`flex h-full flex-col justify-between rounded-2xl border border-[#E8C090]/80 dark:border-navy-700/80 bg-white dark:bg-[#0D1526] p-5 shadow-sm ${track.accentBorder} group`}
               >
                 <div className="space-y-4">
                   {/* Badge & Icon Row */}
@@ -142,17 +142,17 @@ export const PartnerOpportunities: React.FC<PartnerOpportunitiesProps> = ({ onSe
                     >
                       {track.badge}
                     </span>
-                    <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-navy-800 text-slate-800 dark:text-slate-100 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                    <div className="w-10 h-10 rounded-xl bg-[#F7D7B0]/60 dark:bg-navy-800 text-[#D4521A] dark:text-slate-100 flex items-center justify-center shrink-0">
                       <Icon className="w-4 h-4" />
                     </div>
                   </div>
 
                   {/* Heading & Description */}
                   <div className="space-y-2">
-                    <h3 className="text-lg sm:text-xl font-bold text-navy-900 dark:text-white tracking-tight">
+                    <h3 className="text-base font-bold text-navy-900 dark:text-white tracking-tight">
                       {track.heading}
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                       {track.description}
                     </p>
                   </div>
@@ -178,7 +178,7 @@ export const PartnerOpportunities: React.FC<PartnerOpportunitiesProps> = ({ onSe
                   <button
                     type="button"
                     onClick={() => handleSelect(track.category)}
-                    className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-slate-200 dark:border-navy-700 bg-slate-50 dark:bg-navy-900 hover:bg-[#F15E1C] hover:border-[#F15E1C] hover:text-white text-slate-800 dark:text-slate-200 text-xs font-bold transition-all duration-200 cursor-pointer shadow-sm group/btn"
+                    className="w-full inline-flex h-11 items-center justify-center gap-1.5 px-3 rounded-xl border border-[#E8C090] dark:border-navy-700 bg-[#FFFDFB] dark:bg-navy-900 hover:bg-[#F15E1C] hover:border-[#F15E1C] hover:text-white text-[#0d1b36] dark:text-slate-200 text-sm font-semibold transition-colors cursor-pointer group/btn"
                   >
                     <span>{track.ctaLabel}</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5" />

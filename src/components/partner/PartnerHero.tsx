@@ -22,7 +22,7 @@ export const PartnerHero: React.FC = () => {
   };
 
   return (
-    <section className="relative w-full overflow-hidden bg-transparent pt-8 sm:pt-12 md:pt-16 pb-12 sm:pb-16 lg:pb-20 border-b border-slate-200/70 dark:border-navy-700/70 transition-colors duration-300">
+    <section className="relative w-full overflow-hidden bg-[#FFFDFB] pt-8 pb-10 sm:pt-10 sm:pb-12 lg:pt-14 lg:pb-16 border-b border-[#E8C090]/70 dark:border-navy-700/70 transition-colors duration-300">
       {/* Ambient Radial Warmth */}
       <div
         aria-hidden="true"
@@ -34,33 +34,33 @@ export const PartnerHero: React.FC = () => {
       />
 
       <div className="w-full max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           
           {/* Left Column: Heading & Value Proposition */}
-          <div className="lg:col-span-7 text-left space-y-5 sm:space-y-6">
+          <div className="lg:col-span-7 text-left space-y-4">
             {/* Top Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF1EB] dark:bg-orange-950/40 border border-[#FDDCD0] dark:border-orange-800/40 text-xs font-mono font-bold text-[#D4521A] dark:text-[#FF7A3D]">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F7D7B0]/50 border border-[#E8C090] text-[11px] font-mono font-semibold tracking-wide text-[#D4521A] dark:bg-orange-950/40 dark:border-orange-800/40 dark:text-[#FF7A3D]">
               <Sparkles className="w-3.5 h-3.5 text-[#F15E1C]" />
               <span>OMNiGRC PARTNER ECOSYSTEM</span>
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-black text-navy-900 dark:text-white tracking-tight leading-[1.12]">
+            <h1 className="max-w-xl text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold text-navy-900 dark:text-white tracking-tight leading-[1.2]">
               Build Stronger GRC Solutions.{" "}
-              <span className="text-[#F15E1C] block sm:inline">Grow Together.</span>
+              <span className="text-[#F15E1C]">Grow Together.</span>
             </h1>
 
             {/* Supporting Description */}
-            <p className="text-base sm:text-lg text-slate-700 dark:text-slate-200 font-medium leading-relaxed max-w-2xl">
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-200 font-medium leading-relaxed max-w-xl">
               Partner with OMNiGRC to help organizations simplify compliance, strengthen risk management, and build a more connected approach to governance.
             </p>
 
             {/* CTAs */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
               <a
                 href="#partner-form"
                 onClick={scrollToForm}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#F15E1C] to-[#D4521A] hover:from-[#e04f0d] hover:to-[#be420f] text-white font-bold text-sm sm:text-base shadow-lg shadow-orange-500/25 hover:shadow-orange-500/35 transition-all duration-200 active:scale-[0.98] cursor-pointer"
+                className="inline-flex h-11 items-center justify-center gap-2 px-5 rounded-xl bg-[#F15E1C] hover:bg-[#D4521A] text-white font-semibold text-sm shadow-sm transition-colors active:scale-[0.98] cursor-pointer"
               >
                 <span>Become a Partner</span>
                 <ArrowRight className="w-4 h-4" />
@@ -69,7 +69,7 @@ export const PartnerHero: React.FC = () => {
               <a
                 href="#partner-opportunities"
                 onClick={scrollToOpportunities}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-slate-300 dark:border-navy-700 bg-white/80 dark:bg-navy-900/80 hover:bg-slate-100 dark:hover:bg-navy-800 text-slate-900 dark:text-slate-100 font-bold text-sm sm:text-base shadow-sm hover:border-[#2E936F]/50 transition-all duration-200 cursor-pointer"
+                className="inline-flex h-11 items-center justify-center gap-2 px-5 rounded-xl border border-[#2E936F] bg-white hover:bg-[#2E936F]/10 text-[#1E6048] dark:bg-navy-900 dark:text-[#79d9b0] font-semibold text-sm transition-colors cursor-pointer"
               >
                 <span>Explore Partnership Opportunities</span>
                 <ChevronRight className="w-4 h-4 text-slate-400" />
@@ -77,7 +77,7 @@ export const PartnerHero: React.FC = () => {
             </div>
 
             {/* Trust Anchors */}
-            <div className="pt-4 flex flex-wrap items-center gap-4 sm:gap-6 text-xs font-mono text-slate-600 dark:text-slate-300">
+            <div className="pt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-600 dark:text-slate-300">
               <span className="flex items-center gap-1.5 font-semibold">
                 <CheckCircle2 className="w-4 h-4 text-[#2E936F] shrink-0" />
                 Map Once Across 6 Standards
@@ -95,7 +95,7 @@ export const PartnerHero: React.FC = () => {
 
           {/* Right Column: Visual Partnership Ecosystem Diagram */}
           <div className="lg:col-span-5 w-full">
-            <div className="relative rounded-3xl border border-slate-200/90 dark:border-navy-700/80 bg-white/90 dark:bg-[#0D1526]/90 p-5 sm:p-7 shadow-xl backdrop-blur-xl">
+            <div className="relative rounded-2xl border border-[#E8C090] dark:border-navy-700/80 bg-white dark:bg-[#0D1526] p-4 sm:p-5 shadow-sm">
               {/* Header inside Diagram */}
               <div className="flex items-center justify-between pb-4 border-b border-slate-200/80 dark:border-navy-700/70">
                 <div className="flex items-center gap-2">
@@ -112,7 +112,7 @@ export const PartnerHero: React.FC = () => {
               {/* Central Hub with 4 Interconnected Pillars */}
               <div className="py-6 space-y-3.5">
                 {/* Central Platform Engine Node */}
-                <div className="p-4 rounded-2xl bg-gradient-to-r from-[#FFF7EF] via-white to-[#F5FDF9] dark:from-navy-950 dark:via-[#131F38] dark:to-navy-950 border-2 border-[#2E936F]/40 shadow-md">
+                <div className="p-3.5 rounded-xl bg-[#F7D7B0]/35 dark:bg-navy-950 border border-[#2E936F]/35">
                   <div className="flex items-center gap-3">
                     <div className="p-2.5 rounded-xl bg-[#2E936F] text-white shadow-sm shrink-0">
                       <Layers className="w-5 h-5" />

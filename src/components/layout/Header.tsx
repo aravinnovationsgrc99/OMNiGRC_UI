@@ -38,6 +38,38 @@ export const Header: React.FC = () => {
   const [mobileExpandedSection, setMobileExpandedSection] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const scrollY = window.scrollY;
+    const body = document.body;
+    const previous = {
+      overflow: body.style.overflow,
+      position: body.style.position,
+      top: body.style.top,
+      width: body.style.width,
+    };
+
+    body.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.width = "100%";
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      body.style.overflow = previous.overflow;
+      body.style.position = previous.position;
+      body.style.top = previous.top;
+      body.style.width = previous.width;
+      document.removeEventListener("keydown", onKeyDown);
+      window.scrollTo(0, scrollY);
+    };
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
     let ticking = false;
     const bar = document.getElementById("scroll-progress-bar");
 
@@ -93,7 +125,7 @@ export const Header: React.FC = () => {
                 alt="OMNiGRC - Connected GRC Platform"
                 width={140}
                 height={100}
-                className="h-11 sm:h-12 w-auto max-w-full object-contain aspect-[140/100] shrink-0"
+                className="h-10 w-auto max-w-full object-contain aspect-[140/100] shrink-0"
                 priority
               />
             </motion.div>
@@ -602,23 +634,25 @@ export const Header: React.FC = () => {
           </div>
 
           {/* Mobile Language Switcher, Demo CTA & Hamburger Button */}
-          <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden">
+          <div className="flex items-center gap-2 lg:hidden">
             <LanguageSwitcher compact />
 
             {/* Mobile Book a Demo CTA */}
             <Link
               href="/demo"
-              className="inline-flex items-center justify-center gap-1.5 h-[28px] px-2.5 sm:px-3 rounded-full bg-gradient-to-r from-[#F15E1C] to-[#D4521A] hover:from-[#e04f0d] hover:to-[#be420f] text-white font-bold text-[11px] leading-none shadow-sm hover:shadow transition-all active:scale-[0.98] shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 h-11 px-3 rounded-xl bg-[#F15E1C] hover:bg-[#D4521A] text-white font-bold text-xs leading-none shadow-sm transition-colors active:scale-[0.98] shrink-0"
             >
               <span>{t("common.bookDemo")}</span>
-              <ArrowRight className={`h-3 w-3 stroke-[2.5] shrink-0 ${isRtl ? "rtl-mirror" : ""}`} />
+              <ArrowRight className={`h-3.5 w-3.5 stroke-[2.5] shrink-0 ${isRtl ? "rtl-mirror" : ""}`} />
             </Link>
 
             <button
               suppressHydrationWarning
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center p-2.5 rounded-xl border border-slate-200/60 dark:border-navy-700/40 text-navy-900 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800 hover:text-teal focus:outline-none focus:ring-2 focus:ring-[#2E936F]"
-              aria-label={t("nav.openMenu")}
+              className="h-11 w-11 flex items-center justify-center rounded-xl border border-slate-200/80 dark:border-navy-700/40 text-navy-900 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-navy-800 focus:outline-none focus:ring-2 focus:ring-[#2E936F]"
+              aria-label={mobileMenuOpen ? t("nav.openMenu") : t("nav.openMenu")}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="site-mobile-nav"
             >
               {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
@@ -630,11 +664,14 @@ export const Header: React.FC = () => {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="lg:hidden absolute top-full left-0 right-0 w-full border-b border-slate-200 dark:border-navy-700/80 bg-white dark:bg-[#0A111F] px-5 pt-4 pb-8 space-y-4 max-h-[85vh] overflow-y-auto shadow-2xl z-50 text-slate-900 dark:text-slate-100"
+            id="site-mobile-nav"
+            role="navigation"
+            aria-label="Mobile"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
+            className="lg:hidden fixed inset-x-0 top-16 z-40 flex h-[calc(100dvh-4rem)] flex-col gap-4 overflow-x-hidden overflow-y-auto overscroll-contain border-t border-slate-200 bg-white px-5 pt-4 pb-8 text-slate-900 dark:border-navy-700/80 dark:bg-[#0A111F] dark:text-slate-100"
           >
             <div className="space-y-1">
               {/* Workflows Accordion */}

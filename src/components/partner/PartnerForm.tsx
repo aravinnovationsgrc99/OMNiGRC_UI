@@ -6,16 +6,9 @@ import { useRouter } from "next/navigation";
 import { useI18n } from "@/i18n/context";
 import {
   CheckCircle2,
-  Lock,
   ArrowRight,
   Send,
-  Building2,
-  Mail,
-  User,
-  Briefcase,
-  Globe,
   Sparkles,
-  HelpCircle,
   AlertCircle,
   RefreshCw,
 } from "lucide-react";
@@ -208,13 +201,22 @@ export const PartnerForm: React.FC<PartnerFormProps> = ({ initialType }) => {
     }
   };
 
+  const fieldClass = (invalid?: string) =>
+    `h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-[#0d1b36] placeholder:text-slate-500 focus:outline-none focus:ring-2 dark:bg-navy-900 dark:text-slate-100 ${
+      invalid
+        ? "border-[#9f2b38] focus:ring-[#B23A48]/25"
+        : "border-slate-300 focus:border-[#F15E1C] focus:ring-[#F15E1C]/20 dark:border-navy-700"
+    }`;
+  const labelClass = "mb-1.5 block text-sm font-semibold leading-5 text-[#0d1b36] dark:text-slate-200";
+  const errorClass = "mt-1 text-xs font-medium text-[#9f2b38] dark:text-rose-200";
+
   return (
     <section
       id="partner-form"
-      className="relative w-full py-12 sm:py-16 lg:py-24 bg-transparent transition-colors duration-300"
+      className="relative w-full scroll-mt-20 py-12 sm:py-14 lg:py-16 bg-[#FFFDFB] dark:bg-transparent transition-colors duration-300"
     >
-      <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-slate-200/90 dark:border-navy-700/80 bg-white/95 dark:bg-[#0D1526]/95 p-6 sm:p-10 lg:p-12 shadow-2xl backdrop-blur-xl">
+      <div className="w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-[#E8C090] dark:border-navy-700/80 bg-white dark:bg-[#0D1526] p-5 sm:p-8 shadow-sm">
           
           {/* Success Screen */}
           {isSuccess ? (
@@ -269,29 +271,29 @@ export const PartnerForm: React.FC<PartnerFormProps> = ({ initialType }) => {
           ) : (
             <div>
               {/* Form Header */}
-              <div className="text-center max-w-2xl mx-auto space-y-3 pb-8 sm:pb-10 border-b border-slate-200/80 dark:border-navy-700/70">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF1EB] dark:bg-orange-950/40 border border-[#FDDCD0] dark:border-orange-800/40 text-xs font-mono font-bold text-[#D4521A] dark:text-[#FF7A3D]">
+              <div className="mx-auto max-w-xl space-y-2 pb-5 text-center border-b border-[#E8C090]/80 dark:border-navy-700/70">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F7D7B0]/50 border border-[#E8C090] text-[11px] font-mono font-semibold tracking-wide text-[#D4521A] dark:bg-orange-950/40 dark:border-orange-800/40 dark:text-[#FF7A3D]">
                   <Sparkles className="w-3.5 h-3.5 text-[#F15E1C]" />
                   <span>START THE CONVERSATION</span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-navy-900 dark:text-white tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-white tracking-tight leading-tight">
                   Let&apos;s Explore a Partnership
                 </h2>
-                <p className="text-xs sm:text-sm md:text-base text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
+                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                   Tell us a little about your organization and how you&apos;d like to collaborate. Our team will review your enquiry and connect with you about potential opportunities.
                 </p>
               </div>
 
               {/* Form Error Banner */}
               {submitError && (
-                <div className="my-6 p-4 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 text-red-800 dark:text-red-200 flex items-start gap-3 text-xs sm:text-sm font-medium">
-                  <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
+                <div className="my-4 p-3.5 rounded-xl bg-[#fff1f2] dark:bg-rose-950/40 border border-[#B23A48]/30 text-[#701e26] dark:text-rose-100 flex items-start gap-3 text-sm font-medium">
+                  <AlertCircle className="w-5 h-5 text-[#B23A48] shrink-0 mt-0.5" />
                   <span>{submitError}</span>
                 </div>
               )}
 
               {/* Main Form Fields */}
-              <form onSubmit={handleSubmit} className="space-y-6 pt-6 sm:pt-8 text-left">
+              <form onSubmit={handleSubmit} className="space-y-4 pt-5 text-left">
                 {/* Honeypot field (hidden from screen users) */}
                 <input
                   type="text"
@@ -305,9 +307,9 @@ export const PartnerForm: React.FC<PartnerFormProps> = ({ initialType }) => {
                 />
 
                 {/* Row 1: Full Name & Business Email */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-navy-900 dark:text-slate-200 mb-1.5">
+                    <label className={labelClass}>
                       Full Name <span className="text-[#F15E1C]">*</span>
                     </label>
                     <div className="relative">
@@ -319,22 +321,18 @@ export const PartnerForm: React.FC<PartnerFormProps> = ({ initialType }) => {
                           setFormData({ ...formData, fullName: e.target.value });
                           if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: "" }));
                         }}
-                        className={`w-full rounded-xl border bg-white dark:bg-navy-900 px-4 py-3 text-xs sm:text-sm text-navy-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 ${
-                          errors.fullName
-                            ? "border-red-500 focus:ring-red-500/20"
-                            : "border-slate-300 dark:border-navy-700 focus:border-[#F15E1C] focus:ring-[#F15E1C]/20"
-                        }`}
+                        className={fieldClass(errors.fullName)}
                       />
                     </div>
                     {errors.fullName && (
-                      <p className="text-[11px] text-red-600 dark:text-red-400 mt-1 font-mono">
+                      <p className={errorClass}>
                         {errors.fullName}
                       </p>
                     )}
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-navy-900 dark:text-slate-200 mb-1.5">
+                    <label className={labelClass}>
                       Business Email <span className="text-[#F15E1C]">*</span>
                     </label>
                     <input
@@ -345,14 +343,10 @@ export const PartnerForm: React.FC<PartnerFormProps> = ({ initialType }) => {
                         setFormData({ ...formData, businessEmail: e.target.value });
                         if (errors.businessEmail) setErrors((prev) => ({ ...prev, businessEmail: "" }));
                       }}
-                      className={`w-full rounded-xl border bg-white dark:bg-navy-900 px-4 py-3 text-xs sm:text-sm text-navy-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 ${
-                        errors.businessEmail
-                          ? "border-red-500 focus:ring-red-500/20"
-                          : "border-slate-300 dark:border-navy-700 focus:border-[#F15E1C] focus:ring-[#F15E1C]/20"
-                      }`}
+                      className={fieldClass(errors.businessEmail)}
                     />
                     {errors.businessEmail && (
-                      <p className="text-[11px] text-red-600 dark:text-red-400 mt-1 font-mono">
+                      <p className={errorClass}>
                         {errors.businessEmail}
                       </p>
                     )}
@@ -360,9 +354,9 @@ export const PartnerForm: React.FC<PartnerFormProps> = ({ initialType }) => {
                 </div>
 
                 {/* Row 2: Company Name & Job Title */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-navy-900 dark:text-slate-200 mb-1.5">
+                    <label className={labelClass}>
                       Company / Organization Name <span className="text-[#F15E1C]">*</span>
                     </label>
                     <input
@@ -373,21 +367,17 @@ export const PartnerForm: React.FC<PartnerFormProps> = ({ initialType }) => {
                         setFormData({ ...formData, companyName: e.target.value });
                         if (errors.companyName) setErrors((prev) => ({ ...prev, companyName: "" }));
                       }}
-                      className={`w-full rounded-xl border bg-white dark:bg-navy-900 px-4 py-3 text-xs sm:text-sm text-navy-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 ${
-                        errors.companyName
-                          ? "border-red-500 focus:ring-red-500/20"
-                          : "border-slate-300 dark:border-navy-700 focus:border-[#F15E1C] focus:ring-[#F15E1C]/20"
-                      }`}
+                      className={fieldClass(errors.companyName)}
                     />
                     {errors.companyName && (
-                      <p className="text-[11px] text-red-600 dark:text-red-400 mt-1 font-mono">
+                      <p className={errorClass}>
                         {errors.companyName}
                       </p>
                     )}
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-navy-900 dark:text-slate-200 mb-1.5">
+                    <label className={labelClass}>
                       Job Title / Designation <span className="text-[#F15E1C]">*</span>
                     </label>
                     <input
@@ -398,14 +388,10 @@ export const PartnerForm: React.FC<PartnerFormProps> = ({ initialType }) => {
                         setFormData({ ...formData, jobTitle: e.target.value });
                         if (errors.jobTitle) setErrors((prev) => ({ ...prev, jobTitle: "" }));
                       }}
-                      className={`w-full rounded-xl border bg-white dark:bg-navy-900 px-4 py-3 text-xs sm:text-sm text-navy-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 ${
-                        errors.jobTitle
-                          ? "border-red-500 focus:ring-red-500/20"
-                          : "border-slate-300 dark:border-navy-700 focus:border-[#F15E1C] focus:ring-[#F15E1C]/20"
-                      }`}
+                      className={fieldClass(errors.jobTitle)}
                     />
                     {errors.jobTitle && (
-                      <p className="text-[11px] text-red-600 dark:text-red-400 mt-1 font-mono">
+                      <p className={errorClass}>
                         {errors.jobTitle}
                       </p>
                     )}
@@ -413,9 +399,9 @@ export const PartnerForm: React.FC<PartnerFormProps> = ({ initialType }) => {
                 </div>
 
                 {/* Row 3: Country & Partnership Type */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-navy-900 dark:text-slate-200 mb-1.5">
+                    <label className={labelClass}>
                       Country <span className="text-[#F15E1C]">*</span>
                     </label>
                     <input
@@ -426,21 +412,17 @@ export const PartnerForm: React.FC<PartnerFormProps> = ({ initialType }) => {
                         setFormData({ ...formData, country: e.target.value });
                         if (errors.country) setErrors((prev) => ({ ...prev, country: "" }));
                       }}
-                      className={`w-full rounded-xl border bg-white dark:bg-navy-900 px-4 py-3 text-xs sm:text-sm text-navy-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 ${
-                        errors.country
-                          ? "border-red-500 focus:ring-red-500/20"
-                          : "border-slate-300 dark:border-navy-700 focus:border-[#F15E1C] focus:ring-[#F15E1C]/20"
-                      }`}
+                      className={fieldClass(errors.country)}
                     />
                     {errors.country && (
-                      <p className="text-[11px] text-red-600 dark:text-red-400 mt-1 font-mono">
+                      <p className={errorClass}>
                         {errors.country}
                       </p>
                     )}
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-navy-900 dark:text-slate-200 mb-1.5">
+                    <label className={labelClass}>
                       Partnership Type <span className="text-[#F15E1C]">*</span>
                     </label>
                     <select
@@ -449,11 +431,7 @@ export const PartnerForm: React.FC<PartnerFormProps> = ({ initialType }) => {
                         setFormData({ ...formData, partnershipType: e.target.value });
                         if (errors.partnershipType) setErrors((prev) => ({ ...prev, partnershipType: "" }));
                       }}
-                      className={`w-full rounded-xl border bg-white dark:bg-navy-900 px-4 py-3 text-xs sm:text-sm text-navy-900 dark:text-slate-100 focus:outline-none focus:ring-2 cursor-pointer ${
-                        errors.partnershipType
-                          ? "border-red-500 focus:ring-red-500/20"
-                          : "border-slate-300 dark:border-navy-700 focus:border-[#F15E1C] focus:ring-[#F15E1C]/20"
-                      }`}
+                      className={`${fieldClass(errors.partnershipType)} cursor-pointer`}
                     >
                       {PARTNERSHIP_TYPES.map((type) => (
                         <option key={type} value={type}>
@@ -462,7 +440,7 @@ export const PartnerForm: React.FC<PartnerFormProps> = ({ initialType }) => {
                       ))}
                     </select>
                     {errors.partnershipType && (
-                      <p className="text-[11px] text-red-600 dark:text-red-400 mt-1 font-mono">
+                      <p className={errorClass}>
                         {errors.partnershipType}
                       </p>
                     )}
@@ -470,9 +448,9 @@ export const PartnerForm: React.FC<PartnerFormProps> = ({ initialType }) => {
                 </div>
 
                 {/* Row 4 (Optional): Company Website & Estimated Customer Base */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 pt-1">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-navy-900 dark:text-slate-200 mb-1.5">
+                    <label className={labelClass}>
                       Company Website <span className="text-slate-400 font-normal">(Optional)</span>
                     </label>
                     <input
@@ -480,18 +458,18 @@ export const PartnerForm: React.FC<PartnerFormProps> = ({ initialType }) => {
                       placeholder="https://company.com"
                       value={formData.companyWebsite}
                       onChange={(e) => setFormData({ ...formData, companyWebsite: e.target.value })}
-                      className="w-full rounded-xl border border-slate-300 dark:border-navy-700 bg-white dark:bg-navy-900 px-4 py-3 text-xs sm:text-sm text-navy-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-[#F15E1C] focus:ring-2 focus:ring-[#F15E1C]/20"
+                      className={fieldClass()}
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-navy-900 dark:text-slate-200 mb-1.5">
+                    <label className={labelClass}>
                       Estimated Customer Base <span className="text-slate-400 font-normal">(Optional)</span>
                     </label>
                     <select
                       value={formData.customerBase}
                       onChange={(e) => setFormData({ ...formData, customerBase: e.target.value })}
-                      className="w-full rounded-xl border border-slate-300 dark:border-navy-700 bg-white dark:bg-navy-900 px-4 py-3 text-xs sm:text-sm text-navy-900 dark:text-slate-100 focus:outline-none focus:border-[#F15E1C] focus:ring-2 focus:ring-[#F15E1C]/20 cursor-pointer"
+                      className={`${fieldClass()} cursor-pointer`}
                     >
                       <option value="">Select range...</option>
                       {CUSTOMER_BASE_RANGES.map((range) => (
@@ -504,40 +482,39 @@ export const PartnerForm: React.FC<PartnerFormProps> = ({ initialType }) => {
                 </div>
 
                 {/* Row 5: Tell Us About Your Business / Partnership Interest (Optional) */}
-                <div className="pt-1">
-                  <label className="block text-xs font-bold text-navy-900 dark:text-slate-200 mb-1.5">
+                <div>
+                  <label className={labelClass}>
                     Tell Us About Your Business / Partnership Interest{" "}
-                    <span className="text-slate-400 font-normal">(Optional)</span>
+                    <span className="font-normal text-slate-500">(Optional)</span>
                   </label>
                   <textarea
                     rows={3}
                     placeholder="Describe your current service offerings, customer domains, or specific GRC areas you'd like to collaborate on..."
                     value={formData.partnershipInterest}
                     onChange={(e) => setFormData({ ...formData, partnershipInterest: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 dark:border-navy-700 bg-white dark:bg-navy-900 px-4 py-3 text-xs sm:text-sm text-navy-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-[#F15E1C] focus:ring-2 focus:ring-[#F15E1C]/20 resize-y"
+                    className={`${fieldClass()} h-auto min-h-[5.5rem] py-2.5 resize-y`}
                   />
                 </div>
 
-                {/* Row 6: Additional Message (Optional) */}
-                <div className="pt-1">
-                  <label className="block text-xs font-bold text-navy-900 dark:text-slate-200 mb-1.5">
-                    Additional Message <span className="text-slate-400 font-normal">(Optional)</span>
+                <div>
+                  <label className={labelClass}>
+                    Additional Message <span className="font-normal text-slate-500">(Optional)</span>
                   </label>
                   <textarea
                     rows={2}
                     placeholder="Any specific questions, timelines, or collaboration details you'd like our team to know..."
                     value={formData.additionalMessage}
                     onChange={(e) => setFormData({ ...formData, additionalMessage: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 dark:border-navy-700 bg-white dark:bg-navy-900 px-4 py-3 text-xs sm:text-sm text-navy-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-[#F15E1C] focus:ring-2 focus:ring-[#F15E1C]/20 resize-y"
+                    className={`${fieldClass()} h-auto min-h-[4.5rem] py-2.5 resize-y`}
                   />
                 </div>
 
                 {/* Submit CTA & Privacy Note */}
-                <div className="pt-4 space-y-3">
+                <div className="space-y-3 pt-2">
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full inline-flex items-center justify-center gap-2 py-4 px-6 rounded-xl bg-gradient-to-r from-[#F15E1C] to-[#D4521A] hover:from-[#e04f0d] hover:to-[#be420f] text-white font-bold text-sm sm:text-base shadow-lg shadow-orange-500/25 hover:shadow-orange-500/35 transition-all duration-200 active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#F15E1C] px-6 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#D4521A] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70"
                   >
                     {isSubmitting ? (
                       <>
@@ -552,7 +529,7 @@ export const PartnerForm: React.FC<PartnerFormProps> = ({ initialType }) => {
                     )}
                   </button>
 
-                  <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 text-center leading-relaxed">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 text-center leading-relaxed">
                     By submitting this form, you agree that OMNiGRC may contact you regarding your partnership enquiry. Please review our{" "}
                     <Link
                       href="/privacy-policy"

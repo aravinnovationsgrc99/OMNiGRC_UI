@@ -40,29 +40,29 @@ const STEPS = [
 
 export const PartnerProcess: React.FC = () => {
   return (
-    <section className="relative w-full py-12 sm:py-16 lg:py-20 bg-[#FFFDFB] dark:bg-[#080E1B] border-b border-slate-200/70 dark:border-navy-700/70 transition-colors duration-300">
-      <div className="w-full max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+    <section className="relative w-full overflow-x-clip py-12 sm:py-14 lg:py-16 bg-white dark:bg-[#080E1B] border-b border-[#E8C090]/70 dark:border-navy-700/70 transition-colors duration-300">
+      <div className="w-full max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4">
-          <span className="font-mono text-xs uppercase tracking-wider text-[#D4521A] dark:text-[#FF7A3D] font-bold">
+        <div className="text-center max-w-2xl mx-auto space-y-2">
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D4521A] dark:text-[#FF7A3D] font-semibold">
             PARTNER JOURNEY
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-navy-900 dark:text-white tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-3xl font-bold text-navy-900 dark:text-white tracking-tight leading-tight">
             Simple Steps. Meaningful Collaboration.
           </h2>
-          <p className="text-sm sm:text-base text-slate-700 dark:text-slate-200 font-medium leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-200 font-medium leading-relaxed">
             A transparent, streamlined journey from initial connection to active collaboration.
           </p>
         </div>
 
         {/* 4-Step Horizontal Desktop / Vertical Mobile Timeline */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 relative">
           {STEPS.map((s, idx) => {
             const Icon = s.icon;
             return (
               <div
                 key={s.step}
-                className="relative flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-navy-700/80 bg-white dark:bg-[#0D1526] p-6 shadow-sm hover:shadow-md transition-all duration-300"
+                className="relative flex h-full flex-col rounded-2xl border border-[#E8C090]/80 dark:border-navy-700/80 bg-[#FFFDFB] dark:bg-[#0D1526] p-5 shadow-sm"
               >
                 {/* Connector Arrow (Desktop Only, between cards) */}
                 {idx < STEPS.length - 1 && (
@@ -74,29 +74,21 @@ export const PartnerProcess: React.FC = () => {
                   </div>
                 )}
 
-                <div className="space-y-4">
-                  {/* Step Number & Icon */}
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-2xl font-black text-slate-300 dark:text-slate-700">
-                      {s.step}
-                    </span>
-                    <div className={`p-2.5 rounded-xl border ${s.accent}`}>
-                      <Icon className="w-5 h-5" />
-                    </div>
+                <div className="flex items-start gap-3">
+                  <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${s.accent}`}>
+                    <Icon className="w-4 h-4" />
                   </div>
-
-                  <div className="space-y-1.5">
-                    <span className="font-mono text-[10px] uppercase font-bold tracking-wider text-slate-500 dark:text-slate-400">
-                      STEP {s.step} — {s.label}
+                  <div className="min-w-0 space-y-1">
+                    <span className="font-mono text-[11px] uppercase font-semibold tracking-[0.12em] text-slate-500 dark:text-slate-400">
+                      {s.step} · {s.label}
                     </span>
-                    <h3 className="text-lg font-bold text-navy-900 dark:text-white tracking-tight">
+                    <h3 className="text-base font-bold text-navy-900 dark:text-white tracking-tight">
                       {s.title}
                     </h3>
+                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      {s.description}
+                    </p>
                   </div>
-
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
-                    {s.description}
-                  </p>
                 </div>
               </div>
             );
